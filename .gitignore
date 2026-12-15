@@ -91,3 +91,11 @@ reports/ieee/stage6_bootstrap_build/**/main.txt
 
 # Explicit final IEEE submission archive (overrides the global *.zip ignore)
 !reports/ieee/stage6_bootstrap_overleaf.zip
+
+# Local restricted releases and approval files
+data/external/*
+!data/external/ai_loss_e2_manifest.template.json
+data/coded/*
+!data/coded/.gitkeep
+data/ids/*
+!data/ids/.gitkeep

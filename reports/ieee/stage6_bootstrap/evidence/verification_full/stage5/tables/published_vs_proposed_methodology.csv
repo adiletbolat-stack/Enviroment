@@ -1,0 +1,6 @@
+dimension,published_article,proposed_protocol_v1_1,comparability
+Population,"Across two natural experiments and seven surveys; abstract reports 1,452 survey respondents overall",Eligible participants in a secondary E2 within-person analysis; sample not yet available/approved,Cannot equate article-wide N with E2 paired N
+Primary outcome,Article summary reports anticipated mourning contrasts; exact E2-specific paired statistic unavailable from abstract,"Two-item anticipated-mourning composite, both items required",Related construct; exact scoring/contrast reconciliation requires supplement-level detail
+Estimand,Original source analysis includes long-row ANCOVA with frequency and entity; post-hoc AI versus entity paired tests,Six paired raw mean differences AI companion minus each non-AI entity; paired dz and participant bootstrap,Different primary estimands and multiplicity plan
+Inference,Published d range 0.32–0.57 in abstract; exact test family values not extracted,"Paired t intervals, 5,000 participant bootstrap replicates, Holm six-test family; Wilcoxon/Friedman sensitivities",No reanalysis or method-level head-to-head comparison possible from the extracted aggregates
+Current evidence status,Published empirical findings,"Draft, unapproved, empirical mode disabled",Do not describe proposed analysis as executed or preregistered

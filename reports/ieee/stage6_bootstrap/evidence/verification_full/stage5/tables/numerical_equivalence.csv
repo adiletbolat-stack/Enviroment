@@ -1,0 +1,13 @@
+participants,bootstrap_replicates,measured_pairs,max_abs_equivalence_error,status,data_status
+100,1000,100,0.0,exact equality observed,fabricated benchmark workload
+100,5000,100,0.0,exact equality observed,fabricated benchmark workload
+100,10000,100,0.0,exact equality observed,fabricated benchmark workload
+500,1000,100,0.0,exact equality observed,fabricated benchmark workload
+500,5000,100,0.0,exact equality observed,fabricated benchmark workload
+500,10000,100,0.0,exact equality observed,fabricated benchmark workload
+1000,1000,100,0.0,exact equality observed,fabricated benchmark workload
+1000,5000,100,0.0,exact equality observed,fabricated benchmark workload
+1000,10000,100,0.0,exact equality observed,fabricated benchmark workload
+5000,1000,100,0.0,exact equality observed,fabricated benchmark workload
+5000,5000,100,0.0,exact equality observed,fabricated benchmark workload
+5000,10000,100,0.0,exact equality observed,fabricated benchmark workload

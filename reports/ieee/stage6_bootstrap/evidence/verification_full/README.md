@@ -1,0 +1,1 @@
+Full verification run benchmark-20261215T123603Z, copied from the supplied Bootstrap-verification archive. Files contain generated-workload timings and metadata, not respondent data. Original Stage 4/5 results are separate. From repository root: `python scripts/verify_bootstrap.py full reports/ieee/stage6_bootstrap/evidence/verification_full`.

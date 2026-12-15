@@ -1,0 +1,483 @@
+{
+  "benchmark": [
+    {
+      "bootstrap_replicates": 1000,
+      "data_status": "fabricated benchmark workload",
+      "execution_order_balanced": true,
+      "max_abs_equivalence_error": 0.0,
+      "measured_pairs": 100,
+      "memory_sequential": {
+        "baseline_rss_bytes": 147976192,
+        "captures_native_allocations": true,
+        "method": "isolated subprocess resource.getrusage(RUSAGE_SELF).ru_maxrss",
+        "peak_process_rss_bytes": 171466752,
+        "peak_rss_delta_bytes": 23490560,
+        "status": "ok"
+      },
+      "memory_vectorized": {
+        "baseline_rss_bytes": 148267008,
+        "captures_native_allocations": true,
+        "method": "isolated subprocess resource.getrusage(RUSAGE_SELF).ru_maxrss",
+        "peak_process_rss_bytes": 171466752,
+        "peak_rss_delta_bytes": 23199744,
+        "status": "ok"
+      },
+      "paired_speedup_ci95": [
+        6.757590913454475,
+        7.473421400935944
+      ],
+      "paired_speedup_median_seq_over_vec": 6.966008598947621,
+      "participants": 100,
+      "sequential_iqr_seconds": 0.0007370527499972468,
+      "sequential_median_seconds": 0.004137039999989156,
+      "sequential_p95_seconds": 0.005700639449941036,
+      "timed_scope": "bootstrap kernel including resampling index generation; excludes fabricated participant-vector generation",
+      "vectorized_iqr_seconds": 0.00018722849995356228,
+      "vectorized_median_seconds": 0.0005995719999987159,
+      "vectorized_p95_seconds": 0.000918108850066801,
+      "warmup_runs_per_implementation": 20
+    },
+    {
+      "bootstrap_replicates": 5000,
+      "data_status": "fabricated benchmark workload",
+      "execution_order_balanced": true,
+      "max_abs_equivalence_error": 0.0,
+      "measured_pairs": 100,
+      "memory_sequential": {
+        "baseline_rss_bytes": 147218432,
+        "captures_native_allocations": true,
+        "method": "isolated subprocess resource.getrusage(RUSAGE_SELF).ru_maxrss",
+        "peak_process_rss_bytes": 171466752,
+        "peak_rss_delta_bytes": 24248320,
+        "status": "ok"
+      },
+      "memory_vectorized": {
+        "baseline_rss_bytes": 147791872,
+        "captures_native_allocations": true,
+        "method": "isolated subprocess resource.getrusage(RUSAGE_SELF).ru_maxrss",
+        "peak_process_rss_bytes": 171466752,
+        "peak_rss_delta_bytes": 23674880,
+        "status": "ok"
+      },
+      "paired_speedup_ci95": [
+        6.688562210135689,
+        7.331743925958118
+      ],
+      "paired_speedup_median_seq_over_vec": 6.938317646438715,
+      "participants": 100,
+      "sequential_iqr_seconds": 0.0041724319999616455,
+      "sequential_median_seconds": 0.020825082499982273,
+      "sequential_p95_seconds": 0.03554514214999358,
+      "timed_scope": "bootstrap kernel including resampling index generation; excludes fabricated participant-vector generation",
+      "vectorized_iqr_seconds": 0.0008925917499880143,
+      "vectorized_median_seconds": 0.003035011500003293,
+      "vectorized_p95_seconds": 0.00634184740006276,
+      "warmup_runs_per_implementation": 20
+    },
+    {
+      "bootstrap_replicates": 10000,
+      "data_status": "fabricated benchmark workload",
+      "execution_order_balanced": true,
+      "max_abs_equivalence_error": 0.0,
+      "measured_pairs": 100,
+      "memory_sequential": {
+        "baseline_rss_bytes": 148787200,
+        "captures_native_allocations": true,
+        "method": "isolated subprocess resource.getrusage(RUSAGE_SELF).ru_maxrss",
+        "peak_process_rss_bytes": 171540480,
+        "peak_rss_delta_bytes": 22753280,
+        "status": "ok"
+      },
+      "memory_vectorized": {
+        "baseline_rss_bytes": 147640320,
+        "captures_native_allocations": true,
+        "method": "isolated subprocess resource.getrusage(RUSAGE_SELF).ru_maxrss",
+        "peak_process_rss_bytes": 171540480,
+        "peak_rss_delta_bytes": 23900160,
+        "status": "ok"
+      },
+      "paired_speedup_ci95": [
+        6.861405769410977,
+        7.659413614415974
+      ],
+      "paired_speedup_median_seq_over_vec": 7.255835543498526,
+      "participants": 100,
+      "sequential_iqr_seconds": 0.01575471499998571,
+      "sequential_median_seconds": 0.05333538299998963,
+      "sequential_p95_seconds": 0.08803570040001317,
+      "timed_scope": "bootstrap kernel including resampling index generation; excludes fabricated participant-vector generation",
+      "vectorized_iqr_seconds": 0.0025184595000098398,
+      "vectorized_median_seconds": 0.007457369999940511,
+      "vectorized_p95_seconds": 0.017772544800072853,
+      "warmup_runs_per_implementation": 20
+    },
+    {
+      "bootstrap_replicates": 1000,
+      "data_status": "fabricated benchmark workload",
+      "execution_order_balanced": true,
+      "max_abs_equivalence_error": 0.0,
+      "measured_pairs": 100,
+      "memory_sequential": {
+        "baseline_rss_bytes": 148193280,
+        "captures_native_allocations": true,
+        "method": "isolated subprocess resource.getrusage(RUSAGE_SELF).ru_maxrss",
+        "peak_process_rss_bytes": 171724800,
+        "peak_rss_delta_bytes": 23531520,
+        "status": "ok"
+      },
+      "memory_vectorized": {
+        "baseline_rss_bytes": 147144704,
+        "captures_native_allocations": true,
+        "method": "isolated subprocess resource.getrusage(RUSAGE_SELF).ru_maxrss",
+        "peak_process_rss_bytes": 171724800,
+        "peak_rss_delta_bytes": 24580096,
+        "status": "ok"
+      },
+      "paired_speedup_ci95": [
+        2.626959219794515,
+        2.741523137187586
+      ],
+      "paired_speedup_median_seq_over_vec": 2.688112740702527,
+      "participants": 500,
+      "sequential_iqr_seconds": 0.0031105527500585595,
+      "sequential_median_seconds": 0.008380000500039841,
+      "sequential_p95_seconds": 0.015456287550006198,
+      "timed_scope": "bootstrap kernel including resampling index generation; excludes fabricated participant-vector generation",
+      "vectorized_iqr_seconds": 0.0011380387499571043,
+      "vectorized_median_seconds": 0.0032095639999738523,
+      "vectorized_p95_seconds": 0.003941907800015085,
+      "warmup_runs_per_implementation": 20
+    },
+    {
+      "bootstrap_replicates": 5000,
+      "data_status": "fabricated benchmark workload",
+      "execution_order_balanced": true,
+      "max_abs_equivalence_error": 0.0,
+      "measured_pairs": 100,
+      "memory_sequential": {
+        "baseline_rss_bytes": 147820544,
+        "captures_native_allocations": true,
+        "method": "isolated subprocess resource.getrusage(RUSAGE_SELF).ru_maxrss",
+        "peak_process_rss_bytes": 171749376,
+        "peak_rss_delta_bytes": 23928832,
+        "status": "ok"
+      },
+      "memory_vectorized": {
+        "baseline_rss_bytes": 147828736,
+        "captures_native_allocations": true,
+        "method": "isolated subprocess resource.getrusage(RUSAGE_SELF).ru_maxrss",
+        "peak_process_rss_bytes": 171749376,
+        "peak_rss_delta_bytes": 23920640,
+        "status": "ok"
+      },
+      "paired_speedup_ci95": [
+        2.561787434263066,
+        2.7478210838239203
+      ],
+      "paired_speedup_median_seq_over_vec": 2.645399769528681,
+      "participants": 500,
+      "sequential_iqr_seconds": 0.013286811750020888,
+      "sequential_median_seconds": 0.03407240900003217,
+      "sequential_p95_seconds": 0.044202211150008,
+      "timed_scope": "bootstrap kernel including resampling index generation; excludes fabricated participant-vector generation",
+      "vectorized_iqr_seconds": 0.004617796750039815,
+      "vectorized_median_seconds": 0.013292695500012996,
+      "vectorized_p95_seconds": 0.018674293799989528,
+      "warmup_runs_per_implementation": 20
+    },
+    {
+      "bootstrap_replicates": 10000,
+      "data_status": "fabricated benchmark workload",
+      "execution_order_balanced": true,
+      "max_abs_equivalence_error": 0.0,
+      "measured_pairs": 100,
+      "memory_sequential": {
+        "baseline_rss_bytes": 148357120,
+        "captures_native_allocations": true,
+        "method": "isolated subprocess resource.getrusage(RUSAGE_SELF).ru_maxrss",
+        "peak_process_rss_bytes": 171888640,
+        "peak_rss_delta_bytes": 23531520,
+        "status": "ok"
+      },
+      "memory_vectorized": {
+        "baseline_rss_bytes": 147902464,
+        "captures_native_allocations": true,
+        "method": "isolated subprocess resource.getrusage(RUSAGE_SELF).ru_maxrss",
+        "peak_process_rss_bytes": 171888640,
+        "peak_rss_delta_bytes": 23986176,
+        "status": "ok"
+      },
+      "paired_speedup_ci95": [
+        2.499828461070495,
+        2.6750229722976018
+      ],
+      "paired_speedup_median_seq_over_vec": 2.593230965494783,
+      "participants": 500,
+      "sequential_iqr_seconds": 0.02268860699999209,
+      "sequential_median_seconds": 0.06535412850001876,
+      "sequential_p95_seconds": 0.10180752974997061,
+      "timed_scope": "bootstrap kernel including resampling index generation; excludes fabricated participant-vector generation",
+      "vectorized_iqr_seconds": 0.008590443250000135,
+      "vectorized_median_seconds": 0.024216798499992365,
+      "vectorized_p95_seconds": 0.05298864834997516,
+      "warmup_runs_per_implementation": 20
+    },
+    {
+      "bootstrap_replicates": 1000,
+      "data_status": "fabricated benchmark workload",
+      "execution_order_balanced": true,
+      "max_abs_equivalence_error": 0.0,
+      "measured_pairs": 100,
+      "memory_sequential": {
+        "baseline_rss_bytes": 147419136,
+        "captures_native_allocations": true,
+        "method": "isolated subprocess resource.getrusage(RUSAGE_SELF).ru_maxrss",
+        "peak_process_rss_bytes": 171925504,
+        "peak_rss_delta_bytes": 24506368,
+        "status": "ok"
+      },
+      "memory_vectorized": {
+        "baseline_rss_bytes": 147791872,
+        "captures_native_allocations": true,
+        "method": "isolated subprocess resource.getrusage(RUSAGE_SELF).ru_maxrss",
+        "peak_process_rss_bytes": 171925504,
+        "peak_rss_delta_bytes": 24133632,
+        "status": "ok"
+      },
+      "paired_speedup_ci95": [
+        1.8699617136867221,
+        1.935244322912682
+      ],
+      "paired_speedup_median_seq_over_vec": 1.9107873376157314,
+      "participants": 1000,
+      "sequential_iqr_seconds": 0.0010611467499472838,
+      "sequential_median_seconds": 0.0074872095000273475,
+      "sequential_p95_seconds": 0.01220846534992006,
+      "timed_scope": "bootstrap kernel including resampling index generation; excludes fabricated participant-vector generation",
+      "vectorized_iqr_seconds": 0.0008172647500828134,
+      "vectorized_median_seconds": 0.0039910944999519415,
+      "vectorized_p95_seconds": 0.006486480600005961,
+      "warmup_runs_per_implementation": 20
+    },
+    {
+      "bootstrap_replicates": 5000,
+      "data_status": "fabricated benchmark workload",
+      "execution_order_balanced": true,
+      "max_abs_equivalence_error": 0.0,
+      "measured_pairs": 100,
+      "memory_sequential": {
+        "baseline_rss_bytes": 147808256,
+        "captures_native_allocations": true,
+        "method": "isolated subprocess resource.getrusage(RUSAGE_SELF).ru_maxrss",
+        "peak_process_rss_bytes": 171937792,
+        "peak_rss_delta_bytes": 24129536,
+        "status": "ok"
+      },
+      "memory_vectorized": {
+        "baseline_rss_bytes": 147468288,
+        "captures_native_allocations": true,
+        "method": "isolated subprocess resource.getrusage(RUSAGE_SELF).ru_maxrss",
+        "peak_process_rss_bytes": 171937792,
+        "peak_rss_delta_bytes": 24469504,
+        "status": "ok"
+      },
+      "paired_speedup_ci95": [
+        1.8659362563985056,
+        2.006891107054508
+      ],
+      "paired_speedup_median_seq_over_vec": 1.9227805876540798,
+      "participants": 1000,
+      "sequential_iqr_seconds": 0.010913690499990025,
+      "sequential_median_seconds": 0.04616898099993705,
+      "sequential_p95_seconds": 0.062335113500063245,
+      "timed_scope": "bootstrap kernel including resampling index generation; excludes fabricated participant-vector generation",
+      "vectorized_iqr_seconds": 0.0048312417501108484,
+      "vectorized_median_seconds": 0.024022157000047173,
+      "vectorized_p95_seconds": 0.03527857270005938,
+      "warmup_runs_per_implementation": 20
+    },
+    {
+      "bootstrap_replicates": 10000,
+      "data_status": "fabricated benchmark workload",
+      "execution_order_balanced": true,
+      "max_abs_equivalence_error": 0.0,
+      "measured_pairs": 100,
+      "memory_sequential": {
+        "baseline_rss_bytes": 147439616,
+        "captures_native_allocations": true,
+        "method": "isolated subprocess resource.getrusage(RUSAGE_SELF).ru_maxrss",
+        "peak_process_rss_bytes": 172027904,
+        "peak_rss_delta_bytes": 24588288,
+        "status": "ok"
+      },
+      "memory_vectorized": {
+        "baseline_rss_bytes": 147759104,
+        "captures_native_allocations": true,
+        "method": "isolated subprocess resource.getrusage(RUSAGE_SELF).ru_maxrss",
+        "peak_process_rss_bytes": 172027904,
+        "peak_rss_delta_bytes": 24268800,
+        "status": "ok"
+      },
+      "paired_speedup_ci95": [
+        1.872367420596134,
+        1.9977481432824984
+      ],
+      "paired_speedup_median_seq_over_vec": 1.9516023654645336,
+      "participants": 1000,
+      "sequential_iqr_seconds": 0.021583745749921945,
+      "sequential_median_seconds": 0.08978899950005825,
+      "sequential_p95_seconds": 0.12370156360001942,
+      "timed_scope": "bootstrap kernel including resampling index generation; excludes fabricated participant-vector generation",
+      "vectorized_iqr_seconds": 0.015286377250049554,
+      "vectorized_median_seconds": 0.04694508850002421,
+      "vectorized_p95_seconds": 0.07301420270006247,
+      "warmup_runs_per_implementation": 20
+    },
+    {
+      "bootstrap_replicates": 1000,
+      "data_status": "fabricated benchmark workload",
+      "execution_order_balanced": true,
+      "max_abs_equivalence_error": 0.0,
+      "measured_pairs": 100,
+      "memory_sequential": {
+        "baseline_rss_bytes": 148656128,
+        "captures_native_allocations": true,
+        "method": "isolated subprocess resource.getrusage(RUSAGE_SELF).ru_maxrss",
+        "peak_process_rss_bytes": 178733056,
+        "peak_rss_delta_bytes": 30076928,
+        "status": "ok"
+      },
+      "memory_vectorized": {
+        "baseline_rss_bytes": 147574784,
+        "captures_native_allocations": true,
+        "method": "isolated subprocess resource.getrusage(RUSAGE_SELF).ru_maxrss",
+        "peak_process_rss_bytes": 178733056,
+        "peak_rss_delta_bytes": 31158272,
+        "status": "ok"
+      },
+      "paired_speedup_ci95": [
+        1.068409470581431,
+        1.121928878696398
+      ],
+      "paired_speedup_median_seq_over_vec": 1.0942195929497223,
+      "participants": 5000,
+      "sequential_iqr_seconds": 0.007554698000035387,
+      "sequential_median_seconds": 0.03171013299999004,
+      "sequential_p95_seconds": 0.05130795429993213,
+      "timed_scope": "bootstrap kernel including resampling index generation; excludes fabricated participant-vector generation",
+      "vectorized_iqr_seconds": 0.007394794250103587,
+      "vectorized_median_seconds": 0.028940933000058067,
+      "vectorized_p95_seconds": 0.05210641600002077,
+      "warmup_runs_per_implementation": 20
+    },
+    {
+      "bootstrap_replicates": 5000,
+      "data_status": "fabricated benchmark workload",
+      "execution_order_balanced": true,
+      "max_abs_equivalence_error": 0.0,
+      "measured_pairs": 100,
+      "memory_sequential": {
+        "baseline_rss_bytes": 147238912,
+        "captures_native_allocations": true,
+        "method": "isolated subprocess resource.getrusage(RUSAGE_SELF).ru_maxrss",
+        "peak_process_rss_bytes": 178733056,
+        "peak_rss_delta_bytes": 31494144,
+        "status": "ok"
+      },
+      "memory_vectorized": {
+        "baseline_rss_bytes": 147709952,
+        "captures_native_allocations": true,
+        "method": "isolated subprocess resource.getrusage(RUSAGE_SELF).ru_maxrss",
+        "peak_process_rss_bytes": 178733056,
+        "peak_rss_delta_bytes": 31023104,
+        "status": "ok"
+      },
+      "paired_speedup_ci95": [
+        1.112035480801363,
+        1.1553049463130107
+      ],
+      "paired_speedup_median_seq_over_vec": 1.1354539557850323,
+      "participants": 5000,
+      "sequential_iqr_seconds": 0.04079030949998241,
+      "sequential_median_seconds": 0.1639957234999656,
+      "sequential_p95_seconds": 0.20432662024995235,
+      "timed_scope": "bootstrap kernel including resampling index generation; excludes fabricated participant-vector generation",
+      "vectorized_iqr_seconds": 0.03972478549988523,
+      "vectorized_median_seconds": 0.14809591149997914,
+      "vectorized_p95_seconds": 0.17932927614995717,
+      "warmup_runs_per_implementation": 20
+    },
+    {
+      "bootstrap_replicates": 10000,
+      "data_status": "fabricated benchmark workload",
+      "execution_order_balanced": true,
+      "max_abs_equivalence_error": 0.0,
+      "measured_pairs": 100,
+      "memory_sequential": {
+        "baseline_rss_bytes": 147156992,
+        "captures_native_allocations": true,
+        "method": "isolated subprocess resource.getrusage(RUSAGE_SELF).ru_maxrss",
+        "peak_process_rss_bytes": 178733056,
+        "peak_rss_delta_bytes": 31576064,
+        "status": "ok"
+      },
+      "memory_vectorized": {
+        "baseline_rss_bytes": 148226048,
+        "captures_native_allocations": true,
+        "method": "isolated subprocess resource.getrusage(RUSAGE_SELF).ru_maxrss",
+        "peak_process_rss_bytes": 189247488,
+        "peak_rss_delta_bytes": 41021440,
+        "status": "ok"
+      },
+      "paired_speedup_ci95": [
+        1.0389105822618574,
+        1.111040140229379
+      ],
+      "paired_speedup_median_seq_over_vec": 1.061132524350366,
+      "participants": 5000,
+      "sequential_iqr_seconds": 0.18950129024997864,
+      "sequential_median_seconds": 0.3255222404999927,
+      "sequential_p95_seconds": 0.6100315489999218,
+      "timed_scope": "bootstrap kernel including resampling index generation; excludes fabricated participant-vector generation",
+      "vectorized_iqr_seconds": 0.17065969999998742,
+      "vectorized_median_seconds": 0.29838389100007134,
+      "vectorized_p95_seconds": 0.6280733142499514,
+      "warmup_runs_per_implementation": 20
+    }
+  ],
+  "bundle_version": "ai-loss-e2-result-v1",
+  "code_version": {
+    "git_dirty": true,
+    "git_head": "e36ad7c23358758bf8ac6af1957f23a7284a0d16",
+    "source_fingerprint_sha256": "fee552a9ee1bce1483d866290f742ac971385287ce0052702186f2dfaacd1679"
+  },
+  "configuration_checksum": "f0db8c3d64b14b3137ae5ada0e24ff183147a3a8d736c33ac96d1b6bad41fa91",
+  "data_status": "fabricated workload; not real-dataset performance",
+  "dataset_provenance": {
+    "sha256": null,
+    "workload": "generated deterministically in memory"
+  },
+  "environment": {
+    "container_cpu_limit": 2.0,
+    "container_memory_limit_bytes": 8589934592,
+    "cpu_count_os": 3,
+    "cpu_count_visible": 3,
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "docker_image_id": null,
+    "host_ram_bytes_visible": 10452434944,
+    "packages": {
+      "numpy": "1.26.4",
+      "pandas": "2.2.1",
+      "pyyaml": "6.0.1",
+      "scipy": "1.12.0",
+      "statsmodels": "0.14.1"
+    },
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14"
+  },
+  "execution_mode": "benchmark",
+  "random_seeds": {
+    "benchmark": 42
+  },
+  "run_id": "benchmark-20261215T123603Z"
+}

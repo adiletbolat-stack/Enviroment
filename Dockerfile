@@ -1,4 +1,4 @@
-# Reproducible environment for: ai-companion-markers
+# Reproducible environment for: participant-level bootstrap
 # CPU-only (no CUDA needed). Python 3.11.9 and OS pinned via the base image tag.
 FROM python:3.11.9-slim-bookworm
 
@@ -10,26 +10,18 @@ ENV PYTHONHASHSEED=42 \
     PIP_DISABLE_PIP_VERSION_CHECK=1 \
     TZ=UTC
 
-# Install minimal OS dependencies for compilation and git tooling
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends \
-        git \
-        make \
-        ca-certificates \
-        build-essential \
-    && rm -rf /var/lib/apt/lists/*
-
-# Non-root unprivileged user (avoids root-owned files in mounted volumes)
-RUN useradd --create-home --shell /bin/bash --uid 1000 researcher
+# Keep the image small even on copy-based Docker storage drivers.
 WORKDIR /workspace
-
-# Install pinned dependencies first to leverage Docker layer caching
-COPY requirements.txt /workspace/requirements.txt
-RUN pip install --no-cache-dir -r requirements.txt
-
-# Copy project files and ensure non-root ownership
 COPY . /workspace
-RUN chown -R researcher:researcher /workspace
+RUN --mount=type=secret,id=ca_bundle \
+    set -eu; \
+    if [ -f /run/secrets/ca_bundle ]; then export PIP_CERT=/run/secrets/ca_bundle; fi; \
+    useradd --create-home --shell /bin/bash --uid 1000 researcher; \
+    mkdir -p data/raw results; \
+    cp data/sample/test_run.jsonl data/raw/test_run.jsonl; \
+    chown -R researcher:researcher /workspace; \
+    pip install --no-cache-dir -r requirements.txt; \
+    pip check
 
 # Switch to unprivileged researcher user
 USER researcher
@@ -39,5 +31,5 @@ EXPOSE 8888
 
 # Default entrypoint starts JupyterLab without root privileges.
 # Can be overridden via CLI, e.g.:
-# docker run --rm -v "$(pwd)":/workspace ai-companion-markers bash scripts/run_all.sh --sample
+# docker run --rm e2-audit python scripts/reproduce.py quick
 CMD ["jupyter", "lab", "--ip=0.0.0.0", "--port=8888", "--no-browser", "--notebook-dir=/workspace"]

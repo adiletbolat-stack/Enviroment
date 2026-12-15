@@ -362,3 +362,16 @@ def test_manifest_requires_distinct_human_approval_records(tmp_path):
 def test_cli_empirical_mode_stops_at_draft_profile_before_opening_data(tmp_path):
     with pytest.raises(GovernanceError, match="profile remains draft/disabled"):
         run_empirical(str(tmp_path / "does-not-exist.csv"), str(tmp_path / "no-manifest.json"), tmp_path / "out", 5000, 42)
+
+
+def test_resampling_preserves_participant_pairs_across_batch_boundary():
+    left = np.array([2., 7., 11., 17., 23.])
+    right = np.array([1., 8., 3., 13., 9.])
+    indices = np.vstack(list(index_batches(len(left), 259, seed=100042)))
+    expected = (left[indices] - right[indices]).mean(axis=1)
+    for method in (bootstrap_means_sequential, bootstrap_means_vectorized):
+        batches = list(index_batches(len(left), 259, seed=100042))
+        np.testing.assert_array_equal(np.vstack(batches), indices)
+        actual = method(left - right, batches)
+        np.testing.assert_array_equal(actual, expected)
+        np.testing.assert_allclose(percentile_ci(actual), np.percentile(expected, [2.5, 97.5]))

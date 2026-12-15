@@ -2,10 +2,10 @@
 \label{sec:results}
 
 \subsection{Numerical equivalence (RQ1)}
-Across all 12 configurations and 100 paired measurements per configuration, the maximum observed absolute difference between sequential and vectorized bootstrap estimate vectors was 0.0. Thus, the implementations were numerically identical on the tested generated inputs. Unit tests also compare both implementations on fixed resampling indices against the same estimator and verify percentile quantiles on a hand-checkable vector. The broader Docker suite passed 79 tests. These checks support equivalence for tested inputs and code paths; they do not prove equivalence for all data, platforms, or future changes.
+Across 12 configurations and 100 pairs per configuration, the maximum absolute difference between bootstrap estimate vectors was 0.0. Fixed-index and hand-checkable quantile tests provide additional checks; the updated project audit records 81 passing tests. Agreement is limited to the tested inputs and code paths.
 
 \subsection{Execution time (RQ2)}
-Table~\ref{tab:runtime} reports the $B=5{,}000$ slice. The paired speedup uses the median of per-pair ratios rather than a ratio of rounded median latencies. For this slice, speedup declined from 10.08x at $n=100$ to 1.04x at $n=5{,}000$. Across all 12 configurations it ranged from 1.04x to 10.08x. The full tested range is presented in Fig.~\ref{fig:speedup}; its error bars show paired-speedup percentile intervals.
+Table~\ref{tab:runtime} reports the $B=5{,}000$ slice. The paired speedup uses the median of per-pair ratios rather than a ratio of rounded median latencies. For this slice, speedup declined from 10.08x at $n=100$ to 1.04x at $n=5{,}000$. Across all 12 configurations it ranged from 1.04x to 10.08x. The full tested range is presented in Fig.~\ref{fig:speedup}; its error bars show paired-speedup percentile intervals. For example, at $n=100$ the ratio of rounded median latencies is about 9.82, whereas the median of paired ratios is 10.08; these summaries need not coincide.
 
 \begin{table}[!b]
 \caption{Bootstrap Runtime at $B=5{,}000$ (Fabricated Workloads)}
@@ -41,12 +41,13 @@ Figure~\ref{fig:runtime-scaling} shows median runtime increasing with both parti
 \label{fig:runtime-scaling}
 \end{figure}
 
-Relative speedup decreased toward parity as $n$ increased. The cause was not isolated; indexing, allocation, cache, and memory-access costs are plausible mechanisms requiring profiling. These timings do not estimate runtime on the real survey pipeline.
+Relative speedup decreased toward parity as $n$ increased. Vectorization amortizes per-row Python overhead, but each batch still needs to generate indices and gather values. The growing cost of this work is a plausible explanation, not a measured decomposition. Cache effects and memory bandwidth were not profiled. The trend is qualitatively consistent with Chaibub Neto~\cite{chaibubneto2015speeding}, although the statistic, language, and representation of resampling differ. These timings do not estimate the runtime of the entire survey pipeline.
 
-For $B=5{,}000$, all paired-speedup intervals exceeded 1.0 (Table~\ref{tab:runtime}); they quantify variability among the 100 observed pairs, not across machines or sessions. The near-parity result at $n=5{,}000$ contrasts with larger gains at smaller sizes; portability and mechanism remain untested.
+At $B=5{,}000$, all paired-speedup intervals exceeded 1.0, but the largest sample showed little practical gain. At $n=5{,}000$, $B=10{,}000$, additional RSS was 29.23 MiB sequentially and 29.30 MiB vectorized; at $B=5{,}000$ it was 29.25 and 29.09 MiB. Overlapping ranges do not establish memory equivalence. Increasing $B$ from 1,000 to 10,000 at $n=5{,}000$ raised runtime from 51.21 to 449.95 ms sequentially and from 49.19 to 419.69 ms vectorized, consistent with the $O(Bn)$ kernel work.
 
-At the largest workload, vectorization had slightly higher additional RSS, with substantially overlapping ranges. Runtime gains therefore did not correspond to measured memory savings; deployment choices should be checked on the target machine and workload.
+\subsection{Separate verification run and reproducibility}
+The separate full run (benchmark-20261215T123603Z; Linux, Python 3.12.14, AMD EPYC 9V74, two-CPU quota) repeated the grid and 1,200 paired measurements. Numerical difference was zero; median speedup ranged from 1.061x to 7.256x. At $B=5{,}000$, speedups were 6.938x, 2.645x, 1.923x and 1.135x. At the largest workload, additional RSS was 30.11 and 39.12 MiB. This supports the qualitative runtime conclusion, not identical timings or memory savings.
 
-At $n=5{,}000$, increasing $B$ from 1,000 to 10,000 raised runtime from 51.21 to 449.95 ms sequentially and from 49.19 to 419.69 ms vectorized, consistent with finite-sample $O(Bn)$ work. Speedup remained near parity (1.04x--1.07x); these timings do not establish asymptotic behavior.
+Original aggregate CSVs remain the primary evidence; original per-pair logs are unavailable, so their intervals cannot be reconstructed. The separate verification bundle includes paired timings, environment and source fingerprint. Code and reproduction commands are at \url{https://github.com/adiletbolat-stack/Enviroment}.
 
 \FloatBarrier

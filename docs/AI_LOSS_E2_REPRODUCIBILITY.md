@@ -1,5 +1,9 @@
 # AI Loss E2 Reproducibility
 
+For the final computational study, follow the [current README](../README.md) and [audit](FINAL_REPRODUCIBILITY_AUDIT.md). Run `python scripts/reproduce.py quick` or `python scripts/reproduce.py full` from the repository root. Each command creates a fresh directory, generates the tables and figures, and verifies the paired logs. The older direct commands below can reuse output paths. Keep them separate from preserved runs.
+
+## Earlier Stage 4 procedure
+
 Run all Python, pytest and Jupyter commands in the pinned `ai-companion-markers` image, Python 3.11.9. Use PowerShell from the repository root. The PowerShell host commands below query Docker metadata only; Python runs in the container.
 
 ```powershell

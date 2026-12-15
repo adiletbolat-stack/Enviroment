@@ -8,6 +8,16 @@ set -euo pipefail
 
 # E2 is an isolated secondary-analysis profile. Its fixture/benchmark path does
 # not call the historical synthetic marker pipeline or its paper generator.
+if [ -z "${PYTHON:-}" ]; then
+    if [ -x ".venv/Scripts/python.exe" ]; then
+        PYTHON=".venv/Scripts/python.exe"
+    elif [ -x ".venv/bin/python" ]; then
+        PYTHON=".venv/bin/python"
+    else
+        PYTHON="python"
+    fi
+fi
+
 PROFILE="synthetic"
 MODE=""
 E2_ARGS=()
@@ -27,24 +37,14 @@ if [ "$PROFILE" = "ai_loss_e2" ]; then
         esac
     done
     if [ -z "$MODE" ]; then echo "ai_loss_e2 requires --mode fixture|benchmark|empirical" >&2; exit 2; fi
-    exec python -m src.ai_loss_e2_cli "${E2_ARGS[@]}"
+    exec "$PYTHON" -m src.ai_loss_e2_cli "${E2_ARGS[@]}"
 elif [ "$PROFILE" != "synthetic" ]; then
     echo "Unsupported profile: $PROFILE" >&2
     exit 2
 fi
 
-if [ -z "${PYTHON:-}" ]; then
-    if [ -x ".venv/Scripts/python.exe" ]; then
-        PYTHON=".venv/Scripts/python.exe"
-    elif [ -x ".venv/bin/python" ]; then
-        PYTHON=".venv/bin/python"
-    else
-        PYTHON="python"
-    fi
-fi
-
 INPUT_ARG="${1:-}"
-if [ "$INPUT_ARG" = "--sample" ]; then
+if [ "$INPUT_ARG" = "--sample" ] || [ ! -f "data/synthetic/main_dataset.csv" ]; then
     INTERIM_OUT="data/interim/sample/analysis_set.csv"
     TABLES_OUT="results/sample/tables"
     FIGURES_OUT="results/sample/figures"

@@ -1,19 +1,14 @@
 \section{Introduction}
 \label{sec:introduction}
 
-Repeated-measures surveys compare multiple conditions within each respondent. Valid uncertainty estimates must retain this pairing rather than treat observations from one person as independent. Participant-level resampling offers a direct way to preserve that dependence, while bootstrap methods provide a general framework for estimating sampling variability and confidence intervals~\cite{efron1979bootstrap,efrontibshirani1986bootstrap,carpenterbithell2000bootstrap,fieldwelsh2007clusterbootstrap}.
+Repeated-measures surveys compare multiple conditions within each respondent. Valid uncertainty estimates must retain this pairing rather than treat observations from one person as independent. Participant-level resampling offers a direct way to preserve that dependence, while bootstrap methods provide a general framework for estimating sampling variability and confidence intervals~\cite{efron1979bootstrap,efrontibshirani1986bootstrap,carpenterbithell2000bootstrap,fieldwelsh2007clusterbootstrap,deen2020clusterbootstrap,hesterberg2015teachers}.
 
-The motivating application is anticipated mourning associated with AI companions. Published work examines reactions to AI product changes and reports aggregate survey findings; qualitative and longitudinal studies also document varied human--chatbot relationships~\cite{defreitas2026mourning,banks2024loss,croesantheunis2021mitsuku,skjuve2021companion,skjuve2022longitudinal}. The AI Loss E2 study used seven repeated entity conditions and a two-item anticipated-mourning measure. This project did not process its respondent records, and the published abstract's combined survey sample is not treated as the E2 sample. The application therefore motivates the computational task without serving as validation data.
+AI-companion loss motivates a repeated-measures survey comparing anticipated mourning across entities~\cite{defreitas2026mourning,banks2024loss}. Prior chatbot studies document the development and diversity of human--chatbot relationships~\cite{croesantheunis2021mitsuku,skjuve2021companion,skjuve2022longitudinal}. No respondent records were processed here.
 
-An implementation-level question remains for this workflow: how do sequential and bounded-batch vectorized computations compare when they calculate the same participant bootstrap estimator? Vectorized array operations can reduce interpreter overhead, but batching creates temporary gathered arrays and does not guarantee lower memory use or a speedup at every input size~\cite{harris2020numpy,virtanen2020scipy}. Bootstrap interval construction itself has well-known alternatives and tradeoffs~\cite{carpenterbithell2000bootstrap}; the comparison here concerns implementation of one fixed estimator, not competing inferential procedures. Reliable performance comparisons also require repeated paired measurements and transparent uncertainty reporting~\cite{kaliberajones2013benchmark}.
+\subsection{Related work and research gap}
+Chaibub Neto~\cite{chaibubneto2015speeding} compares a multinomial-weight bootstrap with loop implementations in R and reports declining speed gains as sample size increases. The bag of little bootstraps and subsampled double bootstrap change the resampling procedure to address large-data scalability~\cite{kleiner2014scalable,sengupta2016subsampled}. Our batch cap instead limits how many full-size replicates are processed together, preserving the estimator and participant population.
 
-This paper makes four contributions:
-\begin{itemize}
-  \item A participant-aware bootstrap mean-difference implementation for a repeated-measures analysis plan.
-  \item A bounded-batch vectorized implementation that uses the same participant indices and estimator as its sequential counterpart.
-  \item A paired benchmark across 12 fabricated-workload configurations with warm-ups, balanced execution order, and uncertainty for speedup.
-  \item An evaluation of observed numerical equivalence, runtime scaling, and process memory, with reproducibility practices grounded in prior guidance~\cite{wilson2014best,sandve2013reproducible}.
-\end{itemize}
+The question is how sequential and bounded-batch NumPy implementations compare for this paired mean-difference kernel. Array operations reduce explicit Python loops~\cite{harris2020numpy,virtanen2020scipy}, but memory costs may offset the gains. Performance comparisons require repeated measurements and attention to bias~\cite{kaliberajones2013benchmark,mytkowicz2009bias}. Our contribution is a controlled comparison with identical resampling indices, 12 workload configurations, paired runtime measurements, numerical agreement and process memory profiles, supported by documented software and evidence~\cite{wilson2014best,sandve2013reproducible}.
 
 The study addresses three research questions:
 \begin{itemize}
@@ -22,4 +17,3 @@ The study addresses three research questions:
   \item \textbf{RQ3:} How do sample size and resample count affect computational efficiency and memory consumption?
 \end{itemize}
 
-Section~\ref{sec:methodology} defines the estimator and benchmark. Section~\ref{sec:results} answers the research questions. Section~\ref{sec:limitations} states limitations and conclusions.

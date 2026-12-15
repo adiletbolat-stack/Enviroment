@@ -52,7 +52,7 @@ def load_data_and_tables(base_dir: Path = ROOT) -> dict[str, Any]:
             raise FileNotFoundError(f"Missing table file: {p}")
         return pd.read_csv(p, comment="#")
 
-    return {
+    tables = {
         "clean": df_clean,
         "raw": df_raw,
         "rq2_summary": read_csv_table(tbl_dir / "synthetic_rq2_group_summary.csv"),
@@ -61,6 +61,21 @@ def load_data_and_tables(base_dir: Path = ROOT) -> dict[str, Any]:
         "rq3_reg": read_csv_table(tbl_dir / "synthetic_rq3_regression.csv"),
         "corpus": read_csv_table(tbl_dir / "synthetic_corpus_descriptives.csv"),
     }
+
+
+    summary = tables["rq2_summary"].set_index("duration_group")
+    grouped = df_clean.groupby("duration_group")["dependence_per_1000"]
+    actual = grouped.agg(["count", "median", "mean", "std"]).rename(columns={"count": "n"})
+    actual["q25"] = grouped.quantile(0.25)
+    actual["q75"] = grouped.quantile(0.75)
+    actual["iqr"] = actual.q75 - actual.q25
+    pd.testing.assert_frame_equal(summary[actual.columns].sort_index(), actual.sort_index(),
+                                  check_dtype=False, rtol=1e-10, atol=1e-12)
+    total = tables["corpus"].set_index("duration_group").loc["TOTAL"]
+    if (total.n_authors != len(df_clean) or total.total_words != df_clean.word_count.sum()
+            or any(not tables[k]["n"].eq(len(df_clean)).all() for k in ("rq3_corr", "rq3_reg"))):
+        raise ValueError("Corpus or RQ3 tables disagree with the analysis set")
+    return tables
 
 
 def make_figures(df: pd.DataFrame, out_dir: Path) -> tuple[Path, Path]:
@@ -152,7 +167,7 @@ def make_figures(df: pd.DataFrame, out_dir: Path) -> tuple[Path, Path]:
     ax2.set_ylabel("Isolation Index ($I_i$ per 1k words)")
     ax2.text(
         0.05, 0.90,
-        r"Spearman $\rho_s = 0.136$, $p = 0.038$" + "\n" + r"OLS $\beta_1 = -0.129$, $N = 171$",
+        f"OLS slope = {slope:.3f}, N = {len(sub)}",
         transform=ax2.transAxes,
         fontsize=7,
         verticalalignment="top",
@@ -288,6 +303,7 @@ def make_tables_tex(data_dict: dict[str, Any], out_file: Path) -> None:
 
     # Extract dynamic values
     n_total = len(df_clean)
+    excluded = len(data_dict["raw"]) - n_total if data_dict["raw"] is not None else "---"
     n_nov = int(df_rq2_sum.loc[df_rq2_sum["duration_group"] == "<1 month", "n"].values[0])
     med_nov = float(df_rq2_sum.loc[df_rq2_sum["duration_group"] == "<1 month", "median"].values[0])
     iqr_nov = float(df_rq2_sum.loc[df_rq2_sum["duration_group"] == "<1 month", "iqr"].values[0])
@@ -349,22 +365,13 @@ def make_tables_tex(data_dict: dict[str, Any], out_file: Path) -> None:
 \\begin{{table}}[t]
 \\centering
 \\small
-\\caption{{Corpus Characteristics Before and After Quality Filtration (\\textit{{SYNTHETIC DATA -- pipeline test only}})}}
+\\caption{{Corpus Characteristics After Quality Filtration (\\textit{{SYNTHETIC DATA -- pipeline test only}})}}
 \\label{{tab:corpus_descriptives}}
 \\begin{{tabular}}{{lrrrrr}}
 \\toprule
 \\textbf{{Sample Stage / Strata}} & \\textbf{{Records ($N$)}} & \\textbf{{Replika}} & \\textbf{{Character.AI}} & \\textbf{{Total Words}} & \\textbf{{Excluded}} \\\\
 \\midrule
-Raw Synthetic Pool & 360 & 188 & 172 & 54,435 & --- \\\\
-\\quad Excluded: $w < 100$ words & 152 & 83 & 69 & --- & 152 \\\\
-\\quad Excluded: $w > 3,000$ words & 1 & 0 & 1 & --- & 1 \\\\
-\\quad Excluded: Sessions $\\notin [1, 21]$ & 4 & 2 & 2 & --- & 4 \\\\
-\\quad Excluded: Student unknown & 56 & 28 & 28 & --- & 56 \\\\
-\\midrule
-\\textbf{{Final Analysis Dataset}} & \\textbf{{171}} & \\textbf{{90}} & \\textbf{{81}} & \\textbf{{33,754}} & \\textbf{{189}} \\\\
-\\quad Group 1: $<1$ month & 38 & 17 & 21 & 7,593 & --- \\\\
-\\quad Group 2: $1$--$3$ months & 57 & 32 & 25 & 12,175 & --- \\\\
-\\quad Group 3: $>3$ months & 76 & 41 & 35 & 13,986 & --- \\\\
+Final Analysis Dataset & {n_total} & {(df_clean.platform == "Replika").sum()} & {(df_clean.platform == "Character.AI").sum()} & {df_clean.word_count.sum():,} & {excluded} \\\\
 \\bottomrule
 \\end{{tabular}}
 \\end{{table}}
@@ -384,10 +391,10 @@ $1$--$3$ months ($G_2$) & {n_mid} & {med_mid:.2f} & {iqr_mid:.2f} & {q25_mid:.2f
 $>3$ months ($G_3$) & {n_exp} & \\textbf{{{med_exp:.2f}}} & {iqr_exp:.2f} & {q25_exp:.2f}--{q75_exp:.2f} & {mean_exp:.2f} & {std_exp:.2f} \\\\
 \\midrule
 \\multicolumn{{7}}{{l}}{{\\textbf{{Hypothesis Tests ($H_0$: no difference vs $H_1$: monotonic increase)}}}} \\\\
-\\multicolumn{{3}}{{l}}{{Mann--Whitney $U$ ($G_3 > G_1$)}} & \\multicolumn{{4}}{{l}}{{$U = {u_stat:.1f}$, $p = {u_pval:.2e}$ ($p < 0.001$)}} \\\\
-\\multicolumn{{3}}{{l}}{{Cliff's delta ($\\delta$) [95\\% CI]}} & \\multicolumn{{4}}{{l}}{{\\textbf{{{delta_val:.3f}}} [{ci_low:.3f}, {ci_high:.3f}] (medium--large effect)}} \\\\
-\\multicolumn{{3}}{{l}}{{Kruskal--Wallis omnibus ($H$)}} & \\multicolumn{{4}}{{l}}{{$H = {kw_stat:.2f}$, $p = {kw_pval:.2e}$ ($p < 0.001$)}} \\\\
-\\multicolumn{{3}}{{l}}{{Jonckheere--Terpstra trend ($J$)}} & \\multicolumn{{4}}{{l}}{{$J = {jt_stat:.1f}$, $Z = {jt_z:.2f}$, $p = {jt_pval:.2e}$ ($p < 0.001$)}} \\\\
+\\multicolumn{{3}}{{l}}{{Mann--Whitney $U$ ($G_3 > G_1$)}} & \\multicolumn{{4}}{{l}}{{$U = {u_stat:.1f}$, $p = {u_pval:.2e}$}} \\\\
+\\multicolumn{{3}}{{l}}{{Cliff's delta ($\\delta$) [95\\% CI]}} & \\multicolumn{{4}}{{l}}{{\\textbf{{{delta_val:.3f}}} [{ci_low:.3f}, {ci_high:.3f}]}} \\\\
+\\multicolumn{{3}}{{l}}{{Kruskal--Wallis omnibus ($H$)}} & \\multicolumn{{4}}{{l}}{{$H = {kw_stat:.2f}$, $p = {kw_pval:.2e}$}} \\\\
+\\multicolumn{{3}}{{l}}{{Jonckheere--Terpstra trend ($J$)}} & \\multicolumn{{4}}{{l}}{{$J = {jt_stat:.1f}$, $Z = {jt_z:.2f}$, $p = {jt_pval:.2e}$}} \\\\
 \\bottomrule
 \\end{{tabular}}
 \\end{{table}}
@@ -402,12 +409,12 @@ $>3$ months ($G_3$) & {n_exp} & \\textbf{{{med_exp:.2f}}} & {iqr_exp:.2f} & {q25
 \\toprule
 \\textbf{{Model / Specification}} & \\textbf{{Predictor Variable}} & \\textbf{{Estimate / $\\rho_s$}} & \\textbf{{$p$-value}} & \\textbf{{$N$}} & \\textbf{{Interpretation}} \\\\
 \\midrule
-\\textbf{{Bivariate Monotonic}} & Duration (months) & $\\rho_s = {rho_dur:.3f}$ & ${p_dur:.3f}$ & 171 & Statistically significant trend \\\\
-& Sessions per week & $\\rho_s = {rho_sess:.3f}$ & ${p_sess:.3f}$ & 171 & Null retained ($p > 0.05$) \\\\
+\\textbf{{Bivariate Monotonic}} & Duration (months) & $\\rho_s = {rho_dur:.3f}$ & ${p_dur:.3f}$ & {n_total} & One-sided test \\\\
+& Sessions per week & $\\rho_s = {rho_sess:.3f}$ & ${p_sess:.3f}$ & {n_total} & One-sided test \\\\
 \\midrule
-\\textbf{{Controlled Regression}} & Intercept ($\\beta_0$) & ${b0:.3f}$ & --- & 171 & Baseline avoidance rate \\\\
-($I_i \\sim \\text{{Dur}} + \\text{{Sess}}$) & Duration ($\\beta_1$) & ${b_dur:.3f}$ & --- & 171 & Adjusted monthly change \\\\
-& Sessions ($\\beta_2$) & ${b_sess:.3f}$ & --- & 171 & Adjusted session change \\\\
+\\textbf{{Controlled Regression}} & Intercept ($\\beta_0$) & ${b0:.3f}$ & --- & {n_total} & Baseline avoidance rate \\\\
+($I_i \\sim \\text{{Dur}} + \\text{{Sess}}$) & Duration ($\\beta_1$) & ${b_dur:.3f}$ & --- & {n_total} & Adjusted monthly change \\\\
+& Sessions ($\\beta_2$) & ${b_sess:.3f}$ & --- & {n_total} & Adjusted session change \\\\
 \\bottomrule
 \\end{{tabular}}
 \\end{{table}}
@@ -416,7 +423,7 @@ $>3$ months ($G_3$) & {n_exp} & \\textbf{{{med_exp:.2f}}} & {iqr_exp:.2f} & {q25
 \\begin{{figure}}[t]
 \\centering
 \\includegraphics[width=\\columnwidth]{{reports/figures/study/study_results.pdf}}
-\\caption{{Quantitative findings for emotional dependence and social avoidance across duration strata (\\textit{{SYNTHETIC DATA -- pipeline test only}}). (a) Boxplots with overlaid strip observations show dependence markers per 1,000 words ($F_i$) across three usage durations. Whiskers span $1.5 \\times \\text{{IQR}}$; central line represents the group median. (b) Bivariate relationship between interaction duration (months) and the isolation--avoidance index ($I_i$). The solid red line indicates the linear OLS fit; shaded band shows the 95\\% bootstrap confidence interval ($B = 1,000$ resamples).}}
+\\caption{{Quantitative findings for emotional dependence and social avoidance across duration strata (\\textit{{SYNTHETIC DATA -- pipeline test only}}). (a) Boxplots with overlaid strip observations show dependence markers per 1,000 words ($F_i$) across three usage durations. Whiskers span $1.5 \\times \\text{{IQR}}$; central line represents the group median. (b) Bivariate relationship between interaction duration (months) and the isolation--avoidance index ($I_i$). The dashed orange line indicates the linear OLS fit; shaded band shows the 95\\% bootstrap confidence interval ($B = 1,000$ resamples).}}
 \\label{{fig:study_results}}
 \\end{{figure}}
 """
@@ -452,86 +459,29 @@ def make_markdown_section_4(data_dict: dict[str, Any], out_file: Path) -> None:
     b_dur = float(df_rq3_reg.loc[df_rq3_reg["term"] == "duration_months", "coef"].values[0])
     b_sess = float(df_rq3_reg.loc[df_rq3_reg["term"] == "sessions_per_week", "coef"].values[0])
 
-    content = f"""# 4. Experimental Results & Discussion (SYNTHETIC DATA — pipeline test only)
+    content = f"""# 4. Synthetic pipeline results
 
-> **CRITICAL REPRODUCIBILITY NOTICE:**  
-> The empirical results, descriptive tables, and inferential tests presented below were computed strictly on the synthetic test dataset (`data/synthetic/main_dataset.csv`, $N = 360$ raw records; $N = 171$ retained post-filtration). This dataset serves **exclusively to validate the computational pipeline, statistical routines, and data contracts**. It must **not** be interpreted as substantive evidence regarding human student psychology or AI companion interaction.
+{WATERMARK}
 
----
+## 4.1. Corpus
+The analysis retained {len(data_dict["clean"])} simulated records (Table \\ref{{tab:corpus_descriptives}}).
+These calculations support software validation only.
 
-## 4.1. Corpus Characteristics and Data Sanitization
+## 4.2. RQ2
+Table \\ref{{tab:rq2_results}} summarizes the three duration groups.
+Mann–Whitney U = {mwu_row["statistic"]:.1f}, p = {p_mwu:.3g}.
+Cliff's delta = {delta_val:.3f} (95% CI {ci_low:.3f} to {ci_high:.3f}).
+Kruskal–Wallis H = {kw_stat:.2f}, p = {kw_pval:.3g}.
+Jonckheere–Terpstra Z = {jt_z:.2f}, p = {jt_pval:.3g}.
 
-A total of $N = 360$ simulated textual submissions across two major companion platforms (Replika: $n = 188$, Character.AI: $n = 172$) were processed through the automated ingestion pipeline `src/load_dataset.py`. Quality filtering criteria, formally defined in `configs/study.yaml` (*ASSUMPTION, confirm: outlier and filtering bounds*), were applied sequentially:
+## 4.3. RQ3
+Table \\ref{{tab:rq3_results}} reports Spearman correlations for duration
+({dur_corr["spearman_rho"]:.3f}, p = {dur_corr["p_value"]:.3g}) and sessions
+({sess_corr["spearman_rho"]:.3f}, p = {sess_corr["p_value"]:.3g}).
+The fitted intercept is {b0:.3f} and the respective adjusted slopes are {b_dur:.3f} and {b_sess:.3f}.
 
-1. **Length filtration:** Submissions with token counts $w < 100$ words ($n = 152$) were discarded to preserve coding reliability.
-2. **Extreme text outlier:** A single extreme length submission of $4,500$ words (SYN0032, exceeding the $3,000$-word threshold) was excluded.
-3. **Usage intensity bounds:** Records exhibiting non-active usage ($0$ sessions, $n = 3$) or implausible activity (SYN0008 with $70$ sessions/week, exceeding the $21$ session limit) were pruned.
-4. **Target population relevance:** Submissions with unverified student status (`student_evidence == "unknown"`, $n = 56$) were removed.
-
-The clean analytical dataset comprises $N = 171$ unique user accounts across three duration strata: novice ($<1$ month, $n = 38$), intermediate ($1$--$3$ months, $n = 57$), and experienced ($>3$ months, $n = 76$). A complete descriptive audit is summarized in Table \\ref{{tab:corpus_descriptives}}.
-
-| Sample Stage / Strata | Records ($N$) | Replika | Character.AI | Total Words | Excluded |
-|:---|---:|---:|---:|---:|---:|
-| Raw Synthetic Pool | 360 | 188 | 172 | 54,435 | --- |
-| ↳ Excluded: $w < 100$ words | 152 | 83 | 69 | --- | 152 |
-| ↳ Excluded: $w > 3,000$ words | 1 | 0 | 1 | --- | 1 |
-| ↳ Excluded: Sessions $\\notin [1, 21]$ | 4 | 2 | 2 | --- | 4 |
-| ↳ Excluded: Student unknown | 56 | 28 | 28 | --- | 56 |
-| **Final Analysis Dataset** | **171** | **90** | **81** | **33,754** | **189** |
-| ↳ Group 1: $<1$ month | 38 | 17 | 21 | 7,593 | --- |
-| ↳ Group 2: $1$--$3$ months | 57 | 32 | 25 | 12,175 | --- |
-| ↳ Group 3: $>3$ months | 76 | 41 | 35 | 13,986 | --- |
-
-*Table \\ref{{tab:corpus_descriptives}}: Corpus breakdown before and after filtration (SYNTHETIC DATA — pipeline test only).*
-
----
-
-## 4.2. Research Question 2: Emotional Dependence Markers ($F_i$)
-
-Research Question 2 assesses whether prolonged user tenure is associated with elevated frequencies of emotional dependence markers ($F_i$, normalized per 1,000 words via Equation \\ref{{eq:f_marker}}). Per our methodological configuration (*ASSUMPTION, confirm: dependence composition*), $F_i$ pools markers of attachment, fear of loss, and daily support.
-
-As illustrated in Figure \\ref{{fig:study_results}}(a) and detailed in Table \\ref{{tab:rq2_results}}, median dependence frequency rises monotonically from $10.69$ markers/1k words in the novice group ($G_1$) to $11.70$ in the intermediate group ($G_2$), reaching $20.78$ in the experienced group ($G_3$).
-
-| Duration Group | $n$ | Median (IQR) | $p_{{25}}$--$p_{{75}}$ | Mean ± SD |
-|:---|---:|---:|---:|---:|
-| $<1$ month ($G_1$) | 38 | 10.69 (9.58) | 6.03--15.61 | 11.03 ± 7.81 |
-| $1$--$3$ months ($G_2$) | 57 | 11.70 (12.02) | 7.30--19.32 | 13.52 ± 9.36 |
-| $>3$ months ($G_3$) | 76 | **20.78** (23.93) | 9.31--33.24 | 24.59 ± 22.77 |
-
-*Table \\ref{{tab:rq2_results}}: Group-level dependence rates and inferential tests (SYNTHETIC DATA — pipeline test only).*
-
-The primary directional contrast between experienced ($>3$ months) and novice ($<1$ month) users confirms a statistically significant divergence under the Mann--Whitney $U$ test ($U = 2079.5$, $p = {p_mwu:.2e}$, one-sided, Equation \\ref{{eq:mwu}}). The non-parametric effect size is substantial: Cliff's delta $\\delta = {delta_val:.3f}$ with a 95% percentile bootstrap confidence interval of $[{ci_low:.3f}, {ci_high:.3f}]$ ($B = 2,000$ resamples, seed $42$, Equation \\ref{{eq:bootstrap_ci}}).
-
-Furthermore, omnibus testing demonstrates significant variation across the three groups (Kruskal--Wallis $H = {kw_stat:.2f}$, $p = {kw_pval:.2e}$), while the Jonckheere--Terpstra test confirms a directional monotonic trend ($J = 6206.5$, $Z = {jt_z:.2f}$, $p = {jt_pval:.2e}$, Equation \\ref{{eq:jonckheere}}).
-
----
-
-## 4.3. Research Question 3: Isolation–Avoidance Patterns ($I_i$)
-
-Research Question 3 examines whether user interaction duration and weekly engagement intensity exhibit a positive monotonic relationship with the isolation--avoidance index ($I_i$, Equation \\ref{{eq:i_marker}}). Statistical evaluations are reported in Table \\ref{{tab:rq3_results}}.
-
-Bivariate non-parametric correlation indicates a weak, statistically significant positive association between interaction duration (months) and $I_i$ (Spearman $\\rho_s = {float(dur_corr['spearman_rho']):.3f}$, $p = {float(dur_corr['p_value']):.3f}$, Equation \\ref{{eq:spearman}}). Conversely, interaction intensity measured by weekly sessions does not demonstrate a statistically significant monotonic association ($\\rho_s = {float(sess_corr['spearman_rho']):.3f}$, $p = {float(sess_corr['p_value']):.3f}$).
-
-| Model / Predictor | Metric / Estimate | $p$-value | $N$ | Interpretation |
-|:---|---:|---:|---:|:---|
-| Duration (months) | $\\rho_s = {float(dur_corr['spearman_rho']):.3f}$ | {float(dur_corr['p_value']):.3f} | 171 | Statistically significant ($p < 0.05$) |
-| Sessions per week | $\\rho_s = {float(sess_corr['spearman_rho']):.3f}$ | {float(sess_corr['p_value']):.3f} | 171 | Null retained ($p > 0.05$) |
-| Regression Intercept ($\\beta_0$) | ${b0:.3f}$ | --- | 171 | Baseline avoidance index |
-| Regression Duration ($\\beta_1$) | ${b_dur:.3f}$ | --- | 171 | Adjusted monthly slope |
-| Regression Sessions ($\\beta_2$) | ${b_sess:.3f}$ | --- | 171 | Adjusted weekly session slope |
-
-*Table \\ref{{tab:rq3_results}}: Bivariate correlation and multivariate regression models for isolation avoidance (SYNTHETIC DATA — pipeline test only).*
-
-In the multivariate ordinary least squares regression (Equation \\ref{{eq:regression}}), duration and sessions account for baseline variance, yielding fitted parameters $\\beta_0 = {b0:.3f}$, $\\beta_1 = {b_dur:.3f}$, and $\\beta_2 = {b_sess:.3f}$. The negative adjusted slope indicates that once baseline duration is modeled simultaneously with session frequency on this synthetic dataset, partial linear slopes differ from bivariate monotonic ranks.
-
----
-
-## 4.4. Visual Analysis
-
-![Study Results Multi-Panel Figure](reports/figures/study/study_results.png)  
-*Figure \\ref{{fig:study_results}}: Quantitative distributions and monotonic relationships for emotional dependence ($F_i$) and isolation ($I_i$) on synthetic benchmark data (SYNTHETIC DATA — pipeline test only). Panel (a) illustrates boxplots with overlaid strip observations across duration groups; whiskers represent $1.5 \\times \\text{{IQR}}$, and the central bar denotes the median. Panel (b) depicts interaction duration versus isolation avoidance with an OLS fit (red line) and a 95% bootstrap confidence band ($B = 1,000$ draws).*
-
----
+## 4.4. Figure
+Figure \\ref{{fig:study_results}} shows group distributions and a bivariate fit.
 
 ## 4.5. Methodological Placeholders (Collaborator Part B)
 

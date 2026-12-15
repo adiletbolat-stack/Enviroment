@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import ast
 import csv
 from pathlib import Path
@@ -11,14 +12,8 @@ import numpy as np
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "results/ai_loss_e2/benchmark/bootstrap_benchmark.csv"
-OUT = ROOT / "results/ai_loss_e2/stage5"
-FIG = OUT / "figures"
-TABLES = OUT / "tables"
-
-
-def read_rows() -> list[dict[str, str]]:
-    with SOURCE.open(newline="", encoding="utf-8") as f:
+def read_rows(source: Path) -> list[dict[str, str]]:
+    with source.open(newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
 
 
@@ -35,9 +30,20 @@ def memory(item: str) -> tuple[float, float]:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--run-dir", type=Path, default=ROOT / "results/ai_loss_e2")
+    run = parser.parse_args().run_dir
+    FIG = run / "stage5/figures"
+    TABLES = run / "stage5/tables"
     FIG.mkdir(parents=True, exist_ok=True)
     TABLES.mkdir(parents=True, exist_ok=True)
-    rows = read_rows()
+    rows = read_rows(run / "benchmark/bootstrap_benchmark.csv")
+    counts = {int(row["measured_pairs"]) for row in rows}
+    if len(counts) != 1:
+        raise ValueError("Expected one common pair count")
+    pair_count = counts.pop()
+    sizes = sorted({int(row["participants"]) for row in rows})
+    resamples = sorted({int(row["bootstrap_replicates"]) for row in rows})
 
     comparisons = []
     memories = []
@@ -70,7 +76,7 @@ def main() -> None:
             "sequential_additional_rss_mib": seq_delta,
             "vectorized_peak_process_rss_mib": vec_abs,
             "vectorized_additional_rss_mib": vec_delta,
-            "memory_capture": "isolated process ru_maxrss; includes NumPy native allocations",
+            "memory_capture": ast.literal_eval(row["memory_sequential"])["method"],
             "data_status": row["data_status"],
         })
 
@@ -91,7 +97,7 @@ def main() -> None:
     plt.rcParams.update({"font.size": 11, "axes.spines.top": False, "axes.spines.right": False})
     colors = {1000: "#0072B2", 5000: "#D55E00", 10000: "#009E73"}
     fig, ax = plt.subplots(figsize=(7.2, 4.5))
-    for b in (1000, 5000, 10000):
+    for b in resamples:
         group = [r for r in comparisons if r["bootstrap_replicates"] == b]
         group.sort(key=lambda x: x["participants"])
         x = np.array([r["participants"] for r in group])
@@ -99,15 +105,15 @@ def main() -> None:
         lo = y - np.array([r["paired_speedup_ci95_low"] for r in group])
         hi = np.array([r["paired_speedup_ci95_high"] for r in group]) - y
         ax.errorbar(x, y, yerr=np.vstack((lo, hi)), marker="o", capsize=3, linewidth=1.8,
-                    color=colors[b], label=f"{b:,} resamples")
+                    color=colors.get(b), label=f"{b:,} resamples")
     ax.axhline(1, color="#555555", linestyle="--", linewidth=1)
     ax.set(xlabel="Fabricated participant count", ylabel="Paired median speedup (sequential / vectorized)",
            title="Vectorized bootstrap speedup by workload size")
     ax.set_xscale("log")
-    ax.set_xticks([100, 500, 1000, 5000], labels=["100", "500", "1,000", "5,000"])
+    ax.set_xticks(sizes, labels=[f"{n:,}" for n in sizes])
     ax.legend(frameon=False, ncol=3, loc="upper right")
     ax.grid(axis="y", alpha=0.22)
-    fig.text(0.01, 0.01, "Synthetic workload; bars show bootstrap 95% CIs over 100 paired measurements.", fontsize=8)
+    fig.text(0.01, 0.01, f"Synthetic workload; bars show bootstrap 95% CIs over {pair_count} paired measurements.", fontsize=8)
     fig.tight_layout(rect=(0, 0.04, 1, 1))
     fig.savefig(FIG / "speedup_vs_participant_count.pdf", bbox_inches="tight")
     fig.savefig(FIG / "speedup_vs_participant_count.png", dpi=300, bbox_inches="tight")
@@ -118,14 +124,14 @@ def main() -> None:
         (axes[0], "sequential", "sequential_median_ms", "#0072B2", "Sequential"),
         (axes[1], "vectorized", "vectorized_median_ms", "#D55E00", "Vectorized"),
     ]:
-        for b in (1000, 5000, 10000):
+        for b in resamples:
             group = [r for r in comparisons if r["bootstrap_replicates"] == b]
             group.sort(key=lambda x: x["participants"])
             ax.plot([r["participants"] for r in group], [r[key] for r in group], marker="o",
-                    color=colors[b], linewidth=1.8, label=f"B={b:,}")
+                    color=colors.get(b), linewidth=1.8, label=f"B={b:,}")
         ax.set_xscale("log")
         ax.set_yscale("log")
-        ax.set_xticks([100, 500, 1000, 5000], labels=["100", "500", "1,000", "5,000"])
+        ax.set_xticks(sizes, labels=[f"{n:,}" for n in sizes])
         ax.set_xlabel("Fabricated participant count", fontsize=12)
         ax.set_ylabel("Median bootstrap runtime (ms)", fontsize=12)
         ax.set_title(label, fontsize=12, pad=7)

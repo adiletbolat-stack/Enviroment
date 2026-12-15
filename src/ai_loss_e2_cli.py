@@ -136,7 +136,6 @@ def _environment() -> dict[str, object]:
 
 def _memory_worker(n: int, reps: int, seed: int, implementation: str) -> dict[str, object]:
     """Measure isolated-process peak RSS; Linux ru_maxrss includes NumPy native buffers."""
-    import resource
     import psutil
 
     differences = np.random.default_rng(seed).normal(size=n)
@@ -144,10 +143,16 @@ def _memory_worker(n: int, reps: int, seed: int, implementation: str) -> dict[st
     baseline_rss = int(process.memory_info().rss)
     function = bootstrap_means_sequential if implementation == "sequential" else bootstrap_means_vectorized
     function(differences, index_batches(n, reps, seed + 1, batch_size=256))
-    peak_kib = int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
-    peak_rss = peak_kib * 1024
+    if sys.platform == "win32":
+        peak_rss = process.memory_info().peak_wset
+        method = "isolated subprocess psutil peak working set"
+    else:
+        import resource
+        peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+        peak_rss = peak if sys.platform == "darwin" else peak * 1024
+        method = "isolated subprocess resource.getrusage(RUSAGE_SELF).ru_maxrss"
     return {
-        "status": "ok", "method": "isolated subprocess resource.getrusage(RUSAGE_SELF).ru_maxrss",
+        "status": "ok", "method": method,
         "captures_native_allocations": True, "peak_process_rss_bytes": peak_rss,
         "baseline_rss_bytes": baseline_rss, "peak_rss_delta_bytes": max(0, peak_rss - baseline_rss),
     }
@@ -223,6 +228,7 @@ def run_benchmark(output: Path, participants: list[int], replicates: list[int], 
     if any(n < 2 for n in participants) or any(b < 1 for b in replicates):
         raise ValueError("Participant counts and bootstrap resample counts must be positive")
     rows = []
+    pairs = []
     rng = np.random.default_rng(seed)
     for n in participants:
         differences = rng.normal(loc=0.15, scale=1.2, size=n)
@@ -249,7 +255,12 @@ def run_benchmark(output: Path, participants: list[int], replicates: list[int], 
                     (seq_times if method == "sequential" else vec_times).append(elapsed)
                 seq, vec = outputs["sequential"], outputs["vectorized"]
                 deltas.append(float(np.max(np.abs(seq - vec))))
-            if max(deltas) > 1e-12:
+                pairs.append({
+                    "participants": n, "bootstrap_replicates": b, "seed": run_seed,
+                    "first": order[run], "sequential_seconds": seq_times[-1],
+                    "vectorized_seconds": vec_times[-1], "max_abs_error": deltas[-1],
+                })
+            if not np.isfinite(deltas).all() or max(deltas) > 1e-12:
                 raise RuntimeError("Sequential/vectorized bootstrap equivalence tolerance exceeded")
             seq_med, vec_med = statistics.median(seq_times), statistics.median(vec_times)
             speedup = _speedup_summary(np.asarray(seq_times) / np.asarray(vec_times), seed + n + b)
@@ -260,7 +271,7 @@ def run_benchmark(output: Path, participants: list[int], replicates: list[int], 
             rows.append({
                 "participants": n, "bootstrap_replicates": b, "measured_pairs": measured_runs,
                 "warmup_runs_per_implementation": warmup_runs,
-                "execution_order_balanced": True,
+                "execution_order_balanced": measured_runs % 2 == 0,
                 "timed_scope": "bootstrap kernel including resampling index generation; excludes fabricated participant-vector generation",
                 "sequential_median_seconds": seq_med, "vectorized_median_seconds": vec_med,
                 "sequential_iqr_seconds": float(seq_q3 - seq_q1),
@@ -275,6 +286,7 @@ def run_benchmark(output: Path, participants: list[int], replicates: list[int], 
             })
     destination = output / "benchmark"
     destination.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame(pairs).to_csv(destination / "paired_timings.csv", index=False)
     pd.DataFrame(rows).to_csv(destination / "bootstrap_benchmark.csv", index=False)
     benchmark_figure(rows, destination / "figures")
     bundle = {"bundle_version": "ai-loss-e2-result-v1", "run_id": "benchmark-" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ"), "execution_mode": "benchmark", "data_status": "fabricated workload; not real-dataset performance", "dataset_provenance": {"sha256": None, "workload": "generated deterministically in memory"}, "configuration_checksum": _profile_sha256(), "code_version": _code_version(), "environment": _environment(), "random_seeds": {"benchmark": seed}, "benchmark": rows}
