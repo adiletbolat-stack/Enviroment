@@ -1,0 +1,12 @@
+﻿Stage 8.1 independent Overleaf archive validation
+Archive: reports/ieee/stage6_bootstrap_overleaf.zip
+Source file count: 15
+Compile: latexmk success in enviroment-ieee-latex:bookworm-2026-12
+PDF pages: 4
+Page size: US Letter, 612 x 792 pt
+PDF bytes: 233315
+LaTeX/BibTeX warnings: 0
+Undefined citations/references: 0
+Overfull/underfull boxes: 0
+No benchmark rerun; archive built from final source and the existing aggregate evidence and figures.
+

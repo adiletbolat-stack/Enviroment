@@ -6,6 +6,33 @@
 # 4. Benchmarking verification
 set -euo pipefail
 
+# E2 is an isolated secondary-analysis profile. Its fixture/benchmark path does
+# not call the historical synthetic marker pipeline or its paper generator.
+PROFILE="synthetic"
+MODE=""
+E2_ARGS=()
+if [ "${1:-}" = "--profile" ]; then
+    PROFILE="${2:-}"
+    if [ -z "$PROFILE" ]; then echo "--profile requires a value" >&2; exit 2; fi
+    shift 2
+fi
+if [ "$PROFILE" = "ai_loss_e2" ]; then
+    while [ "$#" -gt 0 ]; do
+        case "$1" in
+            --mode) MODE="${2:-}"; E2_ARGS+=(--mode "$MODE"); shift 2 ;;
+            --input|--manifest|--output|--participants|--replicates|--measured-runs|--warmup-runs|--fixture-n|--bootstrap-reps|--seed)
+                if [ "$#" -lt 2 ]; then echo "$1 requires a value" >&2; exit 2; fi
+                E2_ARGS+=("$1" "$2"); shift 2 ;;
+            *) echo "Unsupported ai_loss_e2 argument: $1" >&2; exit 2 ;;
+        esac
+    done
+    if [ -z "$MODE" ]; then echo "ai_loss_e2 requires --mode fixture|benchmark|empirical" >&2; exit 2; fi
+    exec python -m src.ai_loss_e2_cli "${E2_ARGS[@]}"
+elif [ "$PROFILE" != "synthetic" ]; then
+    echo "Unsupported profile: $PROFILE" >&2
+    exit 2
+fi
+
 if [ -z "${PYTHON:-}" ]; then
     if [ -x ".venv/Scripts/python.exe" ]; then
         PYTHON=".venv/Scripts/python.exe"

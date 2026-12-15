@@ -1,0 +1,7 @@
+﻿# Stage 6 IEEE paper report
+
+The modular IEEE conference source is in `reports/ieee/stage6_bootstrap/`, with the Overleaf archive at `reports/ieee/stage6_bootstrap_overleaf.zip` and compiled four-page PDF at `reports/ieee/stage6_bootstrap/main.pdf`. The historical IEEE project was preserved.
+
+The manuscript describes one participant-level bootstrap estimator with sequential and bounded-batch vectorized implementations. It reports only synthetic-kernel benchmark evidence; no respondent-level records were analyzed, no AI Loss behavioral outcomes were reproduced, the proposed protocol remains unapproved, and R/Python parity is unverified. Its 15 peer-reviewed references plus one separately identified preregistration were checked in the Stage 7 audit. No Zotero synchronization is claimed.
+
+The corrected evidence files and aggregate benchmark CSVs are packaged in the project. The full Docker test suite passed 79 tests with no skips. Stage 8 established a dedicated LaTeX Docker toolchain, compiled the paper with no LaTeX/BibTeX warnings or box warnings, verified four pages, and visually inspected every page. The final PDF, compilation evidence, and updated archive are listed in [`AI_LOSS_E2_STAGE8_COMPILATION_REPORT.md`](AI_LOSS_E2_STAGE8_COMPILATION_REPORT.md). The remaining pre-submission check is author confirmation of the carried-forward names, affiliation, and contact addresses.

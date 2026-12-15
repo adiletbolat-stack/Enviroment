@@ -119,6 +119,25 @@ $p = 6.67 \times 10^{-6}$ \\
 
 \end{table}
 
+% --- Table 3: RQ3 Results (restored from the existing synthetic summary CSVs) ---
+\begin{table}[htbp]
+\centering
+\small
+\caption{Duration and Weekly Interaction Associations with the Isolation--Avoidance Index (\textit{SYNTHETIC DATA -- pipeline test only})}
+\label{tab:rq3_results}
+\begin{tabular}{llrrr}
+\toprule
+Model & Predictor & Estimate & $p$-value & $N$ \\
+\midrule
+Bivariate Spearman & Duration (months) & $\rho_s=0.136$ & 0.038 & 171 \\
+Bivariate Spearman & Sessions per week & $\rho_s=0.082$ & 0.144 & 171 \\
+Controlled OLS & Intercept & $\beta_0=7.897$ & 0.012 & 171 \\
+Controlled OLS & Duration (months) & $\beta_1=-0.129$ & 0.645 & 171 \\
+Controlled OLS & Sessions per week & $\beta_2=-0.619$ & 0.278 & 171 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 % --- Figure Subcaption LaTeX Environment ---
 \begin{figure}[t]
 \centering

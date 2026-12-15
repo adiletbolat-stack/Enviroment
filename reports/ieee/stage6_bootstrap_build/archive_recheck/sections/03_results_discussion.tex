@@ -1,0 +1,52 @@
+\section{Results and Discussion}
+\label{sec:results}
+
+\subsection{Numerical equivalence (RQ1)}
+Across all 12 configurations and 100 paired measurements per configuration, the maximum observed absolute difference between sequential and vectorized bootstrap estimate vectors was 0.0. Thus, the implementations were numerically identical on the tested generated inputs. Unit tests also compare both implementations on fixed resampling indices against the same estimator and verify percentile quantiles on a hand-checkable vector. The broader Docker suite passed 79 tests. These checks support equivalence for tested inputs and code paths; they do not prove equivalence for all data, platforms, or future changes.
+
+\subsection{Execution time (RQ2)}
+Table~\ref{tab:runtime} reports the $B=5{,}000$ slice. The paired speedup uses the median of per-pair ratios rather than a ratio of rounded median latencies. For this slice, speedup declined from 10.08x at $n=100$ to 1.04x at $n=5{,}000$. Across all 12 configurations it ranged from 1.04x to 10.08x. The full tested range is presented in Fig.~\ref{fig:speedup}; its error bars show paired-speedup percentile intervals.
+
+\begin{table}[!b]
+\caption{Bootstrap Runtime at $B=5{,}000$ (Fabricated Workloads)}
+\label{tab:runtime}
+\centering
+\footnotesize
+\begin{tabular}{rrrr}
+\toprule
+$n$ & Sequential (ms) & Vectorized (ms) & Paired speedup [95\% CI] \\
+\midrule
+100 & 40.37 & 4.11 & 10.08 [9.29, 10.61] \\
+500 & 49.91 & 17.12 & 2.98 [2.82, 3.15] \\
+1,000 & 67.28 & 37.27 & 1.84 [1.75, 1.91] \\
+5,000 & 238.24 & 224.16 & 1.04 [1.01, 1.07] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!b]
+\centering
+\includegraphics[width=\columnwidth]{figures/speedup_vs_participant_count.pdf}
+\caption{Paired median speedup by participant count and resample count. Error bars show percentile 95\% intervals over 100 paired measurements. All inputs are fabricated.}
+\label{fig:speedup}
+\end{figure}
+
+\subsection{Scaling and memory (RQ3)}
+Figure~\ref{fig:runtime-scaling} shows median runtime increasing with both participant and resample counts. Across 24 implementation subprofiles, absolute peak RSS was 164.91--173.12 MiB; additional RSS was 21.02--29.25 MiB sequentially and 21.34--29.30 MiB vectorized, with no measured memory reduction.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/runtime_scaling.pdf}
+\caption{Median bootstrap runtime by participant and resample counts (log axes). Workloads are fabricated.}
+\label{fig:runtime-scaling}
+\end{figure}
+
+Relative speedup decreased toward parity as $n$ increased. The cause was not isolated; indexing, allocation, cache, and memory-access costs are plausible mechanisms requiring profiling. These timings do not estimate runtime on the real survey pipeline.
+
+For $B=5{,}000$, all paired-speedup intervals exceeded 1.0 (Table~\ref{tab:runtime}); they quantify variability among the 100 observed pairs, not across machines or sessions. The near-parity result at $n=5{,}000$ contrasts with larger gains at smaller sizes; portability and mechanism remain untested.
+
+At the largest workload, vectorization had slightly higher additional RSS, with substantially overlapping ranges. Runtime gains therefore did not correspond to measured memory savings; deployment choices should be checked on the target machine and workload.
+
+At $n=5{,}000$, increasing $B$ from 1,000 to 10,000 raised runtime from 51.21 to 449.95 ms sequentially and from 49.19 to 419.69 ms vectorized, consistent with finite-sample $O(Bn)$ work. Speedup remained near parity (1.04x--1.07x); these timings do not establish asymptotic behavior.
+
+\FloatBarrier

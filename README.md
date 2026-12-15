@@ -230,3 +230,77 @@ Restart and run [`notebooks/01_data_analysis.ipynb`](notebooks/01_data_analysis.
 The research-question analyses rely on synthetic data and serve to validate the reproducibility of the pipeline. They do not constitute empirical findings about real students or AI-companion users.
 
 The paired comparison was captured on one Windows 11 / CPython 3.12.4 / Intel i5-9300H machine with 17.01 GB RAM. The load-test data came from a separate Windows 10 / CPython 3.13.0 / Intel i5-10300H run whose RAM metadata is unavailable. Neither result should be generalized to other hardware or production systems without additional measurements.
+
+## Research profile status
+
+The existing marker-rate analysis and Task 3 benchmark remain historical, synthetic-only demonstrations. A separate AI Loss E2 survey-analysis profile is implemented under `src/analysis/` and `src/datasets/`; its synthetic fixture and benchmark paths are verified, while respondent-level empirical execution remains disabled. It studies anticipated mourning across repeated entity conditions and does not measure the original student, emotional-dependence, or isolation/avoidance research questions. No AI Loss respondent data have been copied into this repository or analyzed here. See the [draft protocol](docs/AI_LOSS_E2_ANALYSIS_PROTOCOL.md), [data contract](docs/AI_LOSS_E2_DATA_CONTRACT.md), [implementation report](docs/AI_LOSS_E2_IMPLEMENTATION_REPORT.md), and [Stage 4 readiness report](docs/AI_LOSS_E2_STAGE4_READINESS_REPORT.md) for governance gates and status.
+
+Run the privacy-safe fixture pipeline in Docker:
+
+```powershell
+docker run --rm -v "${PWD}:/work" -w /work ai-companion-markers bash scripts/run_all.sh --profile ai_loss_e2 --mode fixture
+```
+
+---
+
+## AI Loss E2 computational study and IEEE paper
+
+### Research title and objective
+
+**Computational Efficiency of Participant-Level Bootstrap Inference in Repeated-Measures Surveys** evaluates two implementations of the same paired participant-bootstrap mean-difference analysis. The objective is to assess numerical agreement, runtime, and memory behavior across synthetic workload sizes while preserving the estimator, shared resampling indices, and confidence-interval calculation.
+
+### Research questions
+
+- **RQ1:** Does bounded-batch vectorization preserve the numerical results of sequential participant-level bootstrap inference?
+- **RQ2:** To what extent does vectorization improve bootstrap execution time?
+- **RQ3:** How do sample size and resample count affect computational efficiency and memory consumption?
+
+### Implementations and architecture
+
+The sequential baseline gathers one participant-index row at a time and computes its mean. The bounded-batch vectorized method gathers up to 256 rows at once and reduces along the participant axis. Both receive the same seeded participant-index batches, retain the same B bootstrap estimates, and use the same percentile confidence interval. Both have O(Bn) time complexity; batching changes implementation constants, not the estimator or asymptotic order.
+
+Flow: paired participant differences -> shared seeded index batches -> sequential row-wise gather and mean or bounded-batch gather and axis reduction -> store B estimates -> percentile interval. The diagram and full mathematical definition are in the [paper Methodology](reports/ieee/stage6_bootstrap/sections/02_methodology.tex).
+
+### Experimental findings
+
+The benchmark covered 12 combinations of participant count (100, 500, 1,000, 5,000) and resample count (1,000, 5,000, 10,000), with seed 42, 20 warm-ups and 100 paired measurements per configuration. The maximum observed absolute numerical discrepancy was **0.0** across all 12 configurations. Paired median speedups ranged from **1.04x to 10.08x**; performance approached parity at 5,000 participants. The measured memory ranges were similar, with no observed memory advantage for vectorization.
+
+These are computational results on synthetic normally distributed workloads. **No original respondent-level records were analyzed**, and the timings are not empirical results about survey participants or the real survey pipeline.
+
+### Reproduction
+
+Run Python, pytest, and Jupyter only inside the project Docker image. From PowerShell at the repository root:
+
+```powershell
+docker run --rm -v "${PWD}:/work" -w /work ai-companion-markers bash scripts/run_all.sh --profile ai_loss_e2 --mode fixture
+
+docker run --rm -v "${PWD}:/work" -w /work ai-companion-markers bash scripts/run_all.sh --profile ai_loss_e2 --mode benchmark --participants 100,500,1000,5000 --replicates 1000,5000,10000 --warmup-runs 20 --measured-runs 100 --seed 42
+
+docker run --rm -v "${PWD}:/work" -w /work ai-companion-markers python -m pytest -q -rs
+```
+
+Benchmark outputs are regenerated under ignored `results/ai_loss_e2/`. The empirical-data mode remains gated and is not part of this reproduction workflow. See the [reproduction guide](docs/AI_LOSS_E2_REPRODUCIBILITY.md) for metadata and authorization requirements.
+
+### Final paper and submission artifacts
+
+- [Final four-page IEEE PDF](reports/ieee/stage6_bootstrap/main.pdf)
+- [Overleaf-compatible ZIP](reports/ieee/stage6_bootstrap_overleaf.zip)
+- [LaTeX main file](reports/ieee/stage6_bootstrap/main.tex) and modular sections in `reports/ieee/stage6_bootstrap/sections/`
+- [Verified bibliography](reports/ieee/stage6_bootstrap/references.bib)
+- Vector figures and 300-DPI PNGs in `reports/ieee/stage6_bootstrap/figures/`
+- Aggregate benchmark evidence in `reports/ieee/stage6_bootstrap/evidence/`
+- [Task 4 compliance checklist](docs/AI_LOSS_E2_TASK4_COMPLIANCE_CHECKLIST.md), [final submission checklist](docs/AI_LOSS_E2_FINAL_SUBMISSION_CHECKLIST.md), and [compilation report](docs/AI_LOSS_E2_STAGE8_COMPILATION_REPORT.md)
+
+Compile the paper with Docker Desktop and the pinned LaTeX image:
+
+```powershell
+.\scripts\build_stage6_paper.ps1 -Clean
+```
+
+The script rebuilds the TeX image, compiles the paper, checks the log and exact page count, and renders 200-DPI page previews. The source and figure PDFs retain the official IEEEtran conference layout.
+
+### Scientific limitations
+
+The benchmark uses generated synthetic-normal inputs on one Docker Desktop/WSL 2 environment. It does not establish runtime on real survey records, other machines, or other implementations. Only one maximum batch size was tested; hardware profiling, cross-platform replication, missing-data behavior, and independent R/Python parity remain unverified. The proposed survey protocol remains a draft, and the paper reports no respondent-level or behavioral findings. Historical marker-rate analyses and the separate Task 3 benchmark elsewhere in this README remain distinct projects.
+
+Related materials: [analysis protocol](docs/AI_LOSS_E2_ANALYSIS_PROTOCOL.md), [architecture](docs/AI_LOSS_E2_ARCHITECTURE.md), [statistical verification](docs/AI_LOSS_E2_STATISTICAL_VERIFICATION.md), [experimental results](docs/AI_LOSS_E2_FINAL_EXPERIMENTAL_RESULTS.md), [Stage 5 report](docs/AI_LOSS_E2_STAGE5_EXECUTION_REPORT.md), and [Stage 7 audit](docs/AI_LOSS_E2_STAGE7_FINAL_AUDIT.md).

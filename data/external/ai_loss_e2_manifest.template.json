@@ -1,0 +1,16 @@
+{
+  "dataset_release": "REPLACE_WITH_APPROVED_RELEASE_ID",
+  "source_repository_url": "https://github.com/Ethical-Intelligence-Lab/ai_loss",
+  "source_commit": "REPLACE_WITH_IMMUTABLE_COMMIT",
+  "dataset_sha256": "REPLACE_WITH_SHA256_OF_AUTHORIZED_LOCAL_FILE",
+  "data_use_authorization": "pending",
+  "privacy_review": "pending",
+  "schema_version": "ai-loss-e2-v1.1",
+  "schema_status": "pending",
+  "protocol_version": "ai-loss-e2-protocol-v1.1",
+  "protocol_sha256": "REPLACE_WITH_SHA256_OF_APPROVED_PROTOCOL_FILE",
+  "protocol_status": "draft",
+  "empirical_execution_approved": false,
+  "authorization_document": "REPLACE_WITH_SEPARATE_DATA_USE_AUTHORIZATION_JSON",
+  "protocol_approval_document": "REPLACE_WITH_SEPARATE_PROTOCOL_APPROVAL_JSON"
+}
