@@ -2,7 +2,7 @@
 
 **Anna Merkulova and Adilet Bolat** · Narxoz University · Research Methods (SCOM3001)
 
-[Final IEEE paper](reports/ieee/stage6_bootstrap/main.pdf) · [Archived evidence](reports/ieee/stage6_bootstrap/evidence/) · [Reproducibility audit](docs/FINAL_REPRODUCIBILITY_AUDIT.md)
+[Final IEEE paper](reports/ieee/stage6_bootstrap/main.pdf) · [Overleaf archive](reports/ieee/stage6_bootstrap_overleaf.zip) · [Response to Reviewers](docs/Response_to_Reviewers_P352.md) · [Source code](src/analysis/bootstrap.py) · [Experimental evidence](reports/ieee/stage6_bootstrap/evidence/) · [Reproduction instructions](docs/AI_LOSS_E2_REPRODUCIBILITY.md) · [Automated tests](tests/) · [Research limitations](#limitations) · [Reproducibility audit](docs/FINAL_REPRODUCIBILITY_AUDIT.md)
 
 ## Abstract
 
