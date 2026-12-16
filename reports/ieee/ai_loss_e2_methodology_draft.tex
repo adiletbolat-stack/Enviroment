@@ -1,0 +1,93 @@
+% Draft section only. Empirical Results and Conclusion remain pending.
+% Intended for reports/ieee/main.tex, which supplies IEEEtran, amsmath,
+% amssymb, graphicx, booktabs, TikZ, and hyperref.
+\title{A Participant-Level Reanalysis of Anticipated Mourning Across AI and Non-AI Entities}
+
+\begin{abstract}
+Published survey research has compared anticipated mourning for an AI companion with responses to other entities. This project proposes a transparent secondary analysis of the published repeated-measures survey, focused on paired estimands, participant-level uncertainty, multiplicity control, and sensitivity to the original source-code analysis. The protocol specifies six two-sided AI-companion contrasts for the two-item anticipated-mourning composite, participant bootstrap percentile intervals, Holm family-wise correction, paired rank sensitivities, and an exploratory within/between model of reported weekly interaction frequency. This is an analysis plan, not a report of new empirical findings. No respondent records have been loaded. Data-use authorization, privacy review, eligibility derivation, and researcher protocol approval remain pending. Synthetic fixtures are reserved for implementation verification and will not be placed in empirical tables or figures.
+\end{abstract}
+
+\begin{IEEEkeywords}
+AI companions, anticipated mourning, repeated measures, secondary analysis, statistical reproducibility
+\end{IEEEkeywords}
+
+\section{Introduction}
+Conversational AI products increasingly support sustained social interaction. Recent published work examines users' emotional responses to anticipated loss and system change \cite{defreitasMourningAICompanions2026}. The present project does not claim discovery of the original study's central result. Instead, it proposes an independent secondary analysis that makes the participant-level contrast, uncertainty calculations, multiplicity family, and differences from the original analysis explicit.
+
+\subsection{Research gap and questions}
+The published study reports a repeated-measures design and source-code analyses, including long-row ANCOVA and comparisons between the AI-companion condition and six other entities \cite{defreitasMourningAICompanions2026}. A reproducible reanalysis can clarify how complete-pair estimation, a fixed six-test family, and participant resampling affect the estimates and their uncertainty. This is an estimator-sensitivity and audit contribution; the proposed work does not assert that the original analysis was invalid.
+
+\textbf{RQ1:} What is the mean within-participant difference in anticipated mourning between the AI companion and each of the six non-AI entities?  
+\textbf{RQ2:} How sensitive are the estimates and uncertainty to paired rank-based and complete-block analyses and to the source-code ANCOVA specification?  
+\textbf{RQ3:} How are condition-specific hours per week associated with mourning, after separating between- and within-participant frequency variation?
+
+\subsection{Contributions}
+The planned contributions are: (1) a versioned, approval-pending statistical protocol; (2) participant-level paired estimates, bootstrap uncertainty, and a prespecified Holm family; (3) a clearly labeled source-method port and sensitivity analysis; and (4) a privacy-minimized, fail-closed, reproducible analysis pipeline. These are methodological contributions, not novel empirical claims.
+
+\section{Methodology}
+\subsection{Study and measurement}
+The source survey measures anticipated loss for seven within-participant conditions: AI companion, favorite app, brand, game character, voice assistant, pet, and car. Mourning is measured by two 0--100 items anchored from Strongly Disagree to Strongly Agree. The source-defined composite is their arithmetic mean when both items are present. The items are study-specific and are not treated as a diagnostic grief or dependence scale \cite{defreitasMourningAICompanions2026}. The preregistration's study-population and source-code eligibility rules require custodian verification before access \cite{defreitasMourningPreregistration2024}.
+
+\subsection{Estimand and primary inference}
+Let $Y_{icq}$ be item $q$ for participant $i$ and condition $c$. The score and paired contrast are
+\begin{equation}
+M_{ic}=\frac{Y_{ic1}+Y_{ic2}}{2},\quad
+D_{ic}=M_{i,\mathrm{AI}}-M_{ic},\quad
+\Delta_c=\mathbb{E}[D_{ic}].
+\label{eq:e2_estimand}
+\end{equation}
+Equation~\ref{eq:e2_estimand} defines a raw-scale mean difference; a positive value indicates higher anticipated mourning for the AI-companion condition. The standardized paired effect is $d_z=\bar D_c/s_{D_c}$, using the sample SD of paired differences. Each of the six contrasts uses complete pairs and a two-sided paired $t$-test with $df=n_c-1$. Report paired $n$, mean and median difference, SD, $d_z$, test statistic, raw p-value, and marginal 95\% Student-$t$ interval. Apply Holm correction across the six primary mourning p-values at family-wise $\alpha=0.05$.
+
+The percentile interval resamples participants, preserving each paired observation, with 5,000 resamples and seed 42. This percentile interval estimates uncertainty in the mean difference and is distinct from the parametric $t$ interval. Marginal $t$ intervals are not simultaneous intervals. For fewer than two finite pairs, the contrast is not estimable; for zero-variance differences, undefined $t$ statistics and intervals remain undefined. The all-zero case has an explicit $p=1$ convention; no undefined estimate is changed to zero.
+
+\subsection{Sensitivity and exploratory analyses}
+Wilcoxon signed-rank tests are two-sided, omit zero differences under the prespecified SciPy Wilcox convention, and address ranks rather than the raw mean; a location interpretation requires symmetry. Friedman uses complete seven-condition blocks and tests an omnibus rank difference, not a pairwise contrast. The source-code reference method is a Type-I long-row ANCOVA with frequency entered before entity and `aicomp` as the treatment reference. It is not participant-clustered and is not the primary method.
+
+For exploratory frequency analysis, $\bar F_i$ is participant $i$'s mean observed hours per week across entities and $F_{ic}^{W}=F_{ic}-\bar F_i$. Fit $M_{ic}=\beta_0+\alpha_c+\beta_B\bar F_i+\beta_W F_{ic}^{W}+u_{ic}$ with participant-clustered covariance and a cluster-based $t$ reference using $df=G-1$ for $G$ participants. This is an observational association and supports no causal interpretation.
+
+\subsection{Privacy-aware pipeline}
+The pipeline applies the audited completion, two attention-check, bot-score, duplicate, and comprehension rules, then requires custodian-produced companion-category and study-population eligibility flags. It accepts only the versioned analysis allowlist, checks provenance and checksums, and writes aggregate outputs only.
+
+Figure~\ref{fig:e2_architecture_draft} specifies the proposed gated flow from an authorized release to disclosure-reviewed outputs.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  node distance=3mm,
+  stage/.style={draw, rounded corners, align=center, text width=0.88\columnwidth, minimum height=5mm, font=\footnotesize},
+  flow/.style={-{Latex[length=1.4mm]}, thick}
+]
+\node[stage] (release) {Authorized, de-identified release + separate approval records};
+\node[stage, below=of release] (provenance) {Provenance, checksum, protocol and schema gate};
+\node[stage, below=of provenance] (privacy) {Header allowlist, privacy checks, eligibility audit};
+\node[stage, below=of privacy] (score) {Two-item scoring + participant-preserving reshape};
+\node[stage, below=of score] (inference) {Primary paired inference + prespecified sensitivities};
+\node[stage, below=of inference] (output) {Minimum-cell control + aggregate-only outputs};
+\draw[flow] (release) -- (provenance);
+\draw[flow] (provenance) -- (privacy);
+\draw[flow] (privacy) -- (score);
+\draw[flow] (score) -- (inference);
+\draw[flow] (inference) -- (output);
+\end{tikzpicture}
+\caption{Proposed secondary-analysis pipeline. Stage 4 used synthetic fixtures only; no empirical release passed these gates.}
+\label{fig:e2_architecture_draft}
+\end{figure}
+
+\section{Computational Verification Plan}
+The implementation benchmark uses deterministic fabricated paired vectors at $n\in\{100,500,1000,5000\}$ and $B\in\{1000,5000,10000\}$. It performs 20 warm-ups per implementation and 100 balanced paired timing runs, reusing identical resampling seeds within each measured pair. Participant-vector generation is outside the timed region. It reports median, IQR, p95, paired speedup and percentile 95\% interval. Separate isolated subprocesses measure process peak RSS, including NumPy-native allocations; memory profiling does not instrument latency runs. Benchmark outputs characterize code on generated workloads only and are not evidence about the survey sample.
+
+\section{Planned Results Artifacts}
+\textbf{Table I:} six primary paired contrasts, complete-pair $n$, raw estimate, $d_z$, confidence intervals, raw and Holm-adjusted p-values.  
+\textbf{Table II:} sensitivity estimands and results, with the source ANCOVA port clearly separated.  
+\textbf{Figure 1:} six raw-scale mean paired differences and participant-bootstrap intervals.  
+\textbf{Figure 2:} bootstrap implementation timing, paired speedup intervals, and process-memory results.  
+All empirical table and figure cells remain empty until authorization and protocol approval. Fixture-only graphics carry synthetic watermarks and must not be used as empirical results.
+
+\section{Limitations and Data Availability}
+The outcome is anticipated response to hypothetical loss, not observed bereavement. The two-item measure has limited breadth; the online self-selected sample limits generalization. Order effects cannot be re-estimated without presentation-order fields. The source analysis was not run under R and Python parity is unverified. The proposed six-test correction and estimator family are pending approval and differ from the preregistration's stated analysis plan. The ordinal mixed model is not implemented and is not required by this draft protocol.
+
+No participant records have been accessed. Data availability is pending data-use authorization, privacy review, and an approved de-identified release. Any release must exclude app-name free text, direct identifiers, and unnecessary demographics. The final empirical Results and Conclusion sections remain pending and must not be populated with fixture statistics.
+
+\section{Pending Sections}
+\textbf{Results:} pending an authorized, approved empirical run.  
+\textbf{Conclusion:} pending empirical results and researcher review.

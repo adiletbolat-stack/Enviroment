@@ -1,0 +1,19 @@
+\section{Introduction}
+\label{sec:introduction}
+
+Repeated-measures surveys compare multiple conditions within each respondent. Valid uncertainty estimates must retain this pairing rather than treat observations from one person as independent. Participant-level resampling offers a direct way to preserve that dependence, while bootstrap methods provide a general framework for estimating sampling variability and confidence intervals~\cite{efron1979bootstrap,efrontibshirani1986bootstrap,carpenterbithell2000bootstrap,fieldwelsh2007clusterbootstrap,deen2020clusterbootstrap,hesterberg2015teachers}.
+
+AI-companion loss motivates a repeated-measures survey comparing anticipated mourning across entities~\cite{defreitas2026mourning,banks2024loss}. Prior chatbot studies document the development and diversity of human--chatbot relationships~\cite{croesantheunis2021mitsuku,skjuve2021companion,skjuve2022longitudinal}. No respondent records were processed here.
+
+\subsection{Related work and research gap}
+Chaibub Neto~\cite{chaibubneto2015speeding} compares a multinomial-weight bootstrap with loop implementations in R and reports declining speed gains as sample size increases. The bag of little bootstraps and subsampled double bootstrap change the resampling procedure to address large-data scalability~\cite{kleiner2014scalable,sengupta2016subsampled}. Our batch cap instead limits how many full-size replicates are processed together, preserving the estimator and participant population.
+
+The question is how sequential and bounded-batch NumPy implementations compare for this paired mean-difference kernel. Array operations reduce explicit Python loops~\cite{harris2020numpy,virtanen2020scipy}, but memory costs may offset the gains. Performance comparisons require repeated measurements and attention to bias~\cite{kaliberajones2013benchmark,mytkowicz2009bias}. Our contribution is a controlled comparison with identical resampling indices, 12 workload configurations, paired runtime measurements, numerical agreement and process memory profiles, supported by documented software and evidence~\cite{wilson2014best,sandve2013reproducible}.
+
+The study addresses three research questions:
+\begin{itemize}
+  \item \textbf{RQ1:} Does bounded-batch vectorization preserve the numerical results of sequential participant-level bootstrap inference?
+  \item \textbf{RQ2:} To what extent does vectorization improve bootstrap execution time?
+  \item \textbf{RQ3:} How do sample size and resample count affect computational efficiency and memory consumption?
+\end{itemize}
+

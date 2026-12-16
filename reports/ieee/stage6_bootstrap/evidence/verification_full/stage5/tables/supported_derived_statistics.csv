@@ -1,0 +1,2 @@
+quantity,value,source_inputs_available,reason,status
+E2 paired standardized effects / adjusted tests / participant bootstrap intervals,not calculated,"No contrast-specific paired n, compatible paired effect, exact paired statistics, or paired covariance in extracted abstract",The available aggregate summary is insufficient for a valid derivation; no participant records reconstructed,unsupported from currently extracted published aggregates

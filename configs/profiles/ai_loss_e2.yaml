@@ -1,0 +1,32 @@
+profile:
+  name: ai_loss_e2
+  schema_version: ai-loss-e2-v1.1
+  protocol_version: ai-loss-e2-protocol-v1.1
+  protocol_status: draft
+  empirical_execution_enabled: false
+  source_repository_url: https://github.com/Ethical-Intelligence-Lab/ai_loss
+  source_commit: 2559483e3b7a794abef25861eefcdf769ad9cec9
+  source_data_path: e2_mourning/data.csv
+  delimiter: ","
+  encoding: utf-8
+  response_scale: {minimum: 0, maximum: 100}
+  conditions: [aicomp, app, brand, game, voice, pet, car]
+  outcome_items:
+    mourning: ["mourn_1_{condition}_1", "mourn_2_{condition}_1"]
+    disappointment: ["disap_1_{condition}_1", "disap_2_{condition}_1"]
+  frequency_item: "freq_{condition}"
+  screening:
+    finished: {field: Finished, equals: 1}
+    attention: {fields: [att_1, att_2], equals: 2}
+    recaptcha_score: {field: Q_RecaptchaScore, greater_than: 0.5}
+    duplicate: {field: Q_RelevantIDDuplicate, exclude_true: true}
+    comprehension: {field: comp_1, equals: 1}
+    companion_eligibility: {field: ai_companion_eligible, equals: 1, source: screened app category; verify mapping before release}
+    study_population_eligibility: {field: study_population_eligible, equals: 1, source: custodian confirms preregistered residence/population criteria}
+  missing_item_rule: both_items_required
+  bootstrap: {replicates: 5000, seed: 42, confidence: 0.95, method: percentile, unit: participant}
+  multiplicity: {method: holm, alpha: 0.05, family: six mourning contrasts}
+  ethics:
+    raw_data_in_repository: false
+    data_use_authorization: pending
+    privacy_reviewed_release: pending

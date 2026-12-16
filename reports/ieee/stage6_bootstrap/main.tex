@@ -1,0 +1,42 @@
+\documentclass[conference]{IEEEtran}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{cite}
+\usepackage{balance}
+\usepackage{placeins}
+\usepackage[hidelinks]{hyperref}
+
+\title{Computational Efficiency of Participant-Level Bootstrap Inference in Repeated-Measures Surveys}
+
+% Author details are carried forward from the existing student IEEE project.
+% Confirm authorship, affiliation, and contact details before submission.
+\author{\IEEEauthorblockN{Anna Merkulova and Adilet Bolat}
+\IEEEauthorblockA{Narxoz University, SCOM3001\\
+Almaty, Kazakhstan\\
+anna.merkulova@narxoz.kz, adilet.bolat@narxoz.kz}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Repeated-measures survey analyses must preserve participant-level pairing when estimating uncertainty, but repeated resampling can incur substantial interpreter and indexing overhead. This paper evaluates sequential and bounded-batch vectorized implementations of the same participant-level bootstrap mean-difference estimator, motivated by a proposed analysis of anticipated mourning across AI-companion and comparison conditions. No respondent records were processed; the experiment assesses computation, not human behavior. We benchmarked fabricated participant vectors at four sample sizes (100--5,000) and three resample counts (1,000--10,000), using 20 warm-ups and 100 paired measurements per configuration. The implementations had a maximum absolute numerical difference of zero in all 12 configurations. Median paired speedups ranged from 1.04x to 10.08x, with 1.04x--1.07x at 5,000 participants. Additional peak memory was 21.02--29.25 MiB for the sequential path and 21.34--29.30 MiB for the vectorized path. Thus, within these synthetic workloads, bounded vectorization preserved the computed estimates and improved runtime most at smaller sample sizes, while approaching parity at the largest size. A separate verification run reproduced numerical agreement and the decline in relative speedup (1.06x--7.26x). Both methods remain $O(Bn)$ in time. The findings do not establish performance on real survey data.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Bootstrap inference, repeated measures, vectorization, computational statistics, performance evaluation, reproducibility
+\end{IEEEkeywords}
+
+\input{sections/01_introduction}
+\input{sections/02_methodology}
+\input{sections/03_results_discussion}
+\input{sections/04_limitations_conclusion}
+
+\balance
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

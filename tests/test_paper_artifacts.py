@@ -6,11 +6,13 @@ All numbers are derived from CSV files, never hardcoded.
 
 import subprocess
 import sys
-import tempfile
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import pytest
+
+from src import load_dataset, stats
 
 ROOT = Path(__file__).parents[1]
 REPORTS = ROOT / "reports"
@@ -283,32 +285,86 @@ class TestCrossReferences:
 # 7. Script reproducibility — running make_paper_artifacts.py must succeed
 # ---------------------------------------------------------------------------
 
-class TestScriptReproducibility:
-    def test_script_runs_cleanly(self):
-        """Running python src/make_paper_artifacts.py must exit 0."""
-        with tempfile.TemporaryDirectory(prefix="paper-artifacts-") as output_dir:
-            result = subprocess.run(
-                [sys.executable, "src/make_paper_artifacts.py", "--output-dir", output_dir],
-                capture_output=True,
-                text=True,
-                cwd=ROOT,
-            )
-        assert result.returncode == 0, (
-            f"make_paper_artifacts.py exited with code {result.returncode}\n"
-            f"STDOUT:\n{result.stdout}\n"
-            f"STDERR:\n{result.stderr}"
-        )
+@pytest.fixture(scope="module")
+def paper_inputs(tmp_path_factory):
+    """Exercise the historical pipeline with all strata, including a filtered row."""
+    root = tmp_path_factory.mktemp("synthetic-paper")
+    raw = root / "data/synthetic/main_dataset.csv"
+    raw.parent.mkdir(parents=True)
+    rng = np.random.default_rng(42)
+    n = 36
+    frame = pd.DataFrame({
+        "record_id": [f"SYN{i:04}" for i in range(n)],
+        "platform": ["Replika", "Character.AI"] * 18,
+        "student_evidence": "explicit",
+        "duration_months_SIMULATED": np.linspace(0.1, 6, n),
+        "sessions_per_week_SIMULATED": rng.integers(1, 15, n),
+        "word_count_SIMULATED": rng.integers(110, 450, n),
+    })
+    frame["duration_group_SIMULATED"] = pd.cut(
+        frame.duration_months_SIMULATED, [0, 1, 3, 7],
+        labels=["<1 month", "1-3 months", ">3 months"],
+    )
+    frame.loc[n - 1, "word_count_SIMULATED"] = 50
+    config = ROOT / "configs/study.yaml"
+    cfg = load_dataset.load_yaml_config(config)
+    for markers in cfg["markers"].values():
+        for marker in markers:
+            frame[marker + "_SIMULATED"] = rng.integers(0, 5, n)
+    frame.to_csv(raw, index=False)
+    interim = root / "data/interim/analysis_set.csv"
+    load_dataset.process_dataset(raw, interim, config)
+    clean = pd.read_csv(interim)
+    assert len(clean) == n - 1
+    tables = root / "results/tables"
+    stats.generate_corpus_descriptives(clean, cfg, tables)
+    stats.run_rq2_analysis(clean, cfg, tables)
+    stats.run_rq3_analysis(clean, cfg, tables)
+    return root
 
-    def test_script_output_mentions_all_artifacts(self):
-        """Script stdout must mention each expected output file."""
-        with tempfile.TemporaryDirectory(prefix="paper-artifacts-") as output_dir:
-            result = subprocess.run(
-                [sys.executable, "src/make_paper_artifacts.py", "--output-dir", output_dir],
-                capture_output=True,
-                text=True,
-                cwd=ROOT,
-            )
+
+def generate_artifacts(root, destination):
+    return subprocess.run(
+        [sys.executable, "src/make_paper_artifacts.py", "--root", str(root),
+         "--output-dir", str(destination)],
+        capture_output=True, text=True, cwd=ROOT,
+    )
+
+
+class TestScriptReproducibility:
+    def test_script_runs_cleanly(self, paper_inputs, tmp_path):
+        result = generate_artifacts(paper_inputs, tmp_path)
+        assert result.returncode == 0, result.stdout + result.stderr
+        reports = tmp_path / "reports"
+        for name in ("tables.tex", "formulas.tex", "paper_section_4.md",
+                     "figures/study/study_results.png", "figures/study/study_results.pdf"):
+            assert (reports / name).stat().st_size > 0
+        clean = pd.read_csv(paper_inputs / "data/interim/analysis_set.csv")
+        tex = _read(reports / "tables.tex")
+        assert f"Final Analysis Dataset & {len(clean)} &" in tex
+        for group, rows in clean.groupby("duration_group"):
+            median = rows.dependence_per_1000.median()
+            assert any(f"& {len(rows)} &" in line and "$G_" in line
+                       and f"{median:.2f}" in line for line in tex.splitlines()), group
+
+    def test_script_output_mentions_all_artifacts(self, paper_inputs, tmp_path):
+        result = generate_artifacts(paper_inputs, tmp_path)
+        assert result.returncode == 0, result.stdout + result.stderr
         combined = result.stdout + result.stderr
         for keyword in ("formulas.tex", "tables.tex", "paper_section_4", "study_results"):
             assert keyword in combined, \
                 f"Script output does not mention expected artifact: {keyword}"
+
+
+def test_rejects_mismatched_synthetic_tables(paper_inputs, tmp_path):
+    import shutil
+    from src.make_paper_artifacts import load_data_and_tables
+
+    root = tmp_path / "mismatched"
+    shutil.copytree(paper_inputs, root)
+    path = root / "results/tables/synthetic_rq2_group_summary.csv"
+    table = pd.read_csv(path, comment="#")
+    table.loc[0, "median"] += 1
+    table.to_csv(path, index=False)
+    with pytest.raises(AssertionError, match="median"):
+        load_data_and_tables(root)

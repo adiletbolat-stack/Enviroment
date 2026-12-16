@@ -79,3 +79,23 @@ Microsoft/
 results/**/*.tmp
 results/sample/
 data/interim/sample/
+results/ai_loss_e2/
+
+# ---- Stage 6 paper build auxiliaries ----
+reports/ieee/stage6_bootstrap_build/**/main.aux
+reports/ieee/stage6_bootstrap_build/**/main.bbl
+reports/ieee/stage6_bootstrap_build/**/main.fdb_latexmk
+reports/ieee/stage6_bootstrap_build/**/main.fls
+reports/ieee/stage6_bootstrap_build/**/main.out
+reports/ieee/stage6_bootstrap_build/**/main.txt
+
+# Explicit final IEEE submission archive (overrides the global *.zip ignore)
+!reports/ieee/stage6_bootstrap_overleaf.zip
+
+# Local restricted releases and approval files
+data/external/*
+!data/external/ai_loss_e2_manifest.template.json
+data/coded/*
+!data/coded/.gitkeep
+data/ids/*
+!data/ids/.gitkeep

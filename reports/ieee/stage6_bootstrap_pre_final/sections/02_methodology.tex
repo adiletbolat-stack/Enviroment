@@ -1,0 +1,91 @@
+\section{Methodology}
+\label{sec:methodology}
+
+Figure~\ref{fig:architecture} shows the shared participant-level resampling inputs and the two parallel implementations. Table~\ref{tab:parameters} summarizes the experimental settings.
+
+\subsection{Motivating application and proposed analysis}
+The motivating E2 application measures anticipated mourning for seven entities: an AI companion, favorite app, brand, game, voice assistant, pet, and car. For each entity, two items form a 0--100 composite when both responses are observed. The proposed protocol defines six AI-companion-minus-comparison paired contrasts. It remains a draft and has not been applied to respondents. No respondent records were read, and no behavioral results are claimed. The primary data source is a published study~\cite{defreitas2026mourning}; its preregistration describes the planned within-participant survey design~\cite{defreitas2024preregistration}.
+
+\subsection{Paired estimator and bootstrap interval}
+Let $i=1,\ldots,n_c$ index participants with complete scores for a given contrast, $c$ index one of the six non-AI entities, and $k\in\{1,2\}$ index the two anticipated-mourning items. Let $Y_{ick}$ be the response for participant $i$, entity $c$, and item $k$. The entity composite and participant-level paired difference are defined in Eq.~\eqref{eq:score-difference}:
+\begin{equation}
+  M_{ic}=\frac{Y_{ic1}+Y_{ic2}}{2},\qquad
+  D_{ic}=M_{i,\mathrm{AI}}-M_{ic}.
+  \label{eq:score-difference}
+\end{equation}
+The target raw-scale mean difference and its sample estimate are defined in Eq.~\eqref{eq:mean-difference}:
+\begin{equation}
+  \Delta_c=\mathbb{E}(D_{ic}),\qquad
+  \widehat{\Delta}_c=\frac{1}{n_c}\sum_{i=1}^{n_c}D_{ic}.
+  \label{eq:mean-difference}
+\end{equation}
+Equations~\eqref{eq:score-difference} and~\eqref{eq:mean-difference} define the paired score construction and target estimand, respectively.
+
+For bootstrap replicate $b=1,\ldots,B$, the implementation draws $n_c$ participant indices with replacement, $J_{bj}\sim\mathrm{Uniform}\{1,\ldots,n_c\}$. The bootstrap estimate and percentile interval are defined in Eq.~\eqref{eq:bootstrap-ci}:
+\begin{equation}
+  \begin{aligned}
+  \widehat{\Delta}^{*}_{cb}&=\frac{1}{n_c}\sum_{j=1}^{n_c}D_{J_{bj},c},\\
+  \mathrm{CI}_{c,.95}&=[Q_{.025}(\mathcal{D}_c^*),Q_{.975}(\mathcal{D}_c^*)],
+  \quad \mathcal{D}_c^*=\{\widehat{\Delta}^{*}_{cb}\}_{b=1}^{B}.
+  \end{aligned}
+  \label{eq:bootstrap-ci}
+\end{equation}
+Here $Q_p$ is the empirical $p$ quantile of the $B$ bootstrap estimates. Resampling participants, or equivalently their already paired differences, keeps the within-person comparison intact~\cite{efron1979bootstrap,efrontibshirani1986bootstrap,fieldwelsh2007clusterbootstrap}. The proposed statistical pipeline also specifies paired $t$ inference, paired standardized effect $d_z$, a six-test Holm family, Wilcoxon signed-rank and Friedman sensitivities. These are capabilities of the draft pipeline, not results of this computational experiment~\cite{holm1979multiple,carpenterbithell2000bootstrap}.
+
+\subsection{Implementations and complexity}
+The sequential implementation consumes generated index batches and computes one gathered participant mean per bootstrap row. The vectorized implementation consumes the same batches, gathers each $q\times n_c$ batch into an array, and reduces means along the participant axis. Both retain the $B$ estimates for percentile calculation. In the benchmark, the two implementations receive identical seeded index batches within each paired measurement.
+
+Let $n$ be participant count, $B$ resamples, and $q=256$ the maximum batch size. Both perform $B$ draws of $n$ indices and mean reductions, giving $O(Bn)$ time. The shared index batch uses $O(qn)$ memory. The sequential path additionally gathers one row at a time ($O(n)$ temporary); the vectorized path gathers a batch ($O(qn)$ temporary). Both retain $O(B)$ bootstrap means. Their total auxiliary memory is therefore $O(B+qn)$, or $O(B+n)$ for fixed $q$. The vectorized implementation does not materialize a $B\times n$ index array. Vectorization changes constant factors, not asymptotic time complexity~\cite{harris2020numpy,virtanen2020scipy}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  node distance=0.18cm,
+  box/.style={draw,rounded corners,align=center,text width=0.76\columnwidth,minimum height=0.36cm,font=\scriptsize},
+  branch/.style={draw,rounded corners,align=center,text width=0.36\columnwidth,minimum height=0.62cm,font=\scriptsize},
+  arr/.style={-{Latex[length=1.5mm]},thick}
+]
+  \node[box] (pair) {Shared paired participant differences $D_{ic}$};
+  \node[box,below=of pair] (idx) {Shared seeded participant-index batches ($q\leq256$)};
+  \node[branch] (seq) at ([yshift=-0.62cm,xshift=-0.22\columnwidth]idx.south) {Sequential baseline\\row-wise gathering\\and participant mean};
+  \node[branch] (vec) at ([yshift=-0.62cm,xshift=0.22\columnwidth]idx.south) {Bounded-batch vectorized\\batch-wise gathering\\and axis reduction};
+  \node[box] (store) at ([yshift=-1.52cm]idx.south) {Store $B$ bootstrap estimates};
+  \node[box,below=of store] (ci) {Calculate percentile confidence interval};
+  \draw[arr] (pair)--(idx);
+  \draw[arr] (idx.south) -- (seq.north);
+  \draw[arr] (idx.south) -- (vec.north);
+  \draw[arr] (seq.south) -- ++(0,-0.08) -| (store.north);
+  \draw[arr] (vec.south) -- ++(0,-0.08) -| (store.north);
+  \draw[arr] (store)--(ci);
+\end{tikzpicture}
+\caption{Shared participant-level bootstrap inputs feed sequential and bounded-batch vectorized implementations; both retain $B$ estimates for the same percentile interval.}
+\label{fig:architecture}
+\end{figure}
+
+\subsection{Benchmark design}
+Execution order was balanced, and paired measurements shared identical resampling indices. The timed region includes index generation, gathering, and reduction, and excludes participant-vector generation. It compares the same fixed kernel, not bootstrap inferential procedures. Benchmark repetitions and uncertainty summaries follow established benchmarking guidance~\cite{kaliberajones2013benchmark}.
+
+\begin{table}[!t]
+\caption{Experimental Parameters}
+\label{tab:parameters}
+\centering
+\footnotesize
+\begin{tabular}{ll}
+\toprule
+Parameter & Setting \\
+\midrule
+Participant counts ($n$) & 100, 500, 1,000, 5,000 \\
+Bootstrap resamples ($B$) & 1,000, 5,000, 10,000 \\
+Maximum batch size ($q$) & 256 \\
+Input distribution & Synthetic normal \\
+Random seed & 42 \\
+Warm-ups & 20 per implementation and configuration \\
+Paired measurements & 100 per configuration \\
+Total configurations & 12 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Latency summaries are median, interquartile range (IQR), and 95th percentile (p95). Paired speedup is the median of the 100 within-pair sequential/vectorized latency ratios. Its 95\% interval is the percentile interval of 10,000 bootstrap resamples of those 100 paired ratios. This second bootstrap quantifies benchmark speedup uncertainty; it is distinct from the participant bootstrap in Eq.~\eqref{eq:bootstrap-ci}. Numerical agreement is the maximum absolute elementwise difference between paired output vectors. Peak memory was measured separately in isolated subprocesses using process high-water RSS, including NumPy native allocations; additional RSS is peak RSS minus the worker baseline.
+
+The environment was Docker Desktop on WSL 2, Python 3.11.9, eight visible CPUs (Intel Core i5-9300H), 7.68 GiB visible RAM, no cgroup CPU or memory limit, NumPy 1.26.4, pandas 2.2.1, and SciPy 1.12.0. Scientific software and computational reproducibility practices are documented in the cited ecosystem papers~\cite{harris2020numpy,virtanen2020scipy,wilson2014best,sandve2013reproducible}.

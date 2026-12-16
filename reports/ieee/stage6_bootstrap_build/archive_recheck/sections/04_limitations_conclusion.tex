@@ -1,0 +1,14 @@
+\section{Limitations and Conclusion}
+\label{sec:limitations}
+
+\textbf{Internal validity.} Results depend on this pair of implementations, Python/NumPy versions, and one Docker Desktop/WSL 2 machine. The benchmark used fabricated normally distributed vectors and covered four sample sizes and three resample counts. It did not profile cache misses, allocation, or memory bandwidth, so explanations for the observed speedup decline remain hypotheses.
+
+The paired design controls the resampling indices and balances execution order, but 100 measured pairs per configuration still characterize only the sampled sessions on this machine. The speedup intervals quantify resampling uncertainty over those pairs, not hardware-to-hardware uncertainty. The fixed batch cap of 256 is one implementation choice; other batch sizes may change temporary memory and runtime, and were not evaluated.
+
+\textbf{External validity.} No respondent-level data were analyzed. The proposed AI Loss protocol remains unapproved, the public aggregate findings do not validate this implementation, and R/Python parity has not been established. Performance on other hardware, workloads, and implementations may differ. The application-motivating publication reports aggregate behavioral findings, but this paper neither reproduces them nor interprets its reported effect sizes as our own estimates.
+
+Each contrast uses complete paired scores, so varying missingness may produce different participant subsets across contrasts. The fully observed synthetic vectors do not test this. Respondent analyses need prespecified missing-data rules and sensitivity checks.
+
+For \textbf{RQ1}, vectorized outputs matched sequential outputs exactly in all 12 tested synthetic configurations. For \textbf{RQ2}, paired median speedup ranged from 1.04x to 10.08x and was near parity at the largest participant count. For \textbf{RQ3}, runtime increased with participant and resample counts, while additional RSS was similar across methods and no memory advantage was observed. Both implementations have $O(Bn)$ time complexity; bounded vectorization reduced runtime in some tested regimes without changing that order.
+
+Future work should evaluate the implementation on appropriately authorized repeated-measures datasets, verify performance across platforms, profile memory and cache behavior, and compare statistical outputs against an independently executed R reference. These steps are needed before drawing conclusions about empirical runtime or using the proposed behavioral analysis. The contribution here is limited to a reproducible computational comparison on fabricated workloads.

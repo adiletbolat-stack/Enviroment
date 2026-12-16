@@ -1,0 +1,13 @@
+participants,bootstrap_replicates,sequential_peak_process_rss_mib,sequential_additional_rss_mib,vectorized_peak_process_rss_mib,vectorized_additional_rss_mib,memory_capture,data_status
+100,1000,163.5234375,22.40234375,163.5234375,22.125,isolated subprocess resource.getrusage(RUSAGE_SELF).ru_maxrss,fabricated benchmark workload
+100,5000,163.5234375,23.125,163.5234375,22.578125,isolated subprocess resource.getrusage(RUSAGE_SELF).ru_maxrss,fabricated benchmark workload
+100,10000,163.59375,21.69921875,163.59375,22.79296875,isolated subprocess resource.getrusage(RUSAGE_SELF).ru_maxrss,fabricated benchmark workload
+500,1000,163.76953125,22.44140625,163.76953125,23.44140625,isolated subprocess resource.getrusage(RUSAGE_SELF).ru_maxrss,fabricated benchmark workload
+500,5000,163.79296875,22.8203125,163.79296875,22.8125,isolated subprocess resource.getrusage(RUSAGE_SELF).ru_maxrss,fabricated benchmark workload
+500,10000,163.92578125,22.44140625,163.92578125,22.875,isolated subprocess resource.getrusage(RUSAGE_SELF).ru_maxrss,fabricated benchmark workload
+1000,1000,163.9609375,23.37109375,163.9609375,23.015625,isolated subprocess resource.getrusage(RUSAGE_SELF).ru_maxrss,fabricated benchmark workload
+1000,5000,163.97265625,23.01171875,163.97265625,23.3359375,isolated subprocess resource.getrusage(RUSAGE_SELF).ru_maxrss,fabricated benchmark workload
+1000,10000,164.05859375,23.44921875,164.05859375,23.14453125,isolated subprocess resource.getrusage(RUSAGE_SELF).ru_maxrss,fabricated benchmark workload
+5000,1000,170.453125,28.68359375,170.453125,29.71484375,isolated subprocess resource.getrusage(RUSAGE_SELF).ru_maxrss,fabricated benchmark workload
+5000,5000,170.453125,30.03515625,170.453125,29.5859375,isolated subprocess resource.getrusage(RUSAGE_SELF).ru_maxrss,fabricated benchmark workload
+5000,10000,170.453125,30.11328125,180.48046875,39.12109375,isolated subprocess resource.getrusage(RUSAGE_SELF).ru_maxrss,fabricated benchmark workload
