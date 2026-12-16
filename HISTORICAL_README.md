@@ -1,5 +1,7 @@
 # Psychological Markers of Isolation and Emotional Attachment among Students in Long-Term Interaction with AI Companions
 
+> **Archived workflow note:** this file preserves the earlier synthetic Task 3/4 documentation. The current checkout does not include the historical load-test measurements or generated `data/processed/` summaries, so commands and notebook cells that consume those files require separate local copies. The Task 3 table below is archived context, not a currently reproducible result.
+
 [![License: MIT](https://img.shields.io/badge/code-MIT-green.svg)](LICENSE)
 [![License: CC BY 4.0](https://img.shields.io/badge/data%20%26%20codebook-CC%20BY%204.0-lightgrey.svg)](LICENSE-DATA)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/)
@@ -109,9 +111,11 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pytest -q
 .\.venv\Scripts\python.exe src\process_data.py --config configs\config.yaml
 .\.venv\Scripts\python.exe src\visualize.py
-.\.venv\Scripts\python.exe scripts\verify_task3_summary.py
+.\.venv\Scripts\python.exe scripts\verify_task3_summary.py --log data\raw\test_run.jsonl --summary path\to\metrics_summary.csv
 .\.venv\Scripts\python.exe -m jupyter nbconvert --to notebook --execute --inplace notebooks\01_data_analysis.ipynb
 ```
+
+The percentile verification command requires both files explicitly. The derived summary and load-test source are not shipped in this checkout; the placeholder summary path must point to a summary generated from the selected JSONL.
 
 To collect an additional paired run without replacing the tracked canonical log, pass a unique output path, for example `.\.venv\Scripts\python.exe src\benchmark_comparison.py --config configs\config.yaml --output data\raw\additional_run.jsonl`.
 
@@ -153,7 +157,7 @@ As a separate engineering objective—not part of the behavioral study—the Tas
 
 - **Canonical source:** [`data/raw/test_run.jsonl`](data/raw/test_run.jsonl) is the tracked JSONL source of the paired comparison. `data/sample/test_run.jsonl` is byte-identical. Other files in `data/raw/` remain ignored.
 - **Processing:** [`src/process_data.py`](src/process_data.py) filters by the logged `phase`, retains failed calls for the error-rate guardrail, computes median/p25/p75, mean ± SD, p95/p99 and percentile-bootstrap intervals, and writes the processed CSVs.
-- **Load-test source:** the separate tracked open-loop run is [`data/processed/measurements_load.csv`](data/processed/measurements_load.csv), with environment sidecar [`data/processed/measurements_load.meta.json`](data/processed/measurements_load.meta.json). Its derived summary is `data/processed/load_test_summary.csv`.
+- **Load-test source:** the historical open-loop measurements and environment sidecar are not included in the current checkout. Their former paths were `data/processed/measurements_load.csv` and `data/processed/measurements_load.meta.json`; the derived summary was `data/processed/load_test_summary.csv`.
 - **Environment for the paired comparison:** Windows 11 (build 10.0.26200), CPython 3.12.4, Intel Core i5-9300H @ 2.40 GHz (4 physical / 8 logical cores), 17.01 GB RAM. These fields are recorded in the canonical log metadata.
 - **Load-test environment:** the separate load-test run used Windows 10, CPython 3.13.0 and Intel Core i5-10300H @ 2.50 GHz; RAM was not captured. Do not combine the two experiments as if they shared one machine.
 - **Timing scope:** the paired comparison times only the aggregation functions; input generation, equivalence checks, logging and file I/O are outside the timed interval. Cyclic garbage collection is disabled during both phases.
@@ -190,7 +194,7 @@ If you use this codebase or methodology, please cite:
 
 ## Results & Discussion
 
-The results below are an **engineering comparison on synthetic input**, not a research result about people. Warm-up calls are excluded by their logged `phase`; the two implementations were measured in one run on the same input and environment. Table values are generated from `data/processed/metrics_summary.csv` and checked by `tests/test_task3.py`.
+The results below are an **engineering comparison on synthetic input**, not a research result about people. Warm-up calls are excluded by their logged `phase`; the two implementations were measured in one run on the same input and environment. The table values were recorded from the historical `data/processed/metrics_summary.csv`; that source file is no longer included, so these values are archival and are not checked by the current suite.
 
 ### Baseline vs Proposed Method
 
@@ -223,7 +227,7 @@ See [Domain Model and STRIDE Analysis](docs/domain_model.md).
 
 ### Reproducibility
 
-Restart and run [`notebooks/01_data_analysis.ipynb`](notebooks/01_data_analysis.ipynb) from the repository root, or run the commands in Quickstart. The independent percentile check is `.\.venv\Scripts\python.exe scripts\verify_task3_summary.py`. Bootstrap repetitions and seed are configured in `configs/config.yaml`.
+The historical [`notebooks/01_data_analysis.ipynb`](notebooks/01_data_analysis.ipynb) documents the earlier request-log workflow but cannot run from this checkout because the load-test input and generated summaries are absent. To verify a locally reproduced summary, use `scripts\verify_task3_summary.py --log <JSONL> --summary <CSV>`. Bootstrap repetitions and seed remain configured in `configs/config.yaml`.
 
 ### Research Limitations
 

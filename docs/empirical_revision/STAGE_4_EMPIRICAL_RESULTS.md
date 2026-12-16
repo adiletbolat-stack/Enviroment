@@ -5,6 +5,8 @@
 **Execution:** Docker image `ai-companion-markers`; observable screening profile; seed 42; 5,000 participant-level bootstrap resamples; batch size 256.  
 **Run:** `empirical-20261216T124557Z`; exact input-file SHA-256 is retained in the local ignored run manifest and aggregate metadata.
 
+**Protocol digest context (2026-12-16):** The recorded SHA-256 is the protocol document fingerprint associated with this execution. A dated status-only annotation was later added to the protocol document to distinguish historical pre-execution status from current status; it does not change the statistical plan or screening criteria. The recorded execution-time digest is retained as historical provenance. A fresh full respondent-level reproduction has not been performed against the annotated document.
+
 ## Screening diagnosis and result
 
 The original public E2 analysis script applies `Finished == 1`, two attention checks equal to 2, a reCAPTCHA score greater than 0.5, `Q_RelevantIDDuplicate != "true"`, and comprehension equal to 1. The focused screening diagnosis found that the supplied CSV encodes blank values in the duplicate-flag character column as empty strings. R's default `read.csv` behavior preserves empty character fields as `""` unless the caller explicitly makes the empty string an NA value. Therefore, the original literal `!= "true"` filter retains blank strings. The earlier Python loader had converted those blanks to missing values and conservatively excluded them, which was an implementation/source-encoding mismatch. The six screening rules and their thresholds have not changed.

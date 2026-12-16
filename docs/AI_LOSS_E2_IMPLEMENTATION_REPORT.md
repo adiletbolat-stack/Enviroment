@@ -1,6 +1,10 @@
 # AI Loss E2 Implementation Report
 
-**Current status:** synthetic fixture and statistical implementation verified; empirical mode is disabled and not ready. Stage 4 findings supersede the original Stage 3 benchmark and test snapshot. Stage 2B is treated as not having occurred.
+**Historical report (Stage 3, 2025-12-15):** The status below records the pre-execution design and gate state. It is retained as an audit trail and is superseded for current empirical status by the Stage 4/5 results and the current profile configuration.
+
+**Current status (2026-12-16):** The frozen observable-screening protocol has been executed and empirical results are documented in [Stage 4](empirical_revision/STAGE_4_EMPIRICAL_RESULTS.md) and [Stage 5](empirical_revision/STAGE_5_ROBUSTNESS_REPORT.md). Technical execution readiness is distinct from external authorization: the researcher-approved statistical protocol is frozen; the researcher-reported instructor confirmation addresses course suitability only; licensing/reuse, consent compatibility, exact local provenance, privacy basis, and institutional ethics remain unresolved or unverified. No external approval is inferred. See the [current profile](../configs/profiles/ai_loss_e2.yaml) and [data governance record](empirical_revision/DATA_GOVERNANCE.md).
+
+**Historical Stage 3 snapshot:** The implementation description, “No AI Loss respondent data have been downloaded, loaded, or analyzed” statement, draft/disabled gate, approval checklist, and 79-test count in the following body describe the earlier Stage 3 state. They are retained as historical records and are superseded for current status by the dated note above.
 
 The repository contains an isolated `ai_loss_e2` profile for a proposed secondary analysis of anticipated mourning across seven repeated entity conditions. It implements strict allowlist ingestion, source-aligned sequential screening, separate custodian eligibility flags, two-item scoring, repeated-measures reshaping, paired inference, Holm adjustment, participant bootstrap, Wilcoxon/Friedman sensitivities, a source-code ANCOVA port, exploratory within/between frequency analysis, aggregate result bundles, and fixture-only figures.
 

@@ -1,6 +1,8 @@
 # AI Loss E2 Empirical Readiness Checklist
 
-**Current gate:** NOT READY. `protocol_status: draft`; `empirical_execution_enabled: false`. This checklist is not approval and does not enable empirical mode.
+**Historical checklist (Stage 3, 2025-12-15):** The NOT READY / `draft` / disabled statements and the proposed prerequisites below describe the pre-execution profile and are retained as the audit trail for that stage. They are not the current technical execution status.
+
+**Current status (2026-12-16):** Stage 4/5 empirical analysis has been completed under the observable-screening profile. The frozen researcher-approved statistical protocol and technical readiness are recorded separately from external authorization status. Licensing/reuse, consent compatibility, exact local-file provenance, privacy basis, and institutional ethics remain unresolved or unverified. The instructor confirmation is researcher-reported and concerns course suitability only; it is not ethics or data-use approval. See the [current profile](../configs/profiles/ai_loss_e2.yaml), [Stage 4 results](empirical_revision/STAGE_4_EMPIRICAL_RESULTS.md), and [data governance record](empirical_revision/DATA_GOVERNANCE.md). No screening or privacy safeguard is relaxed by this status note.
 
 ## Required before a run
 

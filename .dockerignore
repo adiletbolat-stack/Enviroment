@@ -34,21 +34,10 @@ Microsoft/
 *.log
 tmp/
 
-# Allow only the archived synthetic artifacts required by regression tests
-!results/tables/synthetic_*.csv
-!reports/formulas.tex
-!reports/tables.tex
-!reports/paper_section_4.md
-!reports/figures/study/study_results.*
+# Keep restricted and processed inputs out of the test image.
 data/external/
 data/coded/
 data/ids/
 data/processed/
-!data/processed/metrics_summary.csv
-!data/processed/load_test_summary.csv
-!data/processed/measurements_load.csv
-!data/processed/measurements.csv
-!reports/figures/verified/fig1_latency_vs_load.png
-!reports/figures/verified/fig2_distribution_boxplot.png
 !reports/ieee/stage6_bootstrap/evidence/*.csv
 credentials*.json

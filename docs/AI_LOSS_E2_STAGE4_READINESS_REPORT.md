@@ -1,5 +1,7 @@
 # Stage 4 Readiness Report: AI Loss E2
 
+**Historical pre-execution report (2025-12-15):** The NOT READY decision and statements that no respondent data had been analyzed describe the readiness assessment at that date. Stage 4/5 analysis was later executed under the observable-screening profile. Current results are in [Stage 4](empirical_revision/STAGE_4_EMPIRICAL_RESULTS.md) and [Stage 5](empirical_revision/STAGE_5_ROBUSTNESS_REPORT.md); external data-use, consent, provenance, privacy-basis, and institutional-ethics questions remain unresolved or unverified. No external approval is inferred.
+
 **Date:** 2026-12-15  
 **Decision:** methodology and engineering preparation completed; empirical execution is **NOT READY** and remains disabled. No respondent data were opened, downloaded, or analyzed. No protocol approval, preregistration, commit, or push was made.
 

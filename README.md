@@ -16,7 +16,7 @@ docker run --rm -v "$($PWD.Path):/work" -w /work ai-companion-markers python scr
 docker run --rm -v "$($PWD.Path):/work" -w /work ai-companion-markers python -m pytest -q -rs
 ~~~
 
-See [the public verification workflow](docs/REPRODUCIBILITY.md#workflow-a--public-aggregate-verification) and [the full local-data reproduction workflow](docs/REPRODUCIBILITY.md#workflow-b--full-empirical-reproduction). The historical default `scripts/run_all.sh` pipeline is synthetic and is not the AI Loss E2 empirical entry point.
+See the [public aggregate verification record](docs/FINAL_REPRODUCIBILITY_AUDIT.md) and this README's [full local-data reproduction instructions](#dataset-preparation-and-reproduction). The historical default `scripts/run_all.sh` pipeline is synthetic and is not the AI Loss E2 empirical entry point.
 
 The supplied E2 CSV is not distributed here. The checked-in analysis uses an observable screening cohort; source-record uniqueness and original-study eligibility are not verified. Aggregate results do not grant permission to redistribute the dataset.
 
@@ -101,7 +101,7 @@ docker build -t ai-companion-markers .
 docker run --rm -v "$($PWD.Path):/work" -w /work ai-companion-markers python -m pytest -q -rs
 ~~~
 
-The prior Stage 7 record reports **99 passed, 0 failed, 0 skipped** in 29.40 seconds in Python 3.11.9. This is historical evidence; a fresh Stage 9 test run is pending because Docker is unavailable in the current execution environment. Python, pytest, and Jupyter commands for this project are intended to run inside the documented Docker image.
+**Latest owner-performed validation:** Docker image build succeeded in 156.5 seconds; pytest reported **69 passed, 0 failed, 0 skipped** in 20.94 seconds; the aggregate evidence verifier matched **16/16 SHA-256 checksums** and confirmed numerical consistency for **7 descriptive summaries, 6 paired contrasts, and 54 sensitivity combinations**. Figure regeneration succeeded with six output files in `results/public_verification/figures`. Earlier test counts below this section in historical reports refer to earlier repository states. These results verify the public aggregate bundle and retained test suite; they do not establish fresh full respondent-level reproduction or independent public-repository verification. Python, pytest, and Jupyter commands for this project are intended to run inside the documented Docker image.
 
 ## Dataset preparation and reproduction
 
@@ -115,7 +115,7 @@ After the required local dataset and a correctly completed execution manifest ar
 docker run --rm -v "$($PWD.Path):/work" -w /work ai-companion-markers python -m src.ai_loss_e2_cli --mode empirical --input data/external/data.csv --manifest data/external/approved_manifest.json --output results/ai_loss_e2/reproduced
 ~~~
 
-This command also generates the three empirical figures under results/ai_loss_e2/reproduced/empirical/figures/. The approved_manifest.json name above is an example path for a locally prepared manifest, not an included approval or a claim that external governance conditions are resolved. The CLI checks the frozen protocol, schema version, dataset checksum, and cohort profile. See docs/REPRODUCIBILITY.md and docs/DATA_GOVERNANCE.md for the full scope and limits.
+This command also generates the three empirical figures under results/ai_loss_e2/reproduced/empirical/figures/. The approved_manifest.json name above is an example path for a locally prepared manifest, not an included approval or a claim that external governance conditions are resolved. The CLI checks the frozen protocol, schema version, dataset checksum, and cohort profile. See the [data governance record](docs/empirical_revision/DATA_GOVERNANCE.md) for scope and limitations.
 
 ## Final submission materials
 
@@ -129,14 +129,14 @@ The final Overleaf ZIP, final paper compilation report, editable presentation PP
 
 ## Method and audit notes
 
-- [Methodological justification](docs/METHODOLOGICAL_JUSTIFICATION.md)
-- [Methodological trade-offs](docs/METHOD_TRADEOFFS.md)
-- [Research risk register and safeguards](docs/RESEARCH_RISK_REGISTER.md)
-- [Stage 9 remediation report](docs/FINAL_REMEDIATION_REPORT.md)
-- [Stage 9 reproducibility verification](docs/FINAL_REPRODUCIBILITY_VERIFICATION.md)
-- [Stage 9 reassessment](docs/FINAL_REASSESSMENT.md)
+- [Methodological justification and frozen analysis plan](docs/empirical_revision/STATISTICAL_ANALYSIS_PLAN.md)
+- [Methodological trade-offs and statistical verification](docs/AI_LOSS_E2_STATISTICAL_VERIFICATION.md)
+- [Research risks, governance status, and safeguards](docs/empirical_revision/DATA_GOVERNANCE.md)
+- [Remediation report and latest reproducibility verification](docs/FINAL_REPRODUCIBILITY_AUDIT.md)
+- [Historical Docker procedure and its scope](docs/AI_LOSS_E2_REPRODUCIBILITY.md)
+- [Final repository reassessment](docs/AI_LOSS_E2_STAGE7_FINAL_AUDIT.md)
 
-The empirical revision is available in this local working tree. Remote synchronization could not be refreshed during the Stage 9 audit; the cached `origin/main` ref points one commit ahead of local `main`, so the intended public revision must be confirmed by the owner from a network-connected clone before claiming publication.
+**Historical Stage 9 note:** At that audit, remote synchronization could not be refreshed and a cached `origin/main` ref appeared one commit ahead of local `main`. Current public publication status remains unconfirmed; no independent public-repository verification is claimed here.
 
 ## References and attribution
 
@@ -149,6 +149,8 @@ The repository's code and the third-party study and dataset have distinct author
 Earlier synthetic behavioral content-analysis work and the sequential/vectorized bootstrap runtime benchmark remain available for coursework and reproducibility. Their synthetic outcomes and performance measurements are historical/supplementary; they are not the empirical findings summarized above. To repeat the historical synthetic timing benchmark in Docker, use python scripts/reproduce.py full; its CLI also offers quick and --parent PATH options. It creates synthetic workloads and must not be interpreted as survey evidence.
 
 The following request-latency measurements are a separate historical Task 3 experiment, taken from the archived synthetic summary. They are not AI Loss E2 results and use a different workload and unit of observation.
+
+The historical summary is retained here for context. The small paired-comparison JSONL sample is present, but the load-test measurements and derived `data/processed` summary CSVs are not; the displayed table cannot be regenerated from this checkout.
 
 | Implementation | n measured | Errors (rate) | Median (p25вЂ“p75), ms | Median 95% CI, ms | Mean В± SD, ms | p95 (95% CI), ms | p99 (95% CI), ms | Speedup (paired 95% CI) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|

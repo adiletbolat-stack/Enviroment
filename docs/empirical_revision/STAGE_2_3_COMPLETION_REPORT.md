@@ -1,5 +1,7 @@
 # Stage 2–3 Completion Report
 
+**Historical Stage 2–3 snapshot (2026-12-16):** The statements below that empirical analysis had not occurred describe the end of Stages 2–3. Stage 4/5 analysis was subsequently completed; see [Stage 4 results](STAGE_4_EMPIRICAL_RESULTS.md), [Stage 5 robustness](STAGE_5_ROBUSTNESS_REPORT.md), and the [current governance record](DATA_GOVERNANCE.md). External licensing/reuse, consent compatibility, provenance, privacy basis, and institutional ethics remain unresolved or unverified.
+
 **Study:** Anticipated Mourning of AI Companion Loss: A Bootstrap-Based Secondary Analysis  
 **Branch:** `feat/ai-loss-empirical-analysis`  
 **Base commit:** `f8bb044d4d5f6273813bd1dd174ffa018f2920aa`

@@ -1,5 +1,7 @@
 ﻿# Stage 8 вЂ” Final IEEE paper compilation report
 
+**Historical Stage 8 validation snapshot:** Test counts and paper compilation checks in this report refer to the Stage 8 paper-compilation task. The latest owner-performed project validation is recorded in the [final reproducibility audit](FINAL_REPRODUCIBILITY_AUDIT.md): Docker build succeeded, pytest reported 69 passed/0 failed/0 skipped, aggregate evidence checks passed, and six public-verification figure files were regenerated. These later checks do not replace or claim a new paper compilation.
+
 ## Outcome
 
 The Stage 6 paper compiled successfully into an actual four-page IEEE conference PDF. It uses the official `IEEEtran` conference class and its standard two-column layout. All four rendered pages, bibliography order, figures, table, equations, and cross-references were inspected. The final build has no LaTeX/BibTeX warnings, undefined citations/references, missing graphics, or overfull/underfull boxes.

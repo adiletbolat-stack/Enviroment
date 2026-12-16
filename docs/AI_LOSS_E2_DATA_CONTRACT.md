@@ -1,5 +1,7 @@
 # AI Loss E2 Data Contract
 
+**Historical proposal (Stage 3, 2025-12-15):** This v1.1/44-field contract and its proposed/disabled status precede the executed v1.3 observable-screening profile. It is retained for design history and does not describe the current analytical schema or execution status. Current results and safeguards are documented in the [Stage 4 results](empirical_revision/STAGE_4_EMPIRICAL_RESULTS.md), [current profile](../configs/profiles/ai_loss_e2.yaml), and [governance record](empirical_revision/DATA_GOVERNANCE.md). External data-use and institutional questions remain unresolved; this note does not imply approval.
+
 **Schema:** `ai-loss-e2-v1.1`  
 **Status:** proposed; not approved.  
 **Empirical execution:** disabled.

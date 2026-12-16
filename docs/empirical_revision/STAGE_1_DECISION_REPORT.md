@@ -1,5 +1,7 @@
 # Stage 1 Decision Report
 
+**Historical Stage 1 snapshot (2026-12-16):** The statements below that no empirical results or implementation work had occurred describe the initial audit only. Stage 4/5 analysis was subsequently completed; see [Stage 4 results](STAGE_4_EMPIRICAL_RESULTS.md), [Stage 5 robustness](STAGE_5_ROBUSTNESS_REPORT.md), and the [current governance record](DATA_GOVERNANCE.md). External licensing/reuse, consent compatibility, provenance, privacy basis, and institutional ethics remain unresolved or unverified.
+
 **Date:** 2026-12-16  
 **Starting revision:** clean `main` / `origin/main` at `f8bb044d4d5f6273813bd1dd174ffa018f2920aa`; this already contains the `final-exam` merge.  
 **Working branch:** `feat/ai-loss-empirical-analysis`.  

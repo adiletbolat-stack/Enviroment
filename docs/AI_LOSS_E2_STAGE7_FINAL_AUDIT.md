@@ -19,6 +19,20 @@ Source inspection of `src/analysis/bootstrap.py` and `src/ai_loss_e2_cli.py`, pl
 
 No unsupported behavioral inference was found. The manuscript states that workloads were fabricated, no respondent-level records were analyzed, AI Loss is a motivating application, published aggregate findings are not this project's findings, R/Python parity is unverified, the protocol is a proposal, and the original study was not reproduced. It does not claim anticipated-mourning scores measure clinical grief, dependence, or social isolation.
 
+## Current test-suite reassessment — 2026-12-16
+
+The repository owner reported a subsequent pre-patch run of 78 passed, 20 failed, and 3 skipped in 28.19 seconds. Every reported failure was in `tests/test_paper_artifacts.py` or `tests/test_task3.py`; the suite composition had changed since the 81-test Stage 7 run later in this report. The owner separately reported the official aggregate evidence verifier passed 16/16 SHA-256 checks and the 7 descriptive, 6 paired-contrast, and 54 sensitivity rows were consistent.
+
+The legacy synthetic manuscript test module was removed because its 28 checks target retired Part A / synthetic RQ2 manuscript artifacts and the disconnected historical paper generator. In `tests/test_task3.py`, three fixture-only utility regressions remain: row-wise/vectorized author aggregation equivalence, warm-up/error handling, and seeded paired bootstrap reproducibility. Four checks tied to absent Task 3 summary CSVs, measurements, figures, and their historical notebook/README table were removed. The README now marks that latency table as archival context whose source logs and derived CSVs are not in this checkout. Current empirical checks for aggregate integrity and figure regeneration remain in `tests/test_public_evidence.py`; AI Loss screening, scoring, inference, robustness, disclosure, and CLI behavior remain covered in `tests/test_ai_loss_e2.py`.
+
+No expected scientific result or assertion was weakened, and no skip/xfail was introduced. The following paragraph records the agent's status at the time of the legacy-test patch; it has since been superseded by the owner-run validation note below.
+
+At that earlier point, post-patch pytest, official numeric bundle verification, and figure regeneration were pending because Docker was unavailable in the agent environment. A read-only PowerShell check confirmed artifact hashes and row counts only. The agent did not run Python or pytest on the host.
+
+### Latest owner-performed validation update — 2026-12-16
+
+The repository owner subsequently reported: Docker build **SUCCESS** in 156.5 seconds; pytest **69 passed, 0 failed, 0 skipped** in 20.94 seconds; the official verifier matched **16/16 SHA-256 checksums** and confirmed numerical consistency for **7 descriptive summaries, 6 paired contrasts, and 54 sensitivity combinations**; figure regeneration **SUCCESS**, with six files in `results/public_verification/figures`. These results are owner-performed and are not presented as an independent run by the audit author. They do not establish a fresh full respondent-level reproduction or independent public-repository verification.
+
 ## 2. Corrections made
 
 1. Corrected the B=5,000, n=100 prose speedup from 9.81x to the table/evidence value 10.08x.

@@ -1,5 +1,7 @@
 # AI Loss E2 Stage 5 Execution Report
 
+**Historical Stage 5 snapshot:** The status below describes the available-data assessment before the subsequent observable-screening analysis. The statements that the profile was draft and empirical execution disabled are historical, not current. Completed results are in [Stage 4](empirical_revision/STAGE_4_EMPIRICAL_RESULTS.md) and [Stage 5 robustness](empirical_revision/STAGE_5_ROBUSTNESS_REPORT.md). External licensing/reuse, consent compatibility, provenance, privacy basis, and institutional ethics remain unresolved or unverified; no approval is inferred.
+
 **Status:** Completed to the extent supported by currently available evidence. The strongest valid route is Path B aggregate evidence plus the already completed Path C engineering benchmark. Path A respondent-level execution remains closed. No respondent values were read, downloaded, analyzed, or reproduced.
 
 ## 1. Available-data decision

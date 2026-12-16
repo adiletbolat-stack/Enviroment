@@ -1,5 +1,7 @@
 # Stage 5 Final Experimental Results
 
+**Historical Stage 5 snapshot:** This document predates the completed Stage 4/5 observable-cohort empirical analysis. Its statement below that no respondent-level empirical analysis was run and its synthetic engineering results describe the earlier Stage 5 scope. Current empirical results are in [Stage 4](empirical_revision/STAGE_4_EMPIRICAL_RESULTS.md) and [Stage 5 robustness report](empirical_revision/STAGE_5_ROBUSTNESS_REPORT.md). Latest owner-performed technical validation is recorded in the [final reproducibility audit](FINAL_REPRODUCIBILITY_AUDIT.md); it does not establish fresh full respondent-level reproduction.
+
 **Scope:** published aggregate evidence plus the completed synthetic-workload engineering experiment. No respondent-level empirical analysis was run.
 
 ## Published aggregate evidence

@@ -152,3 +152,46 @@ The patched GitHub checkout passed 81 tests in 14.59 s with no skips. The final 
 docker run --rm e2-audit python -m pytest -q
 docker run --rm -v e2-checks:/workspace/results e2-audit python scripts/reproduce.py quick
 ```
+
+## Final test-suite reconciliation — 2026-12-16
+
+This section supersedes earlier test-count statements above for the current AI Loss E2 checkout. The repository owner reported a pre-patch Docker run of **78 passed, 20 failed, 3 skipped** in 28.19 seconds. Failures were confined to `tests/test_paper_artifacts.py` and `tests/test_task3.py`. The owner also reported that the independent evidence verifier passed all **16/16 SHA-256** checks and confirmed **7** descriptive summaries, **6** paired contrasts, and **54** bootstrap sensitivity combinations. These are owner-reported pre-patch results, not a fresh run by this agent.
+
+Test disposition:
+
+| Module/tests | Disposition | Reason and coverage retained |
+|---|---|---|
+| `tests/test_paper_artifacts.py` (28 tests) | REMOVE | Every test validates the retired synthetic manuscript package: `reports/formulas.tex`, `reports/tables.tex`, `reports/paper_section_4.md`, old study figures, synthetic RQ2 tables, or the historical generator's outputs. The final AI Loss E2 paper and its results are a separate research scope. Canonical aggregate consistency/checksums and empirical figure regeneration remain covered by `tests/test_public_evidence.py`; empirical analysis, privacy, and inference remain covered by `tests/test_ai_loss_e2.py`. |
+| Canonical aggregate integrity and figure-regeneration requirements | MIGRATE | These requirements are exercised against the final empirical bundle by the retained `tests/test_public_evidence.py`, which verifies checksums/table consistency and regenerates the three empirical figures in a temporary directory. |
+| `test_vectorized_author_aggregation_matches_rowwise_baseline` | KEEP | It compares two implementations of the retained historical author aggregation on generated input and has no dependency on removed files. |
+| `test_warmup_is_filtered_and_failures_remain_in_error_rate` | KEEP | It validates the retained request-log parser with a temporary fixture and no checked-in dataset. |
+| `test_bootstrap_intervals_are_reproducible_for_paired_comparison` | KEEP | It checks deterministic historical request-log aggregation using a temporary paired fixture. |
+| `test_checked_in_summary_and_load_summary_match_tracked_sources` | REMOVE | The paired sample JSONL exists, but the required load-test measurements and `data/processed` summary CSVs are absent. These request-latency summaries are a separate historical workload and cannot be substituted with AI Loss E2 results. |
+| `test_figures_exist_as_pdf_and_300_dpi_png` | REMOVE | It depends on the same absent Task 3 processed summaries/measurements. Canonical empirical figure regeneration remains tested independently from the aggregate result bundle. |
+| `test_notebook_is_executed_without_absolute_paths_or_errors` | REMOVE | The notebook executes the retired request-log analysis and depends on absent load-test and `data/processed` artifacts. Its old cached outputs are not a reproduction workflow for the current empirical project. |
+| `test_readme_comparison_rows_are_derived_from_summary_csv` | REMOVE | It ties a historical Task 3 README table to the absent `data/processed/metrics_summary.csv`. The README now identifies the table as archived context whose source files are not included. |
+
+No assertion was weakened, no skip/xfail was added, and no expected empirical estimate or evidence checksum was changed. The Docker build context no longer allowlists the retired paper artifacts or Task 3 processed CSVs. `pytest.ini` has no artifact-specific configuration. The current empirical tests still cover screening, missingness, scoring, paired inference, bootstrap equivalence and deterministic indices, Holm correction, effect sizes, sensitivity, disclosure controls, aggregate evidence, figure regeneration, and reproducibility-related CLI behavior.
+
+**Historical status at the time of the legacy-test patch:** post-patch pytest, official numeric bundle-consistency verification, and figure regeneration had not yet been confirmed by the agent. A read-only PowerShell check then confirmed artifact hashes and row counts only. This interim status has since been superseded by the owner-performed validation recorded in the dated section at the end of this document. The commands used for that validation were:
+
+```powershell
+docker build -t ai-companion-markers .
+docker run --rm -v "${PWD}:/work" -w /work ai-companion-markers python -m pytest -q -rs
+docker run --rm -v "${PWD}:/work" -w /work ai-companion-markers python scripts/verify_evidence.py
+docker run --rm -v "${PWD}:/work" -w /work ai-companion-markers python scripts/verify_evidence.py --regenerate-figures --figure-output-dir /tmp/ai-loss-e2-public-verification-figures
+```
+
+The figure command writes to a container temporary directory and does not overwrite canonical `evidence/empirical/` figures. The owner-reported numeric consistency result (16 checksums plus 7/6/54 consistent values) predates the legacy-test cleanup patch; the post-patch local check at that time confirmed hashes and row counts only.
+
+## Latest owner-performed validation — 2026-12-16
+
+The repository owner subsequently reported the following successful execution on the current project state. These are owner-provided results and were not independently rerun for this documentation patch:
+
+- Docker image build: **SUCCESS**, 156.5 seconds.
+- Pytest: **69 passed, 0 failed, 0 skipped**, 20.94 seconds.
+- Official aggregate evidence verifier: **16/16 SHA-256 checksums match**.
+- Aggregate numerical consistency: **PASS** for 7 descriptive summaries, 6 paired contrasts, and 54 sensitivity combinations.
+- Figure regeneration: **SUCCESS**, six output files in `results/public_verification/figures`.
+
+This verifies the retained test suite and public aggregate evidence bundle at the time reported. It does not establish a fresh full respondent-level reproduction from `data/external/data.csv` or independent verification of a public remote repository. Earlier test counts and the pre-patch 78/20/3 result above remain historical records.

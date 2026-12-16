@@ -1,5 +1,7 @@
 # AI Loss E2 Reproducibility
 
+**Historical guide (pre-execution, 2025-12-15):** The Stage 4 procedure and its statements below that empirical execution was blocked and no real records were analyzed describe the state before the Stage 4/5 analysis. They are retained as historical instructions and do not describe current technical status. Current empirical results are recorded in [Stage 4](empirical_revision/STAGE_4_EMPIRICAL_RESULTS.md) and [Stage 5](empirical_revision/STAGE_5_ROBUSTNESS_REPORT.md); current technical readiness and unresolved external questions are documented in the [profile](../configs/profiles/ai_loss_e2.yaml) and [governance record](empirical_revision/DATA_GOVERNANCE.md).
+
 For the final computational study, follow the [current README](../README.md) and [audit](FINAL_REPRODUCIBILITY_AUDIT.md). Run `python scripts/reproduce.py quick` or `python scripts/reproduce.py full` from the repository root. Each command creates a fresh directory, generates the tables and figures, and verifies the paired logs. The older direct commands below can reuse output paths. Keep them separate from preserved runs.
 
 ## Earlier Stage 4 procedure

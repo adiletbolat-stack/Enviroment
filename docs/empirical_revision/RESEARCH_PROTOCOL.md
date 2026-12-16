@@ -2,7 +2,9 @@
 
 **Protocol version:** `ai-loss-e2-protocol-v1.2`  
 **Status:** Researcher-approved and frozen before outcome inspection. This is a secondary-analysis protocol, not the original study's preregistration.  
-**Empirical execution:** Disabled pending confirmation of the applicable data-use and institutional basis. No participant outcome analysis has been run under this protocol.
+**Historical pre-execution status (2025-12-15):** At protocol freeze, empirical execution was disabled pending clarification of data-use and institutional questions, and no participant outcome analysis had yet been run. This statement describes that earlier state, not current execution status.
+
+**Current status (2026-12-16):** This frozen statistical protocol was subsequently executed under the observable-screening profile; completed results and robustness analyses are recorded in [Stage 4](STAGE_4_EMPIRICAL_RESULTS.md) and [Stage 5](STAGE_5_ROBUSTNESS_REPORT.md). The protocol remains researcher-approved and frozen. Technical execution readiness is distinct from external authorization status: licensing/reuse, consent compatibility, exact local-file provenance, privacy basis, and institutional ethics remain unresolved or unverified. The researcher-reported instructor confirmation concerns course suitability only and is not external approval. See the current [profile](../../configs/profiles/ai_loss_e2.yaml) and [data governance record](DATA_GOVERNANCE.md). This status annotation does not amend the statistical methods or screening rules.
 
 **Course suitability:** The researcher reports that the course instructor confirmed this type of secondary analysis is suitable for the project. This records course-level suitability only; no exact quotation or written approval was supplied, and it is not an ethics exemption or data-use authorization.
 

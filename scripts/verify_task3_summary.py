@@ -10,9 +10,6 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_LOG = ROOT / "data/raw/test_run.jsonl"
-DEFAULT_SUMMARY = ROOT / "data/processed/metrics_summary.csv"
 PERCENTILES = {
     "p50": ("latency_p50_ms", 0.50),
     "p95": ("latency_p95_ms", 0.95),
@@ -74,8 +71,14 @@ def verify(log_path: Path, summary_path: Path) -> list[dict[str, float | str | i
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--log", type=Path, default=DEFAULT_LOG)
-    parser.add_argument("--summary", type=Path, default=DEFAULT_SUMMARY)
+    parser.add_argument(
+        "--log", type=Path, required=True,
+        help="request JSONL used to generate the summary",
+    )
+    parser.add_argument(
+        "--summary", type=Path, required=True,
+        help="metrics summary CSV generated from that JSONL",
+    )
     args = parser.parse_args()
     for result in verify(args.log, args.summary):
         print(

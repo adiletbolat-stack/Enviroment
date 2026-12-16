@@ -2,7 +2,9 @@
 
 ## Decision
 
-**Empirical execution: NOT READY.** The local copy is not the same as the public de-identified release described by the original repository: schema-only local processing found direct identifier/contact fields and participant free text with non-empty entries. No participant values are included here. The project has no documented secondary-use authorization, privacy review, or institutional ethics determination for this copy. Public accessibility of a source file does not itself settle these issues.
+**Historical governance assessment (2025-12-15):** The NOT READY status below records the pre-execution assessment. Schema-only processing had identified direct-identifier/contact headers and free-text fields in the local copy; no participant values are reproduced here. Those observations and the earlier proposed gates are retained as the historical risk record.
+
+**Current status (2026-12-16):** Stage 4/5 analysis has since been executed using the observable-screening profile and its allowlisted analytical columns. Technical execution readiness and external authorization are separate: licensing/reuse, consent compatibility, exact provenance, privacy basis, and institutional ethics remain unresolved or unverified. Researcher-reported instructor confirmation is limited to course suitability and is not formal approval. No specific applicable prohibition was identified in reviewed project materials; unresolved status is not represented as approval or as an established prohibition. Current safeguards remain: twenty-column allowlist, no identifiers or free text in analysis, within-row pairing, local participant-level handling, and aggregate-only exports. The stricter verified-eligibility profile remains a separate optional profile. See the [current profile](../../configs/profiles/ai_loss_e2.yaml) and [Stage 4 results](STAGE_4_EMPIRICAL_RESULTS.md).
 
 ## Rights and ethics
 

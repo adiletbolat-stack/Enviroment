@@ -1,5 +1,7 @@
 # E2 Analytical Data Dictionary — Verified Candidates
 
+**Historical specification (Stage 2–3, 2025-12-15):** The statement below that no analytical allowlist was authorized describes the pre-execution review and future-release proposal. It is not the current profile status. The subsequent observable-screening analysis used the twenty allowlisted analytical columns; identifiers and free text were excluded. External licensing/reuse, consent, provenance, privacy-basis, and institutional-ethics questions remain unresolved or unverified. See the [current profile](../../configs/profiles/ai_loss_e2.yaml), [Stage 4 results](STAGE_4_EMPIRICAL_RESULTS.md), and [governance record](DATA_GOVERNANCE.md).
+
 This dictionary distinguishes headers observed in the researcher-provided local CSV from construct semantics documented by the preregistration and public E2 R script. It contains no row values. Because the local file includes potentially identifying/free-text fields and data-use authority is unresolved, no analytical column allowlist is authorized for this file. The allowlist below is a **future release specification**, not permission to process the existing copy.
 
 ## Outcome and repeated-condition fields
