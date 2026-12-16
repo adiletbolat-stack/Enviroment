@@ -3,30 +3,42 @@ from __future__ import annotations
 
 import pandas as pd
 
-from src.datasets.ai_loss.e2 import CONDITIONS
+from src.datasets.ai_loss.e2 import CONDITIONS, INTERNAL_ROW_INDEX
 
 
-def wide_to_long(frame: pd.DataFrame, key: str = "participant_key") -> pd.DataFrame:
-    if key not in frame or frame[key].isna().any() or frame[key].duplicated().any():
-        raise ValueError("Wide table must contain one non-missing internal key per participant")
-    required = [f"{outcome}_{condition}" for condition in CONDITIONS for outcome in ("mourn", "disap", "freq")]
-    # Frequency is an input field in raw E2 and is renamed to the scored-table convention.
+def _linkage_column(frame: pd.DataFrame, key: str | None, *, unique_rows: bool) -> str:
+    if key is not None:
+        selected = key
+    elif "participant_key" in frame:
+        selected = "participant_key"
+    else:
+        selected = INTERNAL_ROW_INDEX
+    if selected not in frame or frame[selected].isna().any() or (unique_rows and frame[selected].duplicated().any()):
+        raise ValueError("Table must contain a non-missing internal row-linkage field")
+    return selected
+
+
+def wide_to_long(frame: pd.DataFrame, key: str | None = None) -> pd.DataFrame:
+    key = _linkage_column(frame, key, unique_rows=True)
     work = frame.copy()
-    for condition in CONDITIONS:
-        if f"freq_{condition}" in work and f"freq_{condition}" not in required:
-            work[f"freq_{condition}"] = pd.to_numeric(work[f"freq_{condition}"], errors="raise")
-    required = [f"{outcome}_{condition}" for condition in CONDITIONS for outcome in ("mourn", "disap")]
+    required = [f"mourn_{condition}" for condition in CONDITIONS]
     missing = [column for column in required if column not in work]
     if missing:
         raise ValueError("Scored wide table is missing condition outcomes")
     rows = []
     for condition in CONDITIONS:
-        row = work[[key, f"mourn_{condition}", f"disap_{condition}"]].copy()
+        columns = [key, f"mourn_{condition}"]
+        if f"disap_{condition}" in work:
+            columns.append(f"disap_{condition}")
+        row = work[columns].copy()
         row["condition"] = condition
         frequency = f"freq_{condition}"
-        row["frequency_hours_week"] = work[frequency] if frequency in work else pd.NA
-        row = row.rename(columns={f"mourn_{condition}": "mourning", f"disap_{condition}": "disappointment"})
-        rows.append(row[[key, "condition", "mourning", "disappointment", "frequency_hours_week"]])
+        if frequency in work:
+            row["frequency_hours_week"] = pd.to_numeric(work[frequency], errors="raise")
+        rename = {f"mourn_{condition}": "mourning"}
+        if f"disap_{condition}" in work:
+            rename[f"disap_{condition}"] = "disappointment"
+        rows.append(row.rename(columns=rename))
     long = pd.concat(rows, ignore_index=True)
     if long.duplicated([key, "condition"]).any():
         raise ValueError("Duplicate participant-condition pair")
@@ -35,8 +47,9 @@ def wide_to_long(frame: pd.DataFrame, key: str = "participant_key") -> pd.DataFr
     return long
 
 
-def long_to_wide(long: pd.DataFrame, key: str = "participant_key") -> pd.DataFrame:
-    required = {key, "condition", "mourning", "disappointment"}
+def long_to_wide(long: pd.DataFrame, key: str | None = None) -> pd.DataFrame:
+    key = _linkage_column(long, key, unique_rows=False)
+    required = {key, "condition", "mourning"}
     if not required.issubset(long.columns):
         raise ValueError("Long table is missing required fields")
     if long.duplicated([key, "condition"]).any():

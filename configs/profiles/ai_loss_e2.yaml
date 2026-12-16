@@ -1,32 +1,81 @@
 profile:
   name: ai_loss_e2
-  schema_version: ai-loss-e2-v1.1
-  protocol_version: ai-loss-e2-protocol-v1.1
-  protocol_status: draft
-  empirical_execution_enabled: false
+  title: "Anticipated Mourning of AI Companion Loss: A Bootstrap-Based Secondary Analysis"
+  schema_version: ai-loss-e2-v1.3
+  protocol_version: ai-loss-e2-protocol-v1.2
+  analysis_cohort_profile: observable_screening
+  protocol_status: researcher_approved_frozen
+  technical_execution_ready: true
+  external_authorization_status: unresolved
+  instructor_course_suitability_confirmation: researcher_reported
+  external_status:
+    licensing_and_reuse_terms: unresolved
+    consent_compatibility: unresolved
+    local_file_provenance: unverified
+    privacy_handling_basis: unresolved
+    institutional_ethics_determination: unresolved
   source_repository_url: https://github.com/Ethical-Intelligence-Lab/ai_loss
   source_commit: 2559483e3b7a794abef25861eefcdf769ad9cec9
-  source_data_path: e2_mourning/data.csv
+  source_commit_status: valid_repository_commit_dataset_correspondence_unverified
+  source_data_path: data/external/data.csv
+  expected_source_metadata: {records: 463, columns: 81, sha256: 41d5848a1d27f3b22f02015a21eec14ec09fdcfe8b0002cd3e60b0c046297dbf}
   delimiter: ","
   encoding: utf-8
   response_scale: {minimum: 0, maximum: 100}
   conditions: [aicomp, app, brand, game, voice, pet, car]
   outcome_items:
     mourning: ["mourn_1_{condition}_1", "mourn_2_{condition}_1"]
-    disappointment: ["disap_1_{condition}_1", "disap_2_{condition}_1"]
-  frequency_item: "freq_{condition}"
-  screening:
-    finished: {field: Finished, equals: 1}
-    attention: {fields: [att_1, att_2], equals: 2}
-    recaptcha_score: {field: Q_RecaptchaScore, greater_than: 0.5}
-    duplicate: {field: Q_RelevantIDDuplicate, exclude_true: true}
-    comprehension: {field: comp_1, equals: 1}
-    companion_eligibility: {field: ai_companion_eligible, equals: 1, source: screened app category; verify mapping before release}
-    study_population_eligibility: {field: study_population_eligible, equals: 1, source: custodian confirms preregistered residence/population criteria}
+  screening_profiles:
+    verified_original_eligibility:
+      finished: {field: Finished, equals: 1}
+      attention: {fields: [att_1, att_2], equals: 2}
+      recaptcha_score: {field: Q_RecaptchaScore, greater_than: 0.5}
+      duplicate: {field: Q_RelevantIDDuplicate, exclude_true: true, empty_character_semantics: retained_by_original_R_filter}
+      comprehension: {field: comp_1, equals: 1}
+      companion_eligibility: {field: ai_companion_eligible, equals: 1, source: custodian_verified_without_releasing_app_text}
+      study_population_eligibility: {field: study_population_eligible, equals: 1, source: custodian_verified_without_releasing_residence}
+    observable_screening:
+      finished: {field: Finished, equals: 1}
+      attention: {fields: [att_1, att_2], equals: 2}
+      recaptcha_score: {field: Q_RecaptchaScore, greater_than: 0.5}
+      duplicate: {field: Q_RelevantIDDuplicate, exclude_true: true, empty_character_semantics: retained_by_original_R_filter}
+      comprehension: {field: comp_1, equals: 1}
   missing_item_rule: both_items_required
   bootstrap: {replicates: 5000, seed: 42, confidence: 0.95, method: percentile, unit: participant}
-  multiplicity: {method: holm, alpha: 0.05, family: six mourning contrasts}
+  inference:
+    primary_outcome: mourning
+    primary_estimator: mean_paired_difference
+    hypothesis_sidedness: two-sided
+    paired_test: paired_t
+    paired_effect_size: cohen_dz
+    confidence_level: 0.95
+    confidence_interval: percentile_bootstrap
+    alpha: 0.05
+    multiplicity: {method: holm, family: six mourning contrasts}
+    complete_pairs_per_contrast: true
+  robustness:
+    bootstrap_replicates: [1000, 5000, 10000]
+    seeds: [42, 123, 2026]
+    compare_percentile_to_paired_t_interval: true
+    include_wilcoxon_signed_rank: true
+    include_friedman_complete_blocks: true
+    compare_contrast_pairs_to_complete_seven_condition_blocks: true
+    alternative_screening_profiles: require_documented_justification
+  bootstrap_batch_size: 256
+  sample_selection:
+    missing_or_unknown_screening_values: fail_rule_conservatively
+    united_states_residency: unresolved_not_in_source_schema
+    consent_semantics: unresolved
+    verified_profile_eligibility: custodian_derived_flags_required
+    observable_profile_generalizability: does_not_reproduce_original_eligible_population
+    observable_cohort_scope_status: researcher_accepted
+    duplicate_flag_unknown_values: fail_rule_conservatively
+    duplicate_blank_string: retain_as_original_R_read_csv_character_value
   ethics:
-    raw_data_in_repository: false
-    data_use_authorization: pending
-    privacy_reviewed_release: pending
+    raw_data_in_repository: true
+    raw_data_git_tracked: false
+    data_use_authorization: unresolved_exact_release_basis
+    privacy_reviewed_release: unresolved
+    consent_scope: unresolved
+    eligibility_resolution: not_established_observable_cohort
+    institutional_determination: unresolved

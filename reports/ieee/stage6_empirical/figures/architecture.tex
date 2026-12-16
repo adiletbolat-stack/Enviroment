@@ -1,0 +1,32 @@
+﻿\documentclass[tikz,border=4pt]{standalone}
+\usetikzlibrary{arrows.meta,fit}
+\begin{document}
+\begin{tikzpicture}[
+  font=\small,
+  box/.style={draw,rounded corners,align=center,minimum height=0.9cm,text width=2.1cm,inner sep=4pt},
+  process/.style={draw,rounded corners,align=center,minimum height=1.0cm,text width=3.6cm,inner sep=4pt},
+  input/.style={draw,rounded corners,align=center,minimum height=0.9cm,text width=4.0cm,inner sep=4pt},
+  branch/.style={draw,rounded corners,align=center,minimum height=1.55cm,text width=5.0cm,inner sep=5pt},
+  summary/.style={draw,rounded corners,align=center,minimum height=1.0cm,text width=4.8cm,inner sep=4pt},
+  output/.style={draw,rounded corners,align=center,minimum height=1.0cm,text width=2.4cm,inner sep=4pt},
+  arr/.style={-{Latex[length=2mm]},thick}
+]
+\node[box] (csv) at (0,0) {Local E2 CSV\\463 records; 81 fields};
+\node[process] (prep) at (3.2,0) {20-field allowlist; frozen screen; seven two-item scores; six paired contrasts};
+\node[input] (shared) at (7.7,0) {Shared participant-level differences $D_{ic}$\\Shared seeded index batches $J_{bj}$};
+\draw[arr] (csv.east)--(prep.west);
+\draw[arr] (prep.east)--(shared.west);
+
+\node[branch] (seq) at (3.45,-2.45) {Sequential reference implementation\\For each replicate, gather paired differences row-wise and calculate the mean; store all $B$ bootstrap estimates};
+\node[branch] (vec) at (9.25,-2.45) {Primary bounded-batch vectorized bootstrap\\Gather the same seeded indices in batches of at most 256; reduce across participants and store all $B$ estimates};
+\draw[arr] (shared.south west) -- (seq.north east);
+\draw[arr] (shared.south east) -- (vec.north west);
+
+\node[summary] (summary) at (6.35,-4.75) {Vectorized $B$ estimates yield percentile 95\% CI; paired $t$/Holm, Wilcoxon/Friedman and sensitivity checks; sequential output checked for equivalence};
+\draw[arr] (seq.south) |- (summary.west);
+\draw[arr] (vec.south) |- (summary.east);
+\node[output] (export) at (14.6,-4.75) {Aggregate estimates, intervals, tables, and figures};
+\draw[arr] (summary.east)--(export.west);
+\node[draw,dashed,rounded corners,inner sep=8pt,fit=(csv)(prep)(shared)(seq)(vec)(summary),label={[font=\small]above:Local processing boundary: participant-level records remain local}] (local) {};
+\end{tikzpicture}
+\end{document}

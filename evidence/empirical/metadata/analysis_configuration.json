@@ -1,0 +1,31 @@
+﻿{
+    "dataset_source":  "AI Loss E2",
+    "dataset_sha256":  "41d5848a1d27f3b22f02015a21eec14ec09fdcfe8b0002cd3e60b0c046297dbf",
+    "dataset_sha256_match_verified":  true,
+    "source_records":  463,
+    "source_columns":  81,
+    "allowlisted_analytical_columns":  20,
+    "observable_screened_records":  120,
+    "unique_participants_verified":  false,
+    "protocol_version":  "ai-loss-e2-protocol-v1.2",
+    "protocol_sha256":  "a1adec0697b065c71cfd0f5baa1d662a03320da232330efb149fdc2799559ee8",
+    "bootstrap_replicates":  5000,
+    "bootstrap_batch_size":  256,
+    "random_seed":  42,
+    "confidence_level":  0.95,
+    "primary_estimator":  "mean within-record paired difference",
+    "reference_inference":  "two-sided paired t",
+    "multiplicity":  "Holm across six prespecified contrasts",
+    "effect_size":  "Cohen dz",
+    "disclosure_threshold_k":  10,
+    "environment":  {
+                        "python":  "3.11.9",
+                        "numpy":  "1.26.4",
+                        "pandas":  "2.2.1",
+                        "scipy":  "1.12.0",
+                        "statsmodels":  "0.14.1",
+                        "platform":  "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+                        "cpu_count":  8,
+                        "ram_bytes_visible":  8242028544
+                    }
+}

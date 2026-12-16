@@ -1,4 +1,0 @@
-# SYNTHETIC DATA -- pipeline test only
-variable,target,spearman_rho,p_value,n,note
-duration_months,isolation_per_1000,0.13575183931232268,0.0383327688231053,171,one-sided test (H1: rho > 0)
-sessions_per_week,isolation_per_1000,0.08187803090884647,0.14352176585156312,171,one-sided test (H1: rho > 0)

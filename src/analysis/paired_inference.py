@@ -11,7 +11,10 @@ from src.analysis.multiplicity import holm_adjust
 from src.datasets.ai_loss.e2 import CONDITIONS
 
 
-def paired_contrasts(scored: pd.DataFrame, outcome: str = "mourn", reps: int = 5000, seed: int = 42) -> dict[str, object]:
+def paired_contrasts(
+    scored: pd.DataFrame, outcome: str = "mourn", *, reps: int,
+    seed: int, batch_size: int, alpha: float,
+) -> dict[str, object]:
     if outcome not in ("mourn", "disap"):
         raise ValueError("outcome must be mourn or disap")
     reference = f"{outcome}_aicomp"
@@ -35,7 +38,7 @@ def paired_contrasts(scored: pd.DataFrame, outcome: str = "mourn", reps: int = 5
         sd_difference = float(np.std(differences, ddof=1))
         t_result = stats.ttest_1samp(differences, popmean=0.0) if sd_difference else None
         all_zero = bool(np.all(differences == 0))
-        t_ci = stats.t.interval(0.95, df=n - 1, loc=mean_difference, scale=stats.sem(differences)) if sd_difference else None
+        t_ci = stats.t.interval(1 - alpha, df=n - 1, loc=mean_difference, scale=stats.sem(differences)) if sd_difference else None
         if np.all(differences == 0):
             wilcoxon_p = 1.0
             wilcoxon_method = "not_applicable_all_zero"
@@ -53,32 +56,35 @@ def paired_contrasts(scored: pd.DataFrame, outcome: str = "mourn", reps: int = 5
             "mean_difference_ai_minus_condition": mean_difference,
             "median_difference": float(np.median(differences)),
             "sd_paired_difference": sd_difference,
+            "paired_t_se": sd_difference / np.sqrt(n),
             "cohen_dz": mean_difference / sd_difference if sd_difference else None,
-            "paired_t_df": n - 1 if sd_difference else None,
+            "paired_t_df": n - 1,
             # A zero-variance t statistic and its t interval are undefined.
             # The conventional p=1 for the all-zero vector is explicit below;
             # do not disguise undefined statistics as zero estimates.
             "paired_t": float(t_result.statistic) if t_result is not None and np.isfinite(t_result.statistic) else None,
-            "paired_t_p": float(t_result.pvalue) if t_result is not None and np.isfinite(t_result.pvalue) else (1.0 if all_zero else None),
-            "paired_t_status": "all_zero_differences; t and CI undefined; p=1 convention" if all_zero else ("ok" if t_result is not None else "constant_nonzero_differences; t and CI undefined"),
+            "paired_t_p": float(t_result.pvalue) if t_result is not None and np.isfinite(t_result.pvalue) else None,
+            "paired_t_status": "all_zero_differences; t, p, and CI undefined; Holm placeholder only" if all_zero else ("ok" if t_result is not None else "constant_nonzero_differences; t, p, and CI undefined"),
             "paired_t_ci95": [float(t_ci[0]), float(t_ci[1])] if t_ci is not None else None,
             "wilcoxon_signed_rank_p": wilcoxon_p,
             "wilcoxon_method": wilcoxon_method,
             "wilcoxon_warning": wilcoxon_warning,
-            "bootstrap_percentile_ci95": list(participant_bootstrap_ci(differences, reps=reps, seed=seed)),
+            "bootstrap_percentile_ci95": list(participant_bootstrap_ci(
+                differences, reps=reps, seed=seed, batch_size=batch_size, alpha=alpha,
+            )),
         })
     primary_family = [row for row in rows]
     # Preserve the prespecified six-test family when an individual contrast is
     # unestimable: its p placeholder is 1 only for multiplicity adjustment and
     # the contrast remains visibly unestimable in the result rows.
-    adjusted = holm_adjust([float(row["paired_t_p"]) if row.get("paired_t_p") is not None else 1.0 for row in primary_family])
+    adjusted = holm_adjust([float(row["paired_t_p"]) if row.get("paired_t_p") is not None else 1.0 for row in primary_family], alpha=alpha)
     for row, p_adj, reject in zip(primary_family, adjusted["adjusted_p"], adjusted["reject"]):
         if row.get("status") == "ok" and row.get("paired_t_p") is not None:
             row["holm_adjusted_p"] = p_adj
-            row["holm_reject_at_0_05"] = reject
+            row["holm_reject"] = reject
         else:
             row["holm_adjusted_p"] = None
-            row["holm_reject_at_0_05"] = None
+            row["holm_reject"] = None
     return {"outcome": outcome, "reference": "aicomp", "family": "six prespecified AI-companion vs non-AI contrasts; p=1 placeholder used only for unestimable members", "multiplicity": adjusted, "results": rows}
 
 

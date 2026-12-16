@@ -1,0 +1,152 @@
+﻿{
+    "schema_version":  "1.0",
+    "study":  "Anticipated Mourning of AI Companion Loss: A Bootstrap-Based Secondary Analysis",
+    "source_dataset_sha256":  "41d5848a1d27f3b22f02015a21eec14ec09fdcfe8b0002cd3e60b0c046297dbf",
+    "disclosure_threshold_k":  10,
+    "artifacts":  [
+                      {
+                          "sha256":  "bf8a0b1d04ef1495e784ca28d113be6d592e51a2048ea0ba7fde1f7d2fd3c0f7",
+                          "purpose":  "Evidence scope, artifact descriptions, and k=10 disclosure note",
+                          "path":  "evidence/empirical/README.md",
+                          "analysis_configuration":  "evidence/empirical/metadata/analysis_configuration.json",
+                          "disclosure_classification":  "aggregate; reviewed against k=10; no respondent-level records",
+                          "source_dataset_sha256":  "41d5848a1d27f3b22f02015a21eec14ec09fdcfe8b0002cd3e60b0c046297dbf",
+                          "format":  "md"
+                      },
+                      {
+                          "sha256":  "3b953d2f01a1a65883882fcd843c722d3ced009a6d7aef6c4907f8eb1dc8e964",
+                          "purpose":  "Vector bootstrap robustness figure",
+                          "path":  "evidence/empirical/figures/bootstrap_robustness.pdf",
+                          "analysis_configuration":  "evidence/empirical/metadata/analysis_configuration.json",
+                          "disclosure_classification":  "aggregate; reviewed against k=10; no respondent-level records",
+                          "source_dataset_sha256":  "41d5848a1d27f3b22f02015a21eec14ec09fdcfe8b0002cd3e60b0c046297dbf",
+                          "format":  "pdf"
+                      },
+                      {
+                          "sha256":  "43cb9e27c3501b8a79d2b1e22b30b7a576d47399670da9fac7ae911f3b7d39b7",
+                          "purpose":  "Bootstrap robustness figure raster rendering",
+                          "path":  "evidence/empirical/figures/bootstrap_robustness.png",
+                          "analysis_configuration":  "evidence/empirical/metadata/analysis_configuration.json",
+                          "disclosure_classification":  "aggregate; reviewed against k=10; no respondent-level records",
+                          "source_dataset_sha256":  "41d5848a1d27f3b22f02015a21eec14ec09fdcfe8b0002cd3e60b0c046297dbf",
+                          "format":  "png"
+                      },
+                      {
+                          "sha256":  "46500754b5d764bbadbc995167fe21fa965893f88ee35be94099cbf76497269b",
+                          "purpose":  "Vector condition-means figure",
+                          "path":  "evidence/empirical/figures/condition_means.pdf",
+                          "analysis_configuration":  "evidence/empirical/metadata/analysis_configuration.json",
+                          "disclosure_classification":  "aggregate; reviewed against k=10; no respondent-level records",
+                          "source_dataset_sha256":  "41d5848a1d27f3b22f02015a21eec14ec09fdcfe8b0002cd3e60b0c046297dbf",
+                          "format":  "pdf"
+                      },
+                      {
+                          "sha256":  "2ae6bd642944dd44baaf6feb5f1e3c4092a58cfa9f46b32df1645cfa3cbbcf1e",
+                          "purpose":  "Condition-means figure raster rendering",
+                          "path":  "evidence/empirical/figures/condition_means.png",
+                          "analysis_configuration":  "evidence/empirical/metadata/analysis_configuration.json",
+                          "disclosure_classification":  "aggregate; reviewed against k=10; no respondent-level records",
+                          "source_dataset_sha256":  "41d5848a1d27f3b22f02015a21eec14ec09fdcfe8b0002cd3e60b0c046297dbf",
+                          "format":  "png"
+                      },
+                      {
+                          "sha256":  "55732e02e32fa27e91faadbc5ccb98d207628f0c52d2ad67a798765372e8764e",
+                          "purpose":  "Vector primary paired-contrast figure",
+                          "path":  "evidence/empirical/figures/paired_contrast_forest.pdf",
+                          "analysis_configuration":  "evidence/empirical/metadata/analysis_configuration.json",
+                          "disclosure_classification":  "aggregate; reviewed against k=10; no respondent-level records",
+                          "source_dataset_sha256":  "41d5848a1d27f3b22f02015a21eec14ec09fdcfe8b0002cd3e60b0c046297dbf",
+                          "format":  "pdf"
+                      },
+                      {
+                          "sha256":  "26eece6d86a441950bd22d43be4849bf7fe789b90373887a1184a2de4aeef60d",
+                          "purpose":  "Primary paired-contrast figure raster rendering",
+                          "path":  "evidence/empirical/figures/paired_contrast_forest.png",
+                          "analysis_configuration":  "evidence/empirical/metadata/analysis_configuration.json",
+                          "disclosure_classification":  "aggregate; reviewed against k=10; no respondent-level records",
+                          "source_dataset_sha256":  "41d5848a1d27f3b22f02015a21eec14ec09fdcfe8b0002cd3e60b0c046297dbf",
+                          "format":  "png"
+                      },
+                      {
+                          "sha256":  "729254e3656617000fcadce6c4ef821653c01ad32e3765dbc0d6e1284ea50cd3",
+                          "purpose":  "Disclosure-controlled aggregate result bundle",
+                          "path":  "evidence/empirical/metadata/aggregate_result_bundle.json",
+                          "analysis_configuration":  "evidence/empirical/metadata/analysis_configuration.json",
+                          "disclosure_classification":  "aggregate; reviewed against k=10; no respondent-level records",
+                          "source_dataset_sha256":  "41d5848a1d27f3b22f02015a21eec14ec09fdcfe8b0002cd3e60b0c046297dbf",
+                          "format":  "json"
+                      },
+                      {
+                          "sha256":  "ff5b3233d098119280be3bbb8113d3043d3867c3fb3a70cdef1da91fd9268d24",
+                          "purpose":  "Source-generated result-bundle SHA-256 sidecar",
+                          "path":  "evidence/empirical/metadata/aggregate_result_bundle.json.sha256",
+                          "analysis_configuration":  "evidence/empirical/metadata/analysis_configuration.json",
+                          "disclosure_classification":  "aggregate; reviewed against k=10; no respondent-level records",
+                          "source_dataset_sha256":  "41d5848a1d27f3b22f02015a21eec14ec09fdcfe8b0002cd3e60b0c046297dbf",
+                          "format":  "sha256"
+                      },
+                      {
+                          "sha256":  "481c151e333ab63e04d7acb51ba77ebce3c59fd05e0cce7c8b1ac01a41258e21",
+                          "purpose":  "Aggregate numerical reproduction and robustness checks",
+                          "path":  "evidence/empirical/metadata/aggregate_verification.json",
+                          "analysis_configuration":  "evidence/empirical/metadata/analysis_configuration.json",
+                          "disclosure_classification":  "aggregate; reviewed against k=10; no respondent-level records",
+                          "source_dataset_sha256":  "41d5848a1d27f3b22f02015a21eec14ec09fdcfe8b0002cd3e60b0c046297dbf",
+                          "format":  "json"
+                      },
+                      {
+                          "sha256":  "53a4d2397689f524013ca3fc766a9315cd232b3202d68174893e8c1ef65069df",
+                          "purpose":  "Frozen analysis settings and execution environment",
+                          "path":  "evidence/empirical/metadata/analysis_configuration.json",
+                          "analysis_configuration":  "evidence/empirical/metadata/analysis_configuration.json",
+                          "disclosure_classification":  "aggregate; reviewed against k=10; no respondent-level records",
+                          "source_dataset_sha256":  "41d5848a1d27f3b22f02015a21eec14ec09fdcfe8b0002cd3e60b0c046297dbf",
+                          "format":  "json"
+                      },
+                      {
+                          "sha256":  "9668cd0cc32851d2bcf3bfd11e32a978a0fd4328a9946a7664a3155e1f68f530",
+                          "purpose":  "Aggregate results for 54 bootstrap sensitivity combinations",
+                          "path":  "evidence/empirical/tables/bootstrap_sensitivity.csv",
+                          "analysis_configuration":  "evidence/empirical/metadata/analysis_configuration.json",
+                          "disclosure_classification":  "aggregate; reviewed against k=10; no respondent-level records",
+                          "source_dataset_sha256":  "41d5848a1d27f3b22f02015a21eec14ec09fdcfe8b0002cd3e60b0c046297dbf",
+                          "format":  "csv"
+                      },
+                      {
+                          "sha256":  "52c91e0b51042dd265b7789d638b445f7f2bdf417e444d25440041d80b466e39",
+                          "purpose":  "Condition-level aggregate descriptive statistics",
+                          "path":  "evidence/empirical/tables/descriptive_statistics.csv",
+                          "analysis_configuration":  "evidence/empirical/metadata/analysis_configuration.json",
+                          "disclosure_classification":  "aggregate; reviewed against k=10; no respondent-level records",
+                          "source_dataset_sha256":  "41d5848a1d27f3b22f02015a21eec14ec09fdcfe8b0002cd3e60b0c046297dbf",
+                          "format":  "csv"
+                      },
+                      {
+                          "sha256":  "0f702f78f06ef2ae7efe95e0815c9b5415950e4ca744d93505cef0588c560448",
+                          "purpose":  "Aggregate two-item internal consistency",
+                          "path":  "evidence/empirical/tables/measurement_reliability.csv",
+                          "analysis_configuration":  "evidence/empirical/metadata/analysis_configuration.json",
+                          "disclosure_classification":  "aggregate; reviewed against k=10; no respondent-level records",
+                          "source_dataset_sha256":  "41d5848a1d27f3b22f02015a21eec14ec09fdcfe8b0002cd3e60b0c046297dbf",
+                          "format":  "csv"
+                      },
+                      {
+                          "sha256":  "76d59c6d67636260971af30e4582c4eeda92038140b5e188022d2a81d305b3f1",
+                          "purpose":  "Aggregate missingness sensitivity after k-threshold review",
+                          "path":  "evidence/empirical/tables/missingness_sensitivity.csv",
+                          "analysis_configuration":  "evidence/empirical/metadata/analysis_configuration.json",
+                          "disclosure_classification":  "aggregate; reviewed against k=10; no respondent-level records",
+                          "source_dataset_sha256":  "41d5848a1d27f3b22f02015a21eec14ec09fdcfe8b0002cd3e60b0c046297dbf",
+                          "format":  "csv"
+                      },
+                      {
+                          "sha256":  "7892a869ccdb440f12f769455c4445bd479a5726e4258e578cc366de83768005",
+                          "purpose":  "Six aggregate paired contrasts, intervals, adjusted tests, and effect sizes",
+                          "path":  "evidence/empirical/tables/paired_contrasts.csv",
+                          "analysis_configuration":  "evidence/empirical/metadata/analysis_configuration.json",
+                          "disclosure_classification":  "aggregate; reviewed against k=10; no respondent-level records",
+                          "source_dataset_sha256":  "41d5848a1d27f3b22f02015a21eec14ec09fdcfe8b0002cd3e60b0c046297dbf",
+                          "format":  "csv"
+                      }
+                  ]
+}

@@ -1,170 +1,159 @@
-# Computational Efficiency of Participant-Level Bootstrap Inference in Repeated-Measures Surveys
+# Anticipated Mourning of AI Companion Loss: A Bootstrap-Based Secondary Analysis
 
-**Anna Merkulova and Adilet Bolat** · Narxoz University · Research Methods (SCOM3001)
+**Anna Merkulova and Adilet Bolat**
 
-[Final IEEE paper](reports/ieee/stage6_bootstrap/main.pdf) · [Overleaf archive](reports/ieee/stage6_bootstrap_overleaf.zip) · [Response to Reviewers](docs/Response_to_Reviewers_P352.md) · [Source code](src/analysis/bootstrap.py) · [Experimental evidence](reports/ieee/stage6_bootstrap/evidence/) · [Reproduction instructions](docs/AI_LOSS_E2_REPRODUCIBILITY.md) · [Automated tests](tests/) · [Research limitations](#limitations) · [Reproducibility audit](docs/FINAL_REPRODUCIBILITY_AUDIT.md)
+Narxoz University В· SCOM3001 вЂ” Research Methods В· Paper P352
 
-## Abstract
+This repository contains a secondary analysis of the AI Loss E2 survey. It estimates how respondents rated anticipated mourning for an AI companion compared with six other entities, using within-record paired contrasts and participant-level bootstrap intervals. It also preserves the project's earlier synthetic content-analysis and computational bootstrap benchmark work as historical research.
 
-A repeated-measures survey records several responses from each participant. Resampling individual responses can break the pairing that defines a within-person contrast. This study compares two implementations of a bootstrap for the mean paired difference. Both sample entire participant contributions with replacement. Across 12 archived workloads, all replicate means agreed exactly. The largest median speedup was 10.08×. At 5,000 participants it fell to 1.04–1.07×.
+The supplied E2 CSV is not distributed here. The checked-in analysis uses an observable screening cohort; source-record uniqueness and original-study eligibility are not verified. Aggregate results do not grant permission to redistribute the dataset.
 
-**All workloads are synthetic.** Generated differences represent controlled computational inputs. They provide no evidence about the psychology or behaviour of real users.
+## Research objectives
 
-## Research problem and research questions
+1. Estimate within-record differences in anticipated mourning for an AI companion and six comparison entities while preserving repeated-measures pairing.
+2. Assess how the estimated differences behave under alternative inferential procedures and the sample-selection checks available from the supplied fields.
+3. Provide reproducible aggregate tables, figures, and verification evidence without publishing participant-level records.
 
-The computational cost of repeated resampling can limit uncertainty estimation. The study asks whether batching reduces this cost while preserving the estimator.
+## Research questions
 
-1. **RQ1.** Does bounded-batch vectorization preserve the numerical results of sequential participant-level bootstrap inference?
-2. **RQ2.** To what extent does vectorization improve bootstrap execution time?
-3. **RQ3.** How do sample size and resample count affect computational efficiency and memory consumption?
+**RQ1:** How does anticipated mourning for AI companion loss differ from anticipated mourning for other entities when estimated using participant-level bootstrap inference?
 
-## Scientific contributions
+**RQ2:** How sensitive are the estimated differences to alternative statistical methods and defensible sample-selection procedures?
 
-- A direct comparison using the same index stream for both implementations.
-- A paired timing design with separate process-level memory measurements.
-- Machine-readable evidence that distinguishes numerical agreement from hardware-dependent performance. New runs retain the paired observations needed to audit speedup intervals.
+RQ1 is answered for the observable screened cohort. RQ2 is partially answered: inference-method and bootstrap-setting checks were stable, while strict verified-eligibility sensitivity could not be evaluated.
 
-## Sequential baseline and vectorized method
+## Contribution and method
 
-For a given contrast, retain complete pairs and compute one difference per participant, \(d_i = x_i-y_i\). Each replicate draws \(n\) participant indices independently with replacement and averages the selected differences. Repeated indices repeat the entire contribution. The fixture exercises scoring, within-person pairing and wide-to-long conversion. The timed experiment starts with a generated difference vector.
+The study provides a reproducible secondary analysis of the AI Loss E2 survey with:
 
-The [sequential kernel](src/analysis/bootstrap.py) loops over index rows and computes one NumPy mean per replicate. The vectorized kernel gathers up to 256 rows and reduces along the participant axis. Both consume batched indices and return all B means. Both take O(Bn) time and store O(B + 256n) values with this implementation. Vectorization also materializes a batch of selected values.
+- Observable screening and a two-item, 0вЂ“100 anticipated-mourning composite for each of seven entities.
+- Six within-record AI-companion-minus-comparator mean differences.
+- Participant-level percentile bootstrap intervals (5,000 resamples, seed 42), paired t reference intervals, Holm correction across six tests, and Cohen's dz.
+- Sensitivity checks across 54 bootstrap settings, alternative rank-based and complete-block inference, and sequential/vectorized numerical equivalence.
+- Aggregate-only reporting, with analytical allowlisting and local handling of participant-level records.
 
-## Experimental design
+The data flow loads 20 allowlisted fields from the 81-column source, screens 463 records to an observable cohort of 120 records, preserves within-record pairing, and exports aggregate tables and figures. The result is a secondary analysis, not a new survey, causal estimate, or independent replication of the original study.
 
-| Parameter | Full experiment |
-|---|---|
-| Participants n | 100, 500, 1,000, 5,000 |
-| Resamples B | 1,000, 5,000, 10,000 for each n |
-| Randomness | NumPy default generator, seed 42. Pair j uses seed 100042 + j, starting at j = 0 |
-| Warm-up and measurement | 20 warm-ups per method, then 100 pairs with 50 starts per method in shuffled order |
-| Timing | Wall time from perf_counter, including index generation and excluding vector creation, reporting and memory profiling |
-| Equivalence | Maximum absolute difference across replicate means at most 1e−12 |
-| Speedup | Median of sequential time divided by vectorized time within each pair |
-| Uncertainty | 2.5th and 97.5th percentiles of 10,000 resampled medians of paired ratios |
-| Memory | Peak resident set size (RSS) in isolated workers and excess over pre-kernel RSS, in MiB |
+## Main findings
 
-The fixture uses 5,000 resamples for participant percentile intervals. The B = 1,000 workload tests runtime only. Its timing interval concerns speedup, a different quantity from the paired mean.
+Condition means are on the original 0вЂ“100 scale. Paired differences are AI companion minus comparator; positive values indicate a higher AI-companion score.
 
-## Repository structure
+| Comparator | Mean paired difference | Bootstrap 95% CI | Holm-adjusted p | Cohen's dz |
+|---|---:|---:|---:|---:|
+| App | 9.62 | [4.27, 15.25] | 0.001341 | 0.300 |
+| Brand | 17.47 | [11.92, 23.35] | 1.22e-7 | 0.549 |
+| Game character | 9.36 | [4.40, 14.70] | 0.000779 | 0.333 |
+| Voice assistant | 11.08 | [5.79, 16.52] | 0.000407 | 0.367 |
+| Pet | -10.77 | [-15.08, -6.59] | 0.0000154 | -0.447 |
+| Car | 11.60 | [6.02, 17.58] | 0.000576 | 0.351 |
 
-| Location | Role |
-|---|---|
-| [CLI](src/ai_loss_e2_cli.py) and [profile](configs/profiles/ai_loss_e2.yaml) | Synthetic execution, measurement and governance |
-| [Analysis](src/analysis/), [measurements](src/measurements/), [datasets](src/datasets/) | Resampling, paired inference, scoring and validation |
-| [Reporting](src/reporting/) and [Stage 5 builder](scripts/build_stage5_artifacts.py) | Aggregate bundles, tables and figures |
-| [Runner](scripts/reproduce.py) and [verifier](scripts/verify_bootstrap.py) | Isolated execution and reconstruction of benchmark summaries |
-| [Tests](tests/) | Current methods and historical regression checks |
-| [Stage 6](reports/ieee/stage6_bootstrap/) | Manuscript, figures and archived CSV evidence |
+All six primary bootstrap intervals excluded zero and all six paired tests remained significant after Holm correction. In the 54 prespecified bootstrap contrast-configuration combinations, all directions were preserved and all intervals excluded zero; interval widths ranged from 8.40 to 11.83 points. The complete-block Friedman test was П‡ВІ(6) = 80.94, p = 2.28 Г— 10вЃ»В№вЃµ. Sequential and bounded-batch vectorized implementations agreed with maximum absolute discrepancy 0.0 across six contrasts at tolerance 1e-12.
 
-## Installation and dependencies
+![Condition means and paired contrasts](evidence/empirical/figures/condition_means.png)
 
-Run commands at the repository root. The [Dockerfile](Dockerfile) targets CPU Python 3.11.9. The [Conda environment](environment.yml) installs the same [pip requirements](requirements.txt). Direct versions are pinned. Transitive dependencies may change.
-
-### Linux
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python -m pip check
-```
-
-### Windows PowerShell
-
-```powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m pip check
-.\.venv\Scripts\python.exe scripts/reproduce.py quick
-.\.venv\Scripts\python.exe -m pytest -q
-.\.venv\Scripts\python.exe scripts/reproduce.py full
-```
-
-Native Windows execution remains unverified. Docker Desktop with Linux containers provides the reference operating system.
-
-### Docker
-
-The following commands work from a shell with Docker BuildKit. Each run creates a fresh subdirectory on the named volume. To retain the data, keep the volume or copy the directory printed by the runner.
-
-```sh
-docker build -t e2-audit .
-docker run --rm e2-audit python -m pytest -q
-docker run --rm -v e2-checks:/workspace/results e2-audit python scripts/reproduce.py quick
-docker run --rm -v e2-checks:/workspace/results e2-audit python scripts/reproduce.py full
-```
-
-## Quick start
-
-```sh
-python scripts/reproduce.py quick
-```
-
-This runs the 24-participant fixture and two workloads (n = 100 and 500, B = 1,000), with one warm-up per method and four measured pairs. Use this profile to check functionality. Four pairs provide little precision for performance estimates.
-
-## Full benchmark reproduction
-
-```sh
-python scripts/reproduce.py full
-```
-
-The runner creates a unique directory under `results/ai_loss_e2/checks/`, runs the fixture and all 12 workloads, builds the figures and tables, and checks the new summaries against the pair logs. Use `--parent PATH` to select a writable destination. Keep the machine idle for performance comparisons. An interrupted run may leave an incomplete directory.
-
-## Testing
-
-```sh
-python -m pytest -q
-python scripts/verify_bootstrap.py archive
-```
-
-The first command includes the [bootstrap tests](tests/test_ai_loss_e2.py) and [historical artifact tests](tests/test_paper_artifacts.py). The latter construct their own synthetic inputs in temporary directories. No local analysis set is required. The second command checks the archived grid and internal consistency. Original per-pair timings are unavailable.
-
-## Results and figures
-
-The [archived comparison](reports/ieee/stage6_bootstrap/evidence/benchmark_comparison.csv) gives the following results for B = 5,000. Timings are medians in milliseconds.
-
-| n | Sequential | Vectorized | Paired speedup [95% CI] |
-|---:|---:|---:|---:|
-| 100 | 40.37 | 4.11 | 10.08 [9.29, 10.61] |
-| 500 | 49.91 | 17.12 | 2.98 [2.82, 3.15] |
-| 1,000 | 67.28 | 37.27 | 1.84 [1.75, 1.91] |
-| 5,000 | 238.24 | 224.16 | 1.04 [1.01, 1.07] |
-
-[Runtime scaling](reports/ieee/stage6_bootstrap/figures/runtime_scaling.png) · [Paired speedup](reports/ieee/stage6_bootstrap/figures/speedup_vs_participant_count.png) · [Memory](reports/ieee/stage6_bootstrap/evidence/memory_comparison.csv) · [Equivalence](reports/ieee/stage6_bootstrap/evidence/numerical_equivalence.csv)
-
-In each new run, inspect `benchmark/paired_timings.csv`, `benchmark/bootstrap_benchmark.csv`, and `benchmark/result_bundle.json`. The bundle identifies the seed, environment, configuration and source fingerprint. Git metadata and the optional AI_LOSS_DOCKER_IMAGE_ID depend on availability. Generated plots and tables appear in `stage5/figures/` and `stage5/tables/`. Published aggregate context tables are separate from measured results.
-
-### Separate full verification evidence
-
-The [full verification run](reports/ieee/stage6_bootstrap/evidence/verification_full/) (`benchmark-20261215T123603Z`) contains 1,200 raw paired measurements across the same 12 configurations. Median paired speedup ranged from 1.061 to 7.256 and numerical difference was zero. These measurements are not pooled with the archived series (1.040–10.079). The original per-pair timings are unavailable.
-
-```sh
-python scripts/verify_bootstrap.py full reports/ieee/stage6_bootstrap/evidence/verification_full
-```
+![Primary paired contrast intervals](evidence/empirical/figures/paired_contrast_forest.png)
 
 ## Limitations
 
-These measurements apply to a paired-mean kernel on one machine at a time. Intervals describe within-run variability. CPU scheduling, memory allocation and library versions affect runtime. Peak RSS includes interpreter and library overhead and can reflect earlier allocations. The design cannot identify a hardware bottleneck or establish interval coverage for a survey population.
+- The outcome is anticipated mourning, not experienced bereavement or clinical grief.
+- This is an observational secondary analysis.
+- The 120 records are not verified to represent 120 unique participants.
+- Original participant eligibility and the exact upstream revision are unverified.
+- Strict verified-eligibility sensitivity was unavailable because custodian-derived fields were absent.
+- The pet two-item composite has low SpearmanвЂ“Brown reliability (0.349); reliability does not establish construct validity.
+- No simulation-based interval coverage, power, or Type I error validation was performed.
+- Dataset reuse terms, consent compatibility, privacy basis, and institutional ethics status remain unresolved. Researcher-reported instructor confirmation concerns course suitability only and is not formal ethics or data-use approval.
+- Results describe the available screened records and do not establish population-wide or causal conclusions.
 
-## Data and research ethics
+## Repository map
 
-Empirical execution remains disabled. The manifest template grants no permission to process data. No respondent release is needed. Keep restricted inputs, approvals and credentials outside the build context. See the [data decision](docs/AI_LOSS_E2_AVAILABLE_DATA_DECISION.md).
+| Path | Purpose |
+|---|---|
+| src/analysis/, src/datasets/, src/measurements/, src/reporting/ | Statistical procedures, E2 loading, scoring, and aggregate reporting |
+| configs/profiles/ai_loss_e2.yaml | Frozen analysis profile and cohort definitions |
+| tests/ | Automated regression and analysis tests |
+| data/external/ | Local-only source dataset location and safe manifest template |
+| evidence/empirical/ | Curated aggregate tables, metadata, checksums, and figures |
+| reports/ieee/final_empirical/ | Imported authoritative final paper PDF |
+| submission/ | Empirical response to reviewers and submission index |
+| docs/ | Reproducibility, governance, audit, and reviewer-consistency documentation |
+| reports/ieee/stage6_empirical/ | Earlier Stage 6.1 manuscript version; historical, not the imported final manuscript |
+| reports/ieee/stage6_bootstrap/ | Historical synthetic computational benchmark paper and evidence |
 
-## Final IEEE paper
+## Installation and tests
 
-Read [reports/ieee/stage6_bootstrap/main.pdf](reports/ieee/stage6_bootstrap/main.pdf). The [PowerShell paper builder](scripts/build_stage6_paper.ps1) is separate from experiment reproduction. The runner leaves the archived manuscript and evidence unchanged.
+The validated runtime is Python 3.11.9 with pinned dependencies in requirements.txt. Docker Desktop with Linux containers is the reference environment.
 
-## Citation
+~~~powershell
+docker build -t ai-companion-markers .
+docker run --rm -v "$($PWD.Path):/work" -w /work ai-companion-markers python -m pytest -q -rs
+~~~
 
-Merkulova, A., & Bolat, A. *Computational Efficiency of Participant-Level Bootstrap Inference in Repeated-Measures Surveys*. Narxoz University, Research Methods. [Software repository](https://github.com/adiletbolat-stack/Enviroment). Include the revision and run fingerprint when reporting a replication. See [CITATION.cff](CITATION.cff).
+The final Stage 7 run completed **99 passed, 0 failed, 0 skipped** in 29.40 seconds inside ai-companion-markers (Python 3.11.9).
 
-## Historical Research Materials
+For an optional local Python 3.11 environment:
 
-Tasks 1–4 cover earlier data contracts, synthetic marker analyses, request latency and paper artifacts. The [original README](HISTORICAL_README.md), notebooks, historical reports and tests remain available for coursework review. The older profile in [run_all.sh](scripts/run_all.sh) serves those assignments. Use the Python runner above for the current study.
+~~~powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -m pytest -q -rs
+~~~
 
-The following Task 3 request-latency results come from the [historical summary](data/processed/metrics_summary.csv). Their workload and units of observation differ from the participant bootstrap.
+~~~sh
+python3.11 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pip check
+python -m pytest -q -rs
+~~~
 
-| Implementation | n measured | Errors (rate) | Median (p25–p75), ms | Median 95% CI, ms | Mean ± SD, ms | p95 (95% CI), ms | p99 (95% CI), ms | Speedup (paired 95% CI) |
+These native commands are provided for portability but were not executed in this audit. Docker is the verified execution environment.
+
+## Dataset preparation and reproduction
+
+The dataset is not included in Git or the Docker build context. An authorized analyst places the supplied E2 CSV at data/external/data.csv, verifies its SHA-256, and reviews the safe manifest template at data/external/ai_loss_e2_manifest.template.json. The locally analyzed file had SHA-256 41d5848a1d27f3b22f02015a21eec14ec09fdcfe8b0002cd3e60b0c046297dbf; exact correspondence to an upstream release remains unverified.
+
+Review without the source data:
+
+~~~powershell
+docker run --rm -v "$($PWD.Path):/work" -w /work ai-companion-markers python -m pytest -q -rs
+docker run --rm -v "$($PWD.Path):/work" -w /work ai-companion-markers python scripts/verify_evidence.py
+~~~
+
+After the required local dataset and a correctly completed execution manifest are available, the empirical CLI is:
+
+~~~powershell
+docker run --rm -v "$($PWD.Path):/work" -w /work ai-companion-markers python -m src.ai_loss_e2_cli --mode empirical --input data/external/data.csv --manifest data/external/approved_manifest.json --output results/ai_loss_e2/reproduced
+~~~
+
+This command also generates the three empirical figures under results/ai_loss_e2/reproduced/empirical/figures/. The approved_manifest.json name above is an example path for a locally prepared manifest, not an included approval or a claim that external governance conditions are resolved. The CLI checks the frozen protocol, schema version, dataset checksum, and cohort profile. See docs/REPRODUCIBILITY.md and docs/DATA_GOVERNANCE.md for the full scope and limits.
+
+## Final submission materials
+
+- [Final four-page IEEE paper PDF](reports/ieee/final_empirical/FINAL_PAPER.pdf) вЂ” imported and visually verified.
+- The five-slide presentation PDF was visually verified from the supplied local copy, but is intentionally not included in this repository at the researcher's direction.
+- [Empirical response to reviewers](submission/RESPONSE_TO_REVIEWERS.docx) вЂ” imported; individual statuses reconciled in the reviewer matrix.
+- [Aggregate evidence and figures](evidence/empirical/).
+- [Submission index](submission/README.md).
+
+The final Overleaf ZIP, final paper compilation report, editable presentation PPTX, speaker script, defense Q&A, and Stage 6.2 presentation report were not present in the supplied files. The presentation PDF was deliberately left outside this repository at the researcher's direction. These items are listed in the submission index and final audit. Stage 6.1 sources and archives are retained as historical material and are not substituted for those final artifacts.
+
+The empirical revision is currently local and has not been published to GitHub. The public-release requirement in the supplied Final Exam brief is therefore not yet met.
+
+## References and attribution
+
+The analysis concerns the AI Loss E2 study. Source materials: [AI Loss repository](https://github.com/Ethical-Intelligence-Lab/ai_loss), including its [E2 analysis script](https://github.com/Ethical-Intelligence-Lab/ai_loss/blob/main/e2_mourning/e2.R). Primary publication: De Freitas et al., вЂњMourning the Loss of AI Companions,вЂќ *Nature Human Behaviour* (2026), DOI [10.1038/s41562-026-02569-3](https://doi.org/10.1038/s41562-026-02569-3).
+
+The repository's code and the third-party study and dataset have distinct authorship and rights. No new repository license is granted here. Aggregate evidence does not grant permission to redistribute the survey dataset.
+
+## Historical research
+
+Earlier synthetic behavioral content-analysis work and the sequential/vectorized bootstrap runtime benchmark remain available for coursework and reproducibility. Their synthetic outcomes and performance measurements are historical/supplementary; they are not the empirical findings summarized above. To repeat the historical synthetic timing benchmark in Docker, use python scripts/reproduce.py full; its CLI also offers quick and --parent PATH options. It creates synthetic workloads and must not be interpreted as survey evidence.
+
+The following request-latency measurements are a separate historical Task 3 experiment, taken from the archived synthetic summary. They are not AI Loss E2 results and use a different workload and unit of observation.
+
+| Implementation | n measured | Errors (rate) | Median (p25вЂ“p75), ms | Median 95% CI, ms | Mean В± SD, ms | p95 (95% CI), ms | p99 (95% CI), ms | Speedup (paired 95% CI) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Baseline (naive row-wise) | 120 | 0 (0.0%) | 1.980 (1.537–2.625) | [1.800, 2.292] | 2.275 ± 0.942 | 4.329 [3.724, 4.994] | 5.128 [4.346, 5.228] | reference |
-| Proposed (vectorized) | 120 | 0 (0.0%) | 27.360 (25.381–33.576) | [26.602, 28.726] | 30.787 ± 7.519 | 46.142 [40.714, 50.247] | 56.049 [46.620, 58.741] | 0.074× [0.069, 0.079] |
+| Baseline (naive row-wise) | 120 | 0 (0.0%) | 1.980 (1.537вЂ“2.625) | [1.800, 2.292] | 2.275 В± 0.942 | 4.329 [3.724, 4.994] | 5.128 [4.346, 5.228] | reference |
+| Proposed (vectorized) | 120 | 0 (0.0%) | 27.360 (25.381вЂ“33.576) | [26.602, 28.726] | 30.787 В± 7.519 | 46.142 [40.714, 50.247] | 56.049 [46.620, 58.741] | 0.074Г— [0.069, 0.079] |

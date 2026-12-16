@@ -1,0 +1,42 @@
+﻿{
+    "observable_cohort_records":  120,
+    "primary_contrasts":  6,
+    "bootstrap_sensitivity":  {
+                                  "configurations":  54,
+                                  "direction_preserved":  54,
+                                  "intervals_excluding_zero":  54,
+                                  "interval_width_min":  8.4005208333333314,
+                                  "interval_width_max":  11.830520833333335
+                              },
+    "friedman":  {
+                     "chi_square":  80.94160919540231,
+                     "df":  6,
+                     "outcome":  "mourn",
+                     "p_value":  2.2827600367225354E-15,
+                     "status":  "ok",
+                     "test":  "Friedman complete-block omnibus"
+                 },
+    "implementation_equivalence":  {
+                                       "contrasts":  [
+                                                         1,
+                                                         1,
+                                                         1,
+                                                         1,
+                                                         1,
+                                                         1
+                                                     ],
+                                       "maximum_absolute_difference":  0,
+                                       "tolerance":  1E-12,
+                                       "status":  "equivalent"
+                                   },
+    "sample_selection_sensitivity":  {
+                                         "available_profile":  "observable_screening",
+                                         "scope":  "observable screening does not establish source-study residence or AI-companion eligibility",
+                                         "verified_original_eligibility":  "not estimable from supplied file; required custodian eligibility fields are absent"
+                                     },
+    "privacy":  {
+                    "disclosure_threshold_k":  10,
+                    "participant_level_records_included":  false,
+                    "small_cell_screening_counts_included":  false
+                }
+}

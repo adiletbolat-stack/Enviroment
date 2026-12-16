@@ -1,0 +1,1290 @@
+{
+  "analysis_metadata": {
+    "alpha": 0.05,
+    "analysis_timestamp_utc": "2026-12-16T12:45:58.779994+00:00",
+    "bootstrap_batch_size": 256,
+    "bootstrap_replicates": 5000,
+    "cohort_definition": "observable screening cohort; source record is not verified as a unique participant; consent, residence, and AI-companion eligibility unresolved",
+    "confidence_level": 0.95,
+    "random_seed": 42,
+    "screening_profile": "observable_screening",
+    "source_records_are_verified_unique_participants": false
+  },
+  "bundle_version": "ai-loss-e2-result-v1",
+  "code_version": {
+    "git_dirty": true,
+    "git_head": "f8bb044d4d5f6273813bd1dd174ffa018f2920aa",
+    "source_fingerprint_sha256": "2f2d54585e8d2c932622d167abdcebfdbf0c6a99333868dc727f3bc1f6e0d1a6"
+  },
+  "condition_descriptives": {
+    "conditions": {
+      "aicomp": {
+        "bootstrap_percentile_ci95": [
+          59.19583333333333,
+          68.81260416666666
+        ],
+        "iqr": 37.0,
+        "maximum": 100.0,
+        "mean": 64.02916666666667,
+        "median": 71.5,
+        "minimum": 0.0,
+        "sd": 27.514342771057596,
+        "status": "ok"
+      },
+      "app": {
+        "bootstrap_percentile_ci95": [
+          48.75,
+          59.766875
+        ],
+        "iqr": 52.125,
+        "maximum": 100.0,
+        "mean": 54.4125,
+        "median": 55.0,
+        "minimum": 0.0,
+        "sd": 30.70985543092372,
+        "status": "ok"
+      },
+      "brand": {
+        "bootstrap_percentile_ci95": [
+          40.59135416666667,
+          52.313749999999985
+        ],
+        "iqr": 66.75,
+        "maximum": 100.0,
+        "mean": 46.5625,
+        "median": 50.75,
+        "minimum": 0.0,
+        "sd": 33.458839789867696,
+        "status": "ok"
+      },
+      "car": {
+        "bootstrap_percentile_ci95": [
+          47.1125,
+          57.66708333333332
+        ],
+        "iqr": 55.125,
+        "maximum": 100.0,
+        "mean": 52.42916666666667,
+        "median": 54.25,
+        "minimum": 0.0,
+        "sd": 30.287092394059133,
+        "status": "ok"
+      },
+      "game": {
+        "bootstrap_percentile_ci95": [
+          49.108333333333334,
+          60.26260416666667
+        ],
+        "iqr": 53.125,
+        "maximum": 100.0,
+        "mean": 54.670833333333334,
+        "median": 60.25,
+        "minimum": 0.0,
+        "sd": 30.74259464245235,
+        "status": "ok"
+      },
+      "pet": {
+        "bootstrap_percentile_ci95": [
+          71.14552083333334,
+          78.39593749999999
+        ],
+        "iqr": 33.625,
+        "maximum": 100.0,
+        "mean": 74.79583333333333,
+        "median": 80.0,
+        "minimum": 20.0,
+        "sd": 20.193340260995914,
+        "status": "ok"
+      },
+      "voice": {
+        "bootstrap_percentile_ci95": [
+          47.158229166666665,
+          58.791666666666664
+        ],
+        "iqr": 58.625,
+        "maximum": 100.0,
+        "mean": 52.95,
+        "median": 54.75,
+        "minimum": 0.0,
+        "sd": 32.94810026275217,
+        "status": "ok"
+      }
+    },
+    "outcome": "mourn"
+  },
+  "configuration_checksum": "14487f03bc18c637755e3d209cb788ad88cd50895ae5f08d9f608ecfcbc18715",
+  "dataset_provenance": {
+    "dataset_sha256": "41d5848a1d27f3b22f02015a21eec14ec09fdcfe8b0002cd3e60b0c046297dbf",
+    "release": "local-supplied-ai-loss-e2-csv",
+    "source_commit": "2559483e3b7a794abef25861eefcdf769ad9cec9",
+    "source_commit_dataset_match": "unverified",
+    "source_repository_url": "https://github.com/Ethical-Intelligence-Lab/ai_loss"
+  },
+  "disclosure_control": {
+    "minimum_cell_n": 10,
+    "status": "project-level technical safeguard; subordinate counts omitted to prevent reconstruction",
+    "suppressed_count_marker": "<10"
+  },
+  "environment": {
+    "container_cpu_limit": null,
+    "container_memory_limit_bytes": null,
+    "cpu_count_os": 8,
+    "cpu_count_visible": 8,
+    "cpu_model": "Intel(R) Core(TM) i5-9300H CPU @ 2.40GHz",
+    "docker_image_id": null,
+    "host_ram_bytes_visible": 8242028544,
+    "packages": {
+      "numpy": "1.26.4",
+      "pandas": "2.2.1",
+      "pyyaml": "6.0.1",
+      "scipy": "1.12.0",
+      "statsmodels": "0.14.1"
+    },
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+    "python": "3.11.9"
+  },
+  "execution_mode": "empirical",
+  "external_status": {
+    "consent_compatibility": "unresolved",
+    "institutional_ethics_determination": "unresolved",
+    "instructor_course_suitability": "researcher-reported; course suitability only",
+    "licensing_and_reuse_terms": "unresolved",
+    "local_file_provenance": "unverified",
+    "privacy_handling_basis": "unresolved"
+  },
+  "friedman_mourning": {
+    "chi_square": 80.94160919540231,
+    "df": 6,
+    "outcome": "mourn",
+    "p_value": 2.2827600367225354e-15,
+    "status": "ok",
+    "test": "Friedman complete-block omnibus"
+  },
+  "implementation_equivalence": {
+    "app": {
+      "max_absolute_difference": 0.0,
+      "resamples": 5000,
+      "seed": 42,
+      "status": "equivalent",
+      "tolerance": 1e-12
+    },
+    "brand": {
+      "max_absolute_difference": 0.0,
+      "resamples": 5000,
+      "seed": 43,
+      "status": "equivalent",
+      "tolerance": 1e-12
+    },
+    "car": {
+      "max_absolute_difference": 0.0,
+      "resamples": 5000,
+      "seed": 47,
+      "status": "equivalent",
+      "tolerance": 1e-12
+    },
+    "game": {
+      "max_absolute_difference": 0.0,
+      "resamples": 5000,
+      "seed": 44,
+      "status": "equivalent",
+      "tolerance": 1e-12
+    },
+    "pet": {
+      "max_absolute_difference": 0.0,
+      "resamples": 5000,
+      "seed": 46,
+      "status": "equivalent",
+      "tolerance": 1e-12
+    },
+    "voice": {
+      "max_absolute_difference": 0.0,
+      "resamples": 5000,
+      "seed": 45,
+      "status": "equivalent",
+      "tolerance": 1e-12
+    }
+  },
+  "measurement_diagnostics": {
+    "missing_pair_rule": "either item missing => composite missing",
+    "mourning_scored_n_by_condition": {
+      "aicomp": 120,
+      "app": 120,
+      "brand": 120,
+      "car": 120,
+      "game": 120,
+      "pet": 120,
+      "voice": 120
+    },
+    "mourning_two_item_reliability": {
+      "aicomp": {
+        "inter_item_pearson_r": 0.6701406125860452,
+        "spearman_brown": 0.8024960384005029,
+        "status": "ok"
+      },
+      "app": {
+        "inter_item_pearson_r": 0.6904951191286579,
+        "spearman_brown": 0.8169146557306406,
+        "status": "ok"
+      },
+      "brand": {
+        "inter_item_pearson_r": 0.773059662407629,
+        "spearman_brown": 0.872006372710431,
+        "status": "ok"
+      },
+      "car": {
+        "inter_item_pearson_r": 0.5787601817042562,
+        "spearman_brown": 0.7331831501849638,
+        "status": "ok"
+      },
+      "game": {
+        "inter_item_pearson_r": 0.7031825648508507,
+        "spearman_brown": 0.825727763262336,
+        "status": "ok"
+      },
+      "pet": {
+        "inter_item_pearson_r": 0.21125396151769377,
+        "spearman_brown": 0.3488186098528732,
+        "status": "ok"
+      },
+      "voice": {
+        "inter_item_pearson_r": 0.7383938977514981,
+        "spearman_brown": 0.8495127585371344,
+        "status": "ok"
+      }
+    },
+    "reliability_note": "descriptive internal consistency; not evidence of construct validity",
+    "scale": [
+      "<10",
+      100
+    ]
+  },
+  "paired_mourning": {
+    "family": "six prespecified AI-companion vs non-AI contrasts; p=1 placeholder used only for unestimable members",
+    "multiplicity": {
+      "adjusted_p": [
+        0.001340927777130437,
+        1.2231339767872258e-07,
+        0.0007793238526242338,
+        0.00040667859285276563,
+        1.535470053700917e-05,
+        0.0005755826114413648
+      ],
+      "alpha": 0.05,
+      "family_size": 6,
+      "method": "holm",
+      "raw_p": [
+        0.001340927777130437,
+        2.0385566279787098e-08,
+        0.0003896619263121169,
+        0.00010166964821319141,
+        3.0709401074018337e-06,
+        0.00019186087048045494
+      ],
+      "reject": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "outcome": "mourn",
+    "reference": "aicomp",
+    "results": [
+      {
+        "bootstrap_percentile_ci95": [
+          4.274895833333334,
+          15.254687499999992
+        ],
+        "cohen_dz": 0.2998579410485009,
+        "condition": "app",
+        "holm_adjusted_p": 0.001340927777130437,
+        "holm_reject": true,
+        "mean_difference_ai_minus_condition": 9.616666666666667,
+        "median_difference": 2.75,
+        "paired_t": 3.284779167186364,
+        "paired_t_ci95": [
+          3.819637548691748,
+          15.413695784641586
+        ],
+        "paired_t_df": 119,
+        "paired_t_p": 0.001340927777130437,
+        "paired_t_se": 2.9276448056945004,
+        "paired_t_status": "ok",
+        "sd_paired_difference": 32.07074200883414,
+        "status": "ok",
+        "wilcoxon_method": "approx",
+        "wilcoxon_signed_rank_p": 0.00574228301031642,
+        "wilcoxon_warning": null
+      },
+      {
+        "bootstrap_percentile_ci95": [
+          11.920520833333333,
+          23.350729166666657
+        ],
+        "cohen_dz": 0.5490602663728994,
+        "condition": "brand",
+        "holm_adjusted_p": 1.2231339767872258e-07,
+        "holm_reject": true,
+        "mean_difference_ai_minus_condition": 17.466666666666665,
+        "median_difference": 8.0,
+        "paired_t": 6.014653866444645,
+        "paired_t_ci95": [
+          11.716419806877695,
+          23.216913526455635
+        ],
+        "paired_t_df": 119,
+        "paired_t_p": 2.0385566279787098e-08,
+        "paired_t_se": 2.9040185943387438,
+        "paired_t_status": "ok",
+        "sd_paired_difference": 31.811929830675485,
+        "status": "ok",
+        "wilcoxon_method": "approx",
+        "wilcoxon_signed_rank_p": 8.001384127578283e-08,
+        "wilcoxon_warning": null
+      },
+      {
+        "bootstrap_percentile_ci95": [
+          4.403958333333334,
+          14.704166666666667
+        ],
+        "cohen_dz": 0.33327449401502607,
+        "condition": "game",
+        "holm_adjusted_p": 0.0007793238526242338,
+        "holm_reject": true,
+        "mean_difference_ai_minus_condition": 9.358333333333333,
+        "median_difference": 2.75,
+        "paired_t": 3.6508391642630045,
+        "paired_t_ci95": [
+          4.282668850965635,
+          14.43399781570103
+        ],
+        "paired_t_df": 119,
+        "paired_t_p": 0.0003896619263121169,
+        "paired_t_se": 2.563337608772064,
+        "paired_t_status": "ok",
+        "sd_paired_difference": 28.079956616516238,
+        "status": "ok",
+        "wilcoxon_method": "approx",
+        "wilcoxon_signed_rank_p": 0.0030690326167082107,
+        "wilcoxon_warning": null
+      },
+      {
+        "bootstrap_percentile_ci95": [
+          5.791354166666667,
+          16.5209375
+        ],
+        "cohen_dz": 0.3671682508709718,
+        "condition": "voice",
+        "holm_adjusted_p": 0.00040667859285276563,
+        "holm_reject": true,
+        "mean_difference_ai_minus_condition": 11.079166666666667,
+        "median_difference": 3.0,
+        "paired_t": 4.022126668034943,
+        "paired_t_ci95": [
+          5.624873861341421,
+          16.533459471991915
+        ],
+        "paired_t_df": 119,
+        "paired_t_p": 0.00010166964821319141,
+        "paired_t_se": 2.7545543890291064,
+        "paired_t_status": "ok",
+        "sd_paired_difference": 30.17463149492205,
+        "status": "ok",
+        "wilcoxon_method": "approx",
+        "wilcoxon_signed_rank_p": 0.0012850972857528051,
+        "wilcoxon_warning": null
+      },
+      {
+        "bootstrap_percentile_ci95": [
+          -15.083333333333334,
+          -6.586770833333344
+        ],
+        "cohen_dz": -0.4472041761493197,
+        "condition": "pet",
+        "holm_adjusted_p": 1.535470053700917e-05,
+        "holm_reject": true,
+        "mean_difference_ai_minus_condition": -10.766666666666667,
+        "median_difference": -4.0,
+        "paired_t": -4.898876301749923,
+        "paired_t_ci95": [
+          -15.118496356379653,
+          -6.414836976953682
+        ],
+        "paired_t_df": 119,
+        "paired_t_p": 3.0709401074018337e-06,
+        "paired_t_se": 2.1977829207119837,
+        "paired_t_status": "ok",
+        "sd_paired_difference": 24.075505643470827,
+        "status": "ok",
+        "wilcoxon_method": "approx",
+        "wilcoxon_signed_rank_p": 1.760645770210505e-05,
+        "wilcoxon_warning": null
+      },
+      {
+        "bootstrap_percentile_ci95": [
+          6.020520833333333,
+          17.57541666666666
+        ],
+        "cohen_dz": 0.35142391153930475,
+        "condition": "car",
+        "holm_adjusted_p": 0.0005755826114413648,
+        "holm_reject": true,
+        "mean_difference_ai_minus_condition": 11.6,
+        "median_difference": 2.75,
+        "paired_t": 3.8496560719355455,
+        "paired_t_ci95": [
+          5.633451784436122,
+          17.566548215563877
+        ],
+        "paired_t_df": 119,
+        "paired_t_p": 0.00019186087048045494,
+        "paired_t_se": 3.0132561930831674,
+        "paired_t_status": "ok",
+        "sd_paired_difference": 33.00856776987586,
+        "status": "ok",
+        "wilcoxon_method": "approx",
+        "wilcoxon_signed_rank_p": 0.008601074425798208,
+        "wilcoxon_warning": null
+      }
+    ]
+  },
+  "protocol_sha256": "a1adec0697b065c71cfd0f5baa1d662a03320da232330efb149fdc2799559ee8",
+  "protocol_version": "ai-loss-e2-protocol-v1.2",
+  "random_seeds": {
+    "bootstrap": 42
+  },
+  "robustness": {
+    "bootstrap_settings": {
+      "B10000_seed123": {
+        "app": {
+          "bootstrap_interval_width": 11.42958333333333,
+          "bootstrap_percentile_ci95": [
+            3.953854166666667,
+            15.383437499999998
+          ],
+          "mean_difference_ai_minus_condition": 9.616666666666667,
+          "paired_t_ci95": [
+            3.819637548691748,
+            15.413695784641586
+          ],
+          "wilcoxon_signed_rank_p": 0.00574228301031642
+        },
+        "brand": {
+          "bootstrap_interval_width": 11.358333333333333,
+          "bootstrap_percentile_ci95": [
+            11.958333333333334,
+            23.316666666666666
+          ],
+          "mean_difference_ai_minus_condition": 17.466666666666665,
+          "paired_t_ci95": [
+            11.716419806877695,
+            23.216913526455635
+          ],
+          "wilcoxon_signed_rank_p": 8.001384127578283e-08
+        },
+        "car": {
+          "bootstrap_interval_width": 11.758333333333335,
+          "bootstrap_percentile_ci95": [
+            5.8375,
+            17.595833333333335
+          ],
+          "mean_difference_ai_minus_condition": 11.6,
+          "paired_t_ci95": [
+            5.633451784436122,
+            17.566548215563877
+          ],
+          "wilcoxon_signed_rank_p": 0.008601074425798208
+        },
+        "game": {
+          "bootstrap_interval_width": 10.129687499999996,
+          "bootstrap_percentile_ci95": [
+            4.358020833333334,
+            14.48770833333333
+          ],
+          "mean_difference_ai_minus_condition": 9.358333333333333,
+          "paired_t_ci95": [
+            4.282668850965635,
+            14.43399781570103
+          ],
+          "wilcoxon_signed_rank_p": 0.0030690326167082107
+        },
+        "pet": {
+          "bootstrap_interval_width": 8.550104166666664,
+          "bootstrap_percentile_ci95": [
+            -15.104166666666666,
+            -6.5540625000000015
+          ],
+          "mean_difference_ai_minus_condition": -10.766666666666667,
+          "paired_t_ci95": [
+            -15.118496356379653,
+            -6.414836976953682
+          ],
+          "wilcoxon_signed_rank_p": 1.760645770210505e-05
+        },
+        "voice": {
+          "bootstrap_interval_width": 10.696458333333329,
+          "bootstrap_percentile_ci95": [
+            5.74125,
+            16.43770833333333
+          ],
+          "mean_difference_ai_minus_condition": 11.079166666666667,
+          "paired_t_ci95": [
+            5.624873861341421,
+            16.533459471991915
+          ],
+          "wilcoxon_signed_rank_p": 0.0012850972857528051
+        }
+      },
+      "B10000_seed2026": {
+        "app": {
+          "bootstrap_interval_width": 11.442083333333333,
+          "bootstrap_percentile_ci95": [
+            4.00375,
+            15.445833333333333
+          ],
+          "mean_difference_ai_minus_condition": 9.616666666666667,
+          "paired_t_ci95": [
+            3.819637548691748,
+            15.413695784641586
+          ],
+          "wilcoxon_signed_rank_p": 0.00574228301031642
+        },
+        "brand": {
+          "bootstrap_interval_width": 11.271041666666667,
+          "bootstrap_percentile_ci95": [
+            11.829062500000001,
+            23.100104166666668
+          ],
+          "mean_difference_ai_minus_condition": 17.466666666666665,
+          "paired_t_ci95": [
+            11.716419806877695,
+            23.216913526455635
+          ],
+          "wilcoxon_signed_rank_p": 8.001384127578283e-08
+        },
+        "car": {
+          "bootstrap_interval_width": 11.791666666666664,
+          "bootstrap_percentile_ci95": [
+            5.854166666666667,
+            17.645833333333332
+          ],
+          "mean_difference_ai_minus_condition": 11.6,
+          "paired_t_ci95": [
+            5.633451784436122,
+            17.566548215563877
+          ],
+          "wilcoxon_signed_rank_p": 0.008601074425798208
+        },
+        "game": {
+          "bootstrap_interval_width": 9.916874999999997,
+          "bootstrap_percentile_ci95": [
+            4.570833333333334,
+            14.48770833333333
+          ],
+          "mean_difference_ai_minus_condition": 9.358333333333333,
+          "paired_t_ci95": [
+            4.282668850965635,
+            14.43399781570103
+          ],
+          "wilcoxon_signed_rank_p": 0.0030690326167082107
+        },
+        "pet": {
+          "bootstrap_interval_width": 8.6625,
+          "bootstrap_percentile_ci95": [
+            -15.129166666666666,
+            -6.466666666666667
+          ],
+          "mean_difference_ai_minus_condition": -10.766666666666667,
+          "paired_t_ci95": [
+            -15.118496356379653,
+            -6.414836976953682
+          ],
+          "wilcoxon_signed_rank_p": 1.760645770210505e-05
+        },
+        "voice": {
+          "bootstrap_interval_width": 10.796145833333329,
+          "bootstrap_percentile_ci95": [
+            5.845729166666667,
+            16.641874999999995
+          ],
+          "mean_difference_ai_minus_condition": 11.079166666666667,
+          "paired_t_ci95": [
+            5.624873861341421,
+            16.533459471991915
+          ],
+          "wilcoxon_signed_rank_p": 0.0012850972857528051
+        }
+      },
+      "B10000_seed42": {
+        "app": {
+          "bootstrap_interval_width": 11.196249999999997,
+          "bootstrap_percentile_ci95": [
+            4.058020833333334,
+            15.254270833333331
+          ],
+          "mean_difference_ai_minus_condition": 9.616666666666667,
+          "paired_t_ci95": [
+            3.819637548691748,
+            15.413695784641586
+          ],
+          "wilcoxon_signed_rank_p": 0.00574228301031642
+        },
+        "brand": {
+          "bootstrap_interval_width": 11.412500000000001,
+          "bootstrap_percentile_ci95": [
+            11.9375,
+            23.35
+          ],
+          "mean_difference_ai_minus_condition": 17.466666666666665,
+          "paired_t_ci95": [
+            11.716419806877695,
+            23.216913526455635
+          ],
+          "wilcoxon_signed_rank_p": 8.001384127578283e-08
+        },
+        "car": {
+          "bootstrap_interval_width": 11.554583333333332,
+          "bootstrap_percentile_ci95": [
+            5.966354166666667,
+            17.5209375
+          ],
+          "mean_difference_ai_minus_condition": 11.6,
+          "paired_t_ci95": [
+            5.633451784436122,
+            17.566548215563877
+          ],
+          "wilcoxon_signed_rank_p": 0.008601074425798208
+        },
+        "game": {
+          "bootstrap_interval_width": 10.0834375,
+          "bootstrap_percentile_ci95": [
+            4.3790625,
+            14.4625
+          ],
+          "mean_difference_ai_minus_condition": 9.358333333333333,
+          "paired_t_ci95": [
+            4.282668850965635,
+            14.43399781570103
+          ],
+          "wilcoxon_signed_rank_p": 0.0030690326167082107
+        },
+        "pet": {
+          "bootstrap_interval_width": 8.479166666666666,
+          "bootstrap_percentile_ci95": [
+            -15.008333333333333,
+            -6.529166666666667
+          ],
+          "mean_difference_ai_minus_condition": -10.766666666666667,
+          "paired_t_ci95": [
+            -15.118496356379653,
+            -6.414836976953682
+          ],
+          "wilcoxon_signed_rank_p": 1.760645770210505e-05
+        },
+        "voice": {
+          "bootstrap_interval_width": 10.741979166666663,
+          "bootstrap_percentile_ci95": [
+            5.875,
+            16.616979166666663
+          ],
+          "mean_difference_ai_minus_condition": 11.079166666666667,
+          "paired_t_ci95": [
+            5.624873861341421,
+            16.533459471991915
+          ],
+          "wilcoxon_signed_rank_p": 0.0012850972857528051
+        }
+      },
+      "B1000_seed123": {
+        "app": {
+          "bootstrap_interval_width": 11.138541666666665,
+          "bootstrap_percentile_ci95": [
+            3.7409375000000002,
+            14.879479166666666
+          ],
+          "mean_difference_ai_minus_condition": 9.616666666666667,
+          "paired_t_ci95": [
+            3.819637548691748,
+            15.413695784641586
+          ],
+          "wilcoxon_signed_rank_p": 0.00574228301031642
+        },
+        "brand": {
+          "bootstrap_interval_width": 10.783437499999998,
+          "bootstrap_percentile_ci95": [
+            12.2265625,
+            23.009999999999998
+          ],
+          "mean_difference_ai_minus_condition": 17.466666666666665,
+          "paired_t_ci95": [
+            11.716419806877695,
+            23.216913526455635
+          ],
+          "wilcoxon_signed_rank_p": 8.001384127578283e-08
+        },
+        "car": {
+          "bootstrap_interval_width": 11.802291666666665,
+          "bootstrap_percentile_ci95": [
+            5.653125,
+            17.455416666666665
+          ],
+          "mean_difference_ai_minus_condition": 11.6,
+          "paired_t_ci95": [
+            5.633451784436122,
+            17.566548215563877
+          ],
+          "wilcoxon_signed_rank_p": 0.008601074425798208
+        },
+        "game": {
+          "bootstrap_interval_width": 10.246458333333333,
+          "bootstrap_percentile_ci95": [
+            4.120208333333333,
+            14.366666666666667
+          ],
+          "mean_difference_ai_minus_condition": 9.358333333333333,
+          "paired_t_ci95": [
+            4.282668850965635,
+            14.43399781570103
+          ],
+          "wilcoxon_signed_rank_p": 0.0030690326167082107
+        },
+        "pet": {
+          "bootstrap_interval_width": 8.612708333333334,
+          "bootstrap_percentile_ci95": [
+            -15.191770833333333,
+            -6.5790625
+          ],
+          "mean_difference_ai_minus_condition": -10.766666666666667,
+          "paired_t_ci95": [
+            -15.118496356379653,
+            -6.414836976953682
+          ],
+          "wilcoxon_signed_rank_p": 1.760645770210505e-05
+        },
+        "voice": {
+          "bootstrap_interval_width": 10.875208333333331,
+          "bootstrap_percentile_ci95": [
+            5.399791666666667,
+            16.275
+          ],
+          "mean_difference_ai_minus_condition": 11.079166666666667,
+          "paired_t_ci95": [
+            5.624873861341421,
+            16.533459471991915
+          ],
+          "wilcoxon_signed_rank_p": 0.0012850972857528051
+        }
+      },
+      "B1000_seed2026": {
+        "app": {
+          "bootstrap_interval_width": 11.527291666666667,
+          "bootstrap_percentile_ci95": [
+            3.9771875,
+            15.504479166666666
+          ],
+          "mean_difference_ai_minus_condition": 9.616666666666667,
+          "paired_t_ci95": [
+            3.819637548691748,
+            15.413695784641586
+          ],
+          "wilcoxon_signed_rank_p": 0.00574228301031642
+        },
+        "brand": {
+          "bootstrap_interval_width": 10.854895833333332,
+          "bootstrap_percentile_ci95": [
+            12.028854166666667,
+            22.88375
+          ],
+          "mean_difference_ai_minus_condition": 17.466666666666665,
+          "paired_t_ci95": [
+            11.716419806877695,
+            23.216913526455635
+          ],
+          "wilcoxon_signed_rank_p": 8.001384127578283e-08
+        },
+        "car": {
+          "bootstrap_interval_width": 11.830520833333335,
+          "bootstrap_percentile_ci95": [
+            5.652916666666667,
+            17.4834375
+          ],
+          "mean_difference_ai_minus_condition": 11.6,
+          "paired_t_ci95": [
+            5.633451784436122,
+            17.566548215563877
+          ],
+          "wilcoxon_signed_rank_p": 0.008601074425798208
+        },
+        "game": {
+          "bootstrap_interval_width": 10.042187499999999,
+          "bootstrap_percentile_ci95": [
+            4.5287500000000005,
+            14.5709375
+          ],
+          "mean_difference_ai_minus_condition": 9.358333333333333,
+          "paired_t_ci95": [
+            4.282668850965635,
+            14.43399781570103
+          ],
+          "wilcoxon_signed_rank_p": 0.0030690326167082107
+        },
+        "pet": {
+          "bootstrap_interval_width": 8.426145833333333,
+          "bootstrap_percentile_ci95": [
+            -14.9334375,
+            -6.507291666666668
+          ],
+          "mean_difference_ai_minus_condition": -10.766666666666667,
+          "paired_t_ci95": [
+            -15.118496356379653,
+            -6.414836976953682
+          ],
+          "wilcoxon_signed_rank_p": 1.760645770210505e-05
+        },
+        "voice": {
+          "bootstrap_interval_width": 10.704270833333332,
+          "bootstrap_percentile_ci95": [
+            5.996770833333334,
+            16.701041666666665
+          ],
+          "mean_difference_ai_minus_condition": 11.079166666666667,
+          "paired_t_ci95": [
+            5.624873861341421,
+            16.533459471991915
+          ],
+          "wilcoxon_signed_rank_p": 0.0012850972857528051
+        }
+      },
+      "B1000_seed42": {
+        "app": {
+          "bootstrap_interval_width": 10.677604166666663,
+          "bootstrap_percentile_ci95": [
+            4.4728125,
+            15.150416666666663
+          ],
+          "mean_difference_ai_minus_condition": 9.616666666666667,
+          "paired_t_ci95": [
+            3.819637548691748,
+            15.413695784641586
+          ],
+          "wilcoxon_signed_rank_p": 0.00574228301031642
+        },
+        "brand": {
+          "bootstrap_interval_width": 11.565416666666666,
+          "bootstrap_percentile_ci95": [
+            12.115104166666667,
+            23.680520833333333
+          ],
+          "mean_difference_ai_minus_condition": 17.466666666666665,
+          "paired_t_ci95": [
+            11.716419806877695,
+            23.216913526455635
+          ],
+          "wilcoxon_signed_rank_p": 8.001384127578283e-08
+        },
+        "car": {
+          "bootstrap_interval_width": 11.319375,
+          "bootstrap_percentile_ci95": [
+            6.04,
+            17.359375
+          ],
+          "mean_difference_ai_minus_condition": 11.6,
+          "paired_t_ci95": [
+            5.633451784436122,
+            17.566548215563877
+          ],
+          "wilcoxon_signed_rank_p": 0.008601074425798208
+        },
+        "game": {
+          "bootstrap_interval_width": 10.15489583333333,
+          "bootstrap_percentile_ci95": [
+            4.082083333333333,
+            14.236979166666663
+          ],
+          "mean_difference_ai_minus_condition": 9.358333333333333,
+          "paired_t_ci95": [
+            4.282668850965635,
+            14.43399781570103
+          ],
+          "wilcoxon_signed_rank_p": 0.0030690326167082107
+        },
+        "pet": {
+          "bootstrap_interval_width": 8.400520833333331,
+          "bootstrap_percentile_ci95": [
+            -15.151875,
+            -6.751354166666669
+          ],
+          "mean_difference_ai_minus_condition": -10.766666666666667,
+          "paired_t_ci95": [
+            -15.118496356379653,
+            -6.414836976953682
+          ],
+          "wilcoxon_signed_rank_p": 1.760645770210505e-05
+        },
+        "voice": {
+          "bootstrap_interval_width": 10.343958333333333,
+          "bootstrap_percentile_ci95": [
+            5.844166666666666,
+            16.188125
+          ],
+          "mean_difference_ai_minus_condition": 11.079166666666667,
+          "paired_t_ci95": [
+            5.624873861341421,
+            16.533459471991915
+          ],
+          "wilcoxon_signed_rank_p": 0.0012850972857528051
+        }
+      },
+      "B5000_seed123": {
+        "app": {
+          "bootstrap_interval_width": 11.508437500000001,
+          "bootstrap_percentile_ci95": [
+            3.8832291666666667,
+            15.391666666666667
+          ],
+          "mean_difference_ai_minus_condition": 9.616666666666667,
+          "paired_t_ci95": [
+            3.819637548691748,
+            15.413695784641586
+          ],
+          "wilcoxon_signed_rank_p": 0.00574228301031642
+        },
+        "brand": {
+          "bootstrap_interval_width": 11.192395833333327,
+          "bootstrap_percentile_ci95": [
+            12.082812500000001,
+            23.275208333333328
+          ],
+          "mean_difference_ai_minus_condition": 17.466666666666665,
+          "paired_t_ci95": [
+            11.716419806877695,
+            23.216913526455635
+          ],
+          "wilcoxon_signed_rank_p": 8.001384127578283e-08
+        },
+        "car": {
+          "bootstrap_interval_width": 11.571458333333329,
+          "bootstrap_percentile_ci95": [
+            5.949583333333334,
+            17.52104166666666
+          ],
+          "mean_difference_ai_minus_condition": 11.6,
+          "paired_t_ci95": [
+            5.633451784436122,
+            17.566548215563877
+          ],
+          "wilcoxon_signed_rank_p": 0.008601074425798208
+        },
+        "game": {
+          "bootstrap_interval_width": 10.025104166666665,
+          "bootstrap_percentile_ci95": [
+            4.4125,
+            14.437604166666665
+          ],
+          "mean_difference_ai_minus_condition": 9.358333333333333,
+          "paired_t_ci95": [
+            4.282668850965635,
+            14.43399781570103
+          ],
+          "wilcoxon_signed_rank_p": 0.0030690326167082107
+        },
+        "pet": {
+          "bootstrap_interval_width": 8.700416666666664,
+          "bootstrap_percentile_ci95": [
+            -15.150208333333333,
+            -6.44979166666667
+          ],
+          "mean_difference_ai_minus_condition": -10.766666666666667,
+          "paired_t_ci95": [
+            -15.118496356379653,
+            -6.414836976953682
+          ],
+          "wilcoxon_signed_rank_p": 1.760645770210505e-05
+        },
+        "voice": {
+          "bootstrap_interval_width": 10.725520833333329,
+          "bootstrap_percentile_ci95": [
+            5.6580208333333335,
+            16.383541666666662
+          ],
+          "mean_difference_ai_minus_condition": 11.079166666666667,
+          "paired_t_ci95": [
+            5.624873861341421,
+            16.533459471991915
+          ],
+          "wilcoxon_signed_rank_p": 0.0012850972857528051
+        }
+      },
+      "B5000_seed2026": {
+        "app": {
+          "bootstrap_interval_width": 11.287708333333331,
+          "bootstrap_percentile_ci95": [
+            3.9707291666666666,
+            15.258437499999998
+          ],
+          "mean_difference_ai_minus_condition": 9.616666666666667,
+          "paired_t_ci95": [
+            3.819637548691748,
+            15.413695784641586
+          ],
+          "wilcoxon_signed_rank_p": 0.00574228301031642
+        },
+        "brand": {
+          "bootstrap_interval_width": 11.279479166666668,
+          "bootstrap_percentile_ci95": [
+            11.758125,
+            23.037604166666668
+          ],
+          "mean_difference_ai_minus_condition": 17.466666666666665,
+          "paired_t_ci95": [
+            11.716419806877695,
+            23.216913526455635
+          ],
+          "wilcoxon_signed_rank_p": 8.001384127578283e-08
+        },
+        "car": {
+          "bootstrap_interval_width": 11.80479166666666,
+          "bootstrap_percentile_ci95": [
+            5.683333333333334,
+            17.488124999999993
+          ],
+          "mean_difference_ai_minus_condition": 11.6,
+          "paired_t_ci95": [
+            5.633451784436122,
+            17.566548215563877
+          ],
+          "wilcoxon_signed_rank_p": 0.008601074425798208
+        },
+        "game": {
+          "bootstrap_interval_width": 9.92520833333333,
+          "bootstrap_percentile_ci95": [
+            4.508229166666667,
+            14.433437499999998
+          ],
+          "mean_difference_ai_minus_condition": 9.358333333333333,
+          "paired_t_ci95": [
+            4.282668850965635,
+            14.43399781570103
+          ],
+          "wilcoxon_signed_rank_p": 0.0030690326167082107
+        },
+        "pet": {
+          "bootstrap_interval_width": 8.542187499999995,
+          "bootstrap_percentile_ci95": [
+            -15.025208333333333,
+            -6.483020833333338
+          ],
+          "mean_difference_ai_minus_condition": -10.766666666666667,
+          "paired_t_ci95": [
+            -15.118496356379653,
+            -6.414836976953682
+          ],
+          "wilcoxon_signed_rank_p": 1.760645770210505e-05
+        },
+        "voice": {
+          "bootstrap_interval_width": 10.766875000000002,
+          "bootstrap_percentile_ci95": [
+            5.8290625,
+            16.5959375
+          ],
+          "mean_difference_ai_minus_condition": 11.079166666666667,
+          "paired_t_ci95": [
+            5.624873861341421,
+            16.533459471991915
+          ],
+          "wilcoxon_signed_rank_p": 0.0012850972857528051
+        }
+      },
+      "B5000_seed42": {
+        "app": {
+          "bootstrap_interval_width": 10.979791666666658,
+          "bootstrap_percentile_ci95": [
+            4.274895833333334,
+            15.254687499999992
+          ],
+          "mean_difference_ai_minus_condition": 9.616666666666667,
+          "paired_t_ci95": [
+            3.819637548691748,
+            15.413695784641586
+          ],
+          "wilcoxon_signed_rank_p": 0.00574228301031642
+        },
+        "brand": {
+          "bootstrap_interval_width": 11.430208333333324,
+          "bootstrap_percentile_ci95": [
+            11.920520833333333,
+            23.350729166666657
+          ],
+          "mean_difference_ai_minus_condition": 17.466666666666665,
+          "paired_t_ci95": [
+            11.716419806877695,
+            23.216913526455635
+          ],
+          "wilcoxon_signed_rank_p": 8.001384127578283e-08
+        },
+        "car": {
+          "bootstrap_interval_width": 11.554895833333326,
+          "bootstrap_percentile_ci95": [
+            6.020520833333333,
+            17.57541666666666
+          ],
+          "mean_difference_ai_minus_condition": 11.6,
+          "paired_t_ci95": [
+            5.633451784436122,
+            17.566548215563877
+          ],
+          "wilcoxon_signed_rank_p": 0.008601074425798208
+        },
+        "game": {
+          "bootstrap_interval_width": 10.300208333333334,
+          "bootstrap_percentile_ci95": [
+            4.403958333333334,
+            14.704166666666667
+          ],
+          "mean_difference_ai_minus_condition": 9.358333333333333,
+          "paired_t_ci95": [
+            4.282668850965635,
+            14.43399781570103
+          ],
+          "wilcoxon_signed_rank_p": 0.0030690326167082107
+        },
+        "pet": {
+          "bootstrap_interval_width": 8.496562499999989,
+          "bootstrap_percentile_ci95": [
+            -15.083333333333334,
+            -6.586770833333344
+          ],
+          "mean_difference_ai_minus_condition": -10.766666666666667,
+          "paired_t_ci95": [
+            -15.118496356379653,
+            -6.414836976953682
+          ],
+          "wilcoxon_signed_rank_p": 1.760645770210505e-05
+        },
+        "voice": {
+          "bootstrap_interval_width": 10.72958333333333,
+          "bootstrap_percentile_ci95": [
+            5.791354166666667,
+            16.5209375
+          ],
+          "mean_difference_ai_minus_condition": 11.079166666666667,
+          "paired_t_ci95": [
+            5.624873861341421,
+            16.533459471991915
+          ],
+          "wilcoxon_signed_rank_p": 0.0012850972857528051
+        }
+      }
+    },
+    "complete_seven_condition_blocks": {
+      "contrasts": {
+        "app": {
+          "bootstrap_interval_width": 11.196249999999997,
+          "bootstrap_percentile_ci95": [
+            4.058020833333334,
+            15.254270833333331
+          ],
+          "mean_difference_ai_minus_condition": 9.616666666666667,
+          "paired_t_ci95": [
+            3.819637548691748,
+            15.413695784641586
+          ],
+          "wilcoxon_signed_rank_p": 0.00574228301031642
+        },
+        "brand": {
+          "bootstrap_interval_width": 11.412500000000001,
+          "bootstrap_percentile_ci95": [
+            11.9375,
+            23.35
+          ],
+          "mean_difference_ai_minus_condition": 17.466666666666665,
+          "paired_t_ci95": [
+            11.716419806877695,
+            23.216913526455635
+          ],
+          "wilcoxon_signed_rank_p": 8.001384127578283e-08
+        },
+        "car": {
+          "bootstrap_interval_width": 11.554583333333332,
+          "bootstrap_percentile_ci95": [
+            5.966354166666667,
+            17.5209375
+          ],
+          "mean_difference_ai_minus_condition": 11.6,
+          "paired_t_ci95": [
+            5.633451784436122,
+            17.566548215563877
+          ],
+          "wilcoxon_signed_rank_p": 0.008601074425798208
+        },
+        "game": {
+          "bootstrap_interval_width": 10.0834375,
+          "bootstrap_percentile_ci95": [
+            4.3790625,
+            14.4625
+          ],
+          "mean_difference_ai_minus_condition": 9.358333333333333,
+          "paired_t_ci95": [
+            4.282668850965635,
+            14.43399781570103
+          ],
+          "wilcoxon_signed_rank_p": 0.0030690326167082107
+        },
+        "pet": {
+          "bootstrap_interval_width": 8.479166666666666,
+          "bootstrap_percentile_ci95": [
+            -15.008333333333333,
+            -6.529166666666667
+          ],
+          "mean_difference_ai_minus_condition": -10.766666666666667,
+          "paired_t_ci95": [
+            -15.118496356379653,
+            -6.414836976953682
+          ],
+          "wilcoxon_signed_rank_p": 1.760645770210505e-05
+        },
+        "voice": {
+          "bootstrap_interval_width": 10.741979166666663,
+          "bootstrap_percentile_ci95": [
+            5.875,
+            16.616979166666663
+          ],
+          "mean_difference_ai_minus_condition": 11.079166666666667,
+          "paired_t_ci95": [
+            5.624873861341421,
+            16.533459471991915
+          ],
+          "wilcoxon_signed_rank_p": 0.0012850972857528051
+        }
+      }
+    },
+    "friedman_complete_block_omnibus": {
+      "chi_square": 80.94160919540231,
+      "df": "<10",
+      "outcome": "mourn",
+      "p_value": 2.2827600367225354e-15,
+      "status": "ok",
+      "test": "Friedman complete-block omnibus"
+    },
+    "interval_note": "Contrast-specific percentile intervals are marginal, not simultaneous family-wise intervals.",
+    "sample_selection_note": "No alternative screening profile was applied; requires documented justification and approval."
+  },
+  "run_id": "empirical-20261216T124557Z",
+  "sample_flow": {
+    "ai_companion_eligibility": "unavailable_unresolved",
+    "cohort_definition": "observable screening cohort; source record is not verified as a unique participant; consent, residence, and AI-companion eligibility unresolved",
+    "n_eligible": 120,
+    "n_input": 463,
+    "population_eligibility": "unavailable_unresolved",
+    "screening_profile": "observable_screening",
+    "source_records_are_verified_unique_participants": false
+  },
+  "sample_selection_sensitivity": {
+    "available_profile": "observable_screening",
+    "scope": "observable screening does not establish source-study residence or AI-companion eligibility",
+    "verified_original_eligibility": "not estimable from supplied file; required custodian eligibility fields are absent"
+  },
+  "source_study_mapping_note": "Secondary reproduction; verify exact final-paper mapping before interpretation."
+}

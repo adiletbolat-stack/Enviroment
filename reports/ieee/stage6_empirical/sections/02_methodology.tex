@@ -1,0 +1,68 @@
+﻿\section{Methodology}
+\label{sec:methodology}
+
+\subsection{Dataset and observable cohort}
+The source is the AI Loss E2 survey described by De Freitas et al.~\cite{defreitas2026mourning}; public analysis materials are available at \url{https://github.com/Ethical-Intelligence-Lab/ai_loss}. The supplied CSV (SHA-256 41d5848a\ldots6297dbf; full value in aggregate metadata) contains 463 source records and 81 columns. The loader materializes 20 allowlisted analytical columns: six screening fields and fourteen anticipated-mourning items. Identifiers and free text are excluded. Frozen observable screening applies completion, two attention checks, reCAPTCHA $>0.5$, the duplicate flag, and a comprehension check; it yielded 120 screened records. These are records, not independently verified unique participants. The source analysis excludes the exact string \texttt{"true"} from the duplicate flag. The supplied character column represents blank values as empty strings, which the earlier Python loader had converted to missing values. Preserving those empty strings reproduces the source filter; the other screening rules and thresholds are unchanged. Unknown duplicate encodings continue to fail conservatively. The correction repairs source-value handling rather than relaxing eligibility.
+
+\subsection{Paired estimand and uncertainty}
+Let $i=1,\ldots,n_c$ index screened records with complete observations for a contrast, let $c$ denote one of the six non-AI comparison entities, and let $k\in\{1,2\}$ index the two items. Each valid item $Y_{ick}$ is measured on a 0--100 scale. A condition score is available only when both items are numeric and within range; Eq.~\eqref{eq:composite} defines this two-item mean.
+\begin{equation}
+M_{ic}=\frac{Y_{ic1}+Y_{ic2}}{2},\qquad
+M_{i,\mathrm{AI}}=\frac{Y_{i,\mathrm{AI},1}+Y_{i,\mathrm{AI},2}}{2}.
+\label{eq:composite}
+\end{equation}
+For comparator $c$, define the paired score difference and its mean estimate in Eq.~\eqref{eq:paired-estimand}; positive values indicate greater anticipated mourning for AI-companion loss.
+\begin{equation}
+D_{ic}=M_{i,\mathrm{AI}}-M_{ic},\qquad
+\widehat{\Delta}_c=\frac{1}{n_c}\sum_{i=1}^{n_c}D_{ic},\quad
+\Delta_c=\mathbb{E}(D_{ic}).
+\label{eq:paired-estimand}
+\end{equation}
+
+Participant records are the resampling units. For bootstrap replicate $b$, $J_{bj}$ samples paired-difference indices with replacement. The bootstrap mean and marginal percentile interval are defined in Eq.~\eqref{eq:bootstrap-ci}, where $Q_p$ is the empirical $p$ quantile across $B$ replicates.
+\begin{equation}
+\widehat{\Delta}^{*}_{cb}=\frac{1}{n_c}\sum_{j=1}^{n_c}D_{J_{bj},c},\qquad
+\mathrm{CI}^{\mathrm{boot}}_{c,95\%}=\left[Q_{.025},Q_{.975}\right].
+\label{eq:bootstrap-ci}
+\end{equation}
+Resampling the paired differences preserves within-record pairing; independently resampling the two conditions would not. The conventional paired-t reference interval and standardized paired effect are given in Eq.~\eqref{eq:paired-reference}; $s_{D,c}$ is the sample standard deviation of the paired differences.
+\begin{equation}
+\mathrm{CI}^{t}_{c,95\%}=\widehat{\Delta}_c\pm t_{.975,n_c-1}\frac{s_{D,c}}{\sqrt{n_c}},\qquad
+d_{z,c}=\frac{\widehat{\Delta}_c}{s_{D,c}}.
+\label{eq:paired-reference}
+\end{equation}
+
+\subsection{Pipeline and statistical configuration}
+Figure~\ref{fig:architecture} depicts the local-data boundary, empirical processing path, and shared-index implementation check. Table~\ref{tab:parameters} records the frozen primary configuration. Pairing is appropriate because the same survey record contributes scores for each condition. The paired t-test is the reference baseline for the bootstrap interval on the same mean difference; Holm correction controls the six-test family at $\alpha=.05$. Bootstrap intervals are marginal rather than simultaneous, and adjusted $p$-values do not alter their coverage. Inference assumes independent analytical records, an assumption not verifiable from the supplied file.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/architecture.pdf}
+\caption{Empirical analysis and privacy architecture. Raw records stay in local processing; only aggregate results leave the boundary. Both implementations receive the same paired differences and seeded index batches; each stores $B$ estimates for percentile intervals and equivalence checking.}
+\label{fig:architecture}
+\end{figure*}
+
+\begin{table}[!t]
+\caption{Frozen Primary Statistical Parameters}
+\label{tab:parameters}
+\centering
+\footnotesize
+\begin{tabular}{ll}
+\toprule
+Parameter & Setting \\
+\midrule
+Primary estimator & Mean paired difference \\
+Bootstrap replicates & 5,000 \\
+Confidence level; method & 95\%; percentile \\
+Random seed; batch cap & 42; 256 \\
+Reference inference & Paired $t$ test \\
+Paired effect size & Cohen's $d_z$ \\
+Multiplicity; $\alpha$ & Holm; 0.05 \\
+Missingness & Complete pairs \\
+Observable cohort & 120 records \\
+Conditions; contrasts & 7; 6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Prespecified robustness crossed $B\in\{1{,}000,5{,}000,10{,}000\}$ and seeds $\{42,123,2026\}$ for all six contrasts (54 cells). Paired-t intervals, Wilcoxon signed-rank tests, a Friedman complete-block omnibus, contrast-specific versus complete-seven-condition blocks, and sequential/vectorized numerical equivalence were also evaluated. Strict verified-eligibility sensitivity was unavailable because the required custodian eligibility fields are absent.

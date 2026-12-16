@@ -1,16 +1,19 @@
 {
-  "dataset_release": "REPLACE_WITH_APPROVED_RELEASE_ID",
+  "dataset_release": "local-supplied-ai-loss-e2-csv",
   "source_repository_url": "https://github.com/Ethical-Intelligence-Lab/ai_loss",
-  "source_commit": "REPLACE_WITH_IMMUTABLE_COMMIT",
-  "dataset_sha256": "REPLACE_WITH_SHA256_OF_AUTHORIZED_LOCAL_FILE",
-  "data_use_authorization": "pending",
-  "privacy_review": "pending",
-  "schema_version": "ai-loss-e2-v1.1",
-  "schema_status": "pending",
-  "protocol_version": "ai-loss-e2-protocol-v1.1",
-  "protocol_sha256": "REPLACE_WITH_SHA256_OF_APPROVED_PROTOCOL_FILE",
-  "protocol_status": "draft",
-  "empirical_execution_approved": false,
-  "authorization_document": "REPLACE_WITH_SEPARATE_DATA_USE_AUTHORIZATION_JSON",
-  "protocol_approval_document": "REPLACE_WITH_SEPARATE_PROTOCOL_APPROVAL_JSON"
+  "source_commit": "2559483e3b7a794abef25861eefcdf769ad9cec9",
+  "dataset_sha256": "COMPUTE_SHA256_FOR_LOCAL_FILE",
+  "schema_version": "ai-loss-e2-v1.3",
+  "protocol_version": "ai-loss-e2-protocol-v1.2",
+  "protocol_sha256": "COMPUTE_SHA256_FOR_FROZEN_PROTOCOL",
+  "protocol_status": "researcher_approved_frozen",
+  "analysis_cohort_profile": "observable_screening",
+  "external_status": {
+    "licensing_and_reuse_terms": "unresolved",
+    "consent_compatibility": "unresolved",
+    "local_file_provenance": "unverified",
+    "privacy_handling_basis": "unresolved",
+    "institutional_ethics_determination": "unresolved",
+    "instructor_course_suitability": "researcher-reported; not an institutional ethics or data-rights determination"
+  }
 }

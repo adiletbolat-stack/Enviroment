@@ -1,0 +1,49 @@
+﻿\section{Results and Discussion}
+\label{sec:results}
+
+\subsection{Execution and descriptive findings}
+The frozen pipeline ran in Docker (Python 3.11.9, NumPy 1.26.4, SciPy 1.12.0, pandas 2.2.1, and statsmodels 0.14.1) on a Linux/WSL 2 container with eight visible CPUs and 7.68 GiB visible memory. From the 120-record observable cohort, all seven conditions had valid two-item composites. Figure~\ref{fig:results} presents condition means and marginal 95\% bootstrap intervals alongside the six contrast estimates. Mean scores ranged from 46.56 for brand to 74.80 for pet; the AI-companion mean was 64.03 (SD 27.51). Across conditions, SDs ranged from 20.19 to 33.46. The pet mean was highest, while the AI-companion mean exceeded those of the five nonliving comparison entities. Two-item Spearman--Brown reliability ranged from 0.349 for pet to 0.872 for brand; this descriptive internal-consistency statistic does not establish construct validity.
+
+\subsection{Primary contrasts and reference baseline}
+Table~\ref{tab:primary-baseline} compares the paired percentile-bootstrap interval with the conventional paired-t interval for each identical paired mean-difference estimand. Both interval methods used the 120 complete pairs per contrast. The six mean differences were positive for app, brand, game character, voice assistant, and car, and negative for pet. All bootstrap intervals excluded zero; all paired t-tests remained significant after Holm correction. The bootstrap-minus-t interval-width differences ranged from $-0.61$ to $+0.15$ score points, showing close numerical agreement in this cohort. Neither interval method is established as universally more accurate by this comparison.
+
+\begin{figure*}[!t]
+\centering
+\begin{minipage}[t]{0.47\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{figures/condition_means.pdf}\\[-1pt]
+  \footnotesize (a) Condition means and marginal percentile-bootstrap intervals.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{figures/empirical_contrasts.pdf}\\[-1pt]
+  \footnotesize (b) Paired mean differences and marginal intervals; zero reference shown.
+\end{minipage}
+\caption{Empirical results for the 120-record observable cohort. Scores and differences are on the 0--100 scale. Panel (b) plots AI companion minus comparator with marginal percentile-bootstrap 95\% intervals.}
+\label{fig:results}
+\end{figure*}
+
+\begin{table*}[!t]
+\caption{Primary Paired Results and Conventional Reference Baseline (All $n=120$)}
+\label{tab:primary-baseline}
+\centering
+\scriptsize
+\begin{tabular}{lrrrrrl}
+\toprule
+Comparator & Mean $\widehat{\Delta}$ & Bootstrap 95\% CI & Paired-$t$ 95\% CI & Width $\Delta$ & $d_z$ & Holm $p$ \\
+\midrule
+App & 9.62 & [4.27, 15.25] & [3.82, 15.41] & $-0.61$ & 0.300 & 0.001341 \\
+Brand & 17.47 & [11.92, 23.35] & [11.72, 23.22] & $-0.07$ & 0.549 & $1.22\times10^{-7}$ \\
+Game character & 9.36 & [4.40, 14.70] & [4.28, 14.43] & $+0.15$ & 0.333 & 0.000779 \\
+Voice assistant & 11.08 & [5.79, 16.52] & [5.62, 16.53] & $-0.18$ & 0.367 & 0.000407 \\
+Pet & $-10.77$ & [$-15.08$, $-6.59$] & [$-15.12$, $-6.41$] & $-0.21$ & $-0.447$ & 0.0000154 \\
+Car & 11.60 & [6.02, 17.58] & [5.63, 17.57] & $-0.38$ & 0.351 & 0.000576 \\
+\bottomrule
+\end{tabular}
+\par\smallskip{\footnotesize Width $\Delta$ is bootstrap interval width minus paired-$t$ interval width, in 0--100 scale points.\par}
+\end{table*}
+
+\subsection{Robustness and interpretation}
+Across 54 prespecified bootstrap cells, every estimate retained its primary direction and every interval excluded zero; interval widths ranged from 8.40 to 11.83 points. Paired t and Wilcoxon signed-rank results agreed in direction~\cite{wilcoxon1945individual}. The Friedman complete-block omnibus was $\chi^2(6)=80.94$, $p=2.28\times10^{-15}$~\cite{friedman1937ranks}. The complete-seven-condition comparison used the same 120 records and reproduced the primary mean differences and directions; it is a consistency check, not evidence about missing-data mechanisms. Strict original-eligibility sensitivity could not be estimated.
+
+The observed pattern is consistent with the original AI Loss research on anticipated mourning~\cite{defreitas2026mourning}; this analysis adds a reproducible bootstrap re-estimation, paired effect sizes, a conventional interval baseline, and prespecified robustness checks. It does not claim a previously unknown phenomenon or exact reproduction of the source study's eligible population. A second empirical execution yielded identical numeric results after volatile timestamps and run identifiers were excluded. The sequential and bounded-batch vectorized bootstrap implementations, using shared participant-index inputs, had maximum numerical discrepancy 0.0 across six conditions (tolerance $10^{-12}$). The Docker test suite passed 99 tests. Reproduction scripts and aggregate outputs are in the project repository at \url{https://github.com/adiletbolat-stack/Enviroment}; this branch is not a release, and source records remain local.

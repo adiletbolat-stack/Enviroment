@@ -36,7 +36,7 @@ if [ "$PROFILE" = "ai_loss_e2" ]; then
             *) echo "Unsupported ai_loss_e2 argument: $1" >&2; exit 2 ;;
         esac
     done
-    if [ -z "$MODE" ]; then echo "ai_loss_e2 requires --mode fixture|benchmark|empirical" >&2; exit 2; fi
+    if [ -z "$MODE" ]; then echo "ai_loss_e2 requires --mode inspect|validate|prepare|analyze|sensitivity|fixture|benchmark|empirical" >&2; exit 2; fi
     exec "$PYTHON" -m src.ai_loss_e2_cli "${E2_ARGS[@]}"
 elif [ "$PROFILE" != "synthetic" ]; then
     echo "Unsupported profile: $PROFILE" >&2

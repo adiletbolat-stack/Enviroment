@@ -1,0 +1,22 @@
+﻿\section{Introduction}
+\label{sec:introduction}
+
+Conversational AI companions are designed to sustain social interaction, and users may describe these systems as friends or sources of emotional support~\cite{ta2020support,skjuve2021companion,brandtzaeg2022friend,pentina2023relationship}. Longitudinal and mixed-method studies report varied relationship trajectories, so human--AI attachment should not be treated as uniform~\cite{croes2021mitsuku,skjuve2022longitudinal,pentina2023relationship}. Recent research has also examined anticipated mourning and accounts of actual AI-companion loss~\cite{defreitas2026mourning,banks2024loss}. Comparing hypothetical anticipated mourning across an AI companion, pets, and nonliving entities can clarify how respondents place AI companions among familiar relational objects without equating survey scores with bereavement.
+
+The phenomenon has already been studied: the AI Loss project reports anticipated mourning in its E2 research~\cite{defreitas2026mourning}. The narrower gap addressed here is analytic reproducibility. A secondary estimate that preserves repeated-measures pairing, reports participant-level bootstrap uncertainty and paired effect sizes, adjusts reference tests across six contrasts, and checks prespecified inference choices makes the evidence easier to audit. Bootstrap intervals provide a resampling-based uncertainty summary, while paired t intervals offer a conventional reference for the same mean-difference estimand~\cite{efron1979bootstrap,carpenterbithell2000bootstrap}. Standardized paired effects and family-wise error control further support interpretable, multiplicity-aware reporting~\cite{lakens2013effects,holm1979multiple}.
+
+This paper conducts a secondary quantitative analysis of the real AI Loss E2 survey observations under a frozen observable-screening protocol. It addresses the following questions:
+\begin{itemize}
+  \item \textbf{RQ1:} How does anticipated mourning for AI companion loss differ from anticipated mourning for other entities when estimated using participant-level bootstrap inference?
+  \item \textbf{RQ2:} How sensitive are the estimated differences to alternative statistical methods and defensible sample-selection procedures?
+\end{itemize}
+
+The contributions are fourfold:
+\begin{itemize}
+  \item A reproducible secondary analysis of real E2 survey observations using documented observable screening and aggregate-only outputs.
+  \item Six within-record contrasts quantified with paired percentile-bootstrap intervals, Cohen's $d_z$, and Holm-adjusted paired reference tests.
+  \item A robustness assessment across bootstrap settings, alternative inference, and the available complete-block comparison, with unavailable strict-eligibility sensitivity stated explicitly.
+  \item A reproducible computational workflow with exact numerical agreement between sequential and bounded-batch vectorized bootstrap implementations on shared resampling inputs.
+\end{itemize}
+
+The paper is organized as follows: Section~\ref{sec:introduction} frames the research gap and questions; Section~\ref{sec:methodology} defines the cohort, estimands, and analysis; Section~\ref{sec:results} reports empirical and robustness results; Section~\ref{sec:limitations} discusses validity limits and conclusions.

@@ -94,8 +94,15 @@ reports/ieee/stage6_bootstrap_build/**/main.txt
 
 # Local restricted releases and approval files
 data/external/*
+/data/external/data.csv
+/data/external/ai_loss_e2/
 !data/external/ai_loss_e2_manifest.template.json
+/data/processed/
 data/coded/*
 !data/coded/.gitkeep
 data/ids/*
 !data/ids/.gitkeep
+
+# Stage 6.1 empirical IEEE deliverables and local build cache
+!reports/ieee/stage6_empirical_overleaf.zip
+reports/ieee/stage6_empirical_build/

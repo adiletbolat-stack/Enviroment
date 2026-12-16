@@ -59,9 +59,12 @@ def percentile_ci(estimates: np.ndarray, alpha: float = 0.05) -> tuple[float, fl
     return float(low), float(high)
 
 
-def participant_bootstrap_ci(values: np.ndarray, reps: int = 5000, seed: int = 42, batch_size: int = 256) -> tuple[float, float]:
+def participant_bootstrap_ci(
+    values: np.ndarray, *, reps: int, seed: int,
+    batch_size: int, alpha: float,
+) -> tuple[float, float]:
     x = np.asarray(values, dtype=float)
-    if reps < 5000:
-        raise ValueError("E2 inference requires at least 5,000 bootstrap replicates")
+    if reps < 2:
+        raise ValueError("At least two bootstrap replicates are required")
     estimates = bootstrap_means_vectorized(x, index_batches(len(x), reps, seed, batch_size))
-    return percentile_ci(estimates)
+    return percentile_ci(estimates, alpha=alpha)

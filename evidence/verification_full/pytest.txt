@@ -1,0 +1,5 @@
+﻿Stage 7 automated test verification
+Date: 2026-12-16
+Command: docker run --rm -v "${PWD}:/work" -w /work ai-companion-markers python -m pytest -q -rs
+Environment: Docker image ai-companion-markers; Python 3.11.9
+Result: 99 passed, 0 failed, 0 skipped in 29.40 seconds.

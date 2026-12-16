@@ -1,0 +1,37 @@
+﻿\documentclass[conference]{IEEEtran}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{cite}
+\usepackage{placeins}
+\usepackage[hidelinks]{hyperref}
+
+\title{Anticipated Mourning of AI Companion Loss: A Bootstrap-Based Secondary Analysis}
+
+\author{\IEEEauthorblockN{Anna Merkulova and Adilet Bolat}
+\IEEEauthorblockA{Narxoz University, SCOM3001\\
+Almaty, Kazakhstan\\
+anna.merkulova@narxoz.kz, adilet.bolat@narxoz.kz}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+AI companion systems are increasingly used for social and emotional interaction, and published research has documented both human--AI relationships and reactions to companion loss. This secondary analysis asks how anticipated mourning for AI companion loss compares with mourning for six other entities and whether these contrasts are stable under prespecified inference choices. We analyzed the real AI Loss E2 survey file using the frozen observable-screening rules, yielding 120 screened records; records are not independently verified unique participants. For each of seven conditions, we averaged two valid 0--100 items and estimated six within-record mean differences. Participant-level percentile bootstrap intervals (5,000 resamples) were compared with paired t intervals, with Holm-adjusted paired tests and Cohen's $d_z$. The AI companion mean exceeded those for app, brand, game character, voice assistant, and car by 9.36--17.47 points, and was 10.77 points below the pet mean. All six bootstrap intervals excluded zero and all Holm-adjusted tests were significant. Across 54 prespecified bootstrap settings, signs were unchanged and intervals continued to exclude zero; paired t and rank-based checks agreed in direction. These results provide a reproducible reanalysis with explicit uncertainty and robustness reporting, while remaining limited to the observable cohort and not establishing population eligibility or causal effects.
+\end{abstract}
+
+\begin{IEEEkeywords}
+AI companions, anticipated mourning, human--AI interaction, secondary data analysis, bootstrap inference, repeated measures
+\end{IEEEkeywords}
+
+\input{sections/01_introduction}
+\input{sections/02_methodology}
+\input{sections/03_results_discussion}
+\input{sections/04_limitations_conclusion}
+
+\FloatBarrier
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}
