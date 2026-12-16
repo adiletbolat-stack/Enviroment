@@ -1286,5 +1286,11 @@
     "scope": "observable screening does not establish source-study residence or AI-companion eligibility",
     "verified_original_eligibility": "not estimable from supplied file; required custodian eligibility fields are absent"
   },
+  "missingness_reporting": {
+    "status": "same_cohort_no_missingness_comparison",
+    "all_seven_condition_scores_complete": true,
+    "contrast_and_complete_block_cohorts_identical": true,
+    "interpretation": "Contrast-specific complete pairs and complete seven-condition blocks contain the same records; no alternative missingness-based cohort is available. This does not assess robustness to missing-data mechanisms."
+  },
   "source_study_mapping_note": "Secondary reproduction; verify exact final-paper mapping before interpretation."
 }

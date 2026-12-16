@@ -6,6 +6,18 @@ Narxoz University В· SCOM3001 вЂ” Research Methods В· Paper P352
 
 This repository contains a secondary analysis of the AI Loss E2 survey. It estimates how respondents rated anticipated mourning for an AI companion compared with six other entities, using within-record paired contrasts and participant-level bootstrap intervals. It also preserves the project's earlier synthetic content-analysis and computational bootstrap benchmark work as historical research.
 
+## Quick start: verify published aggregate evidence
+
+This public-data-independent workflow checks the curated checksums and internal consistency of the aggregate bundle, runs the retained test suite (including synthetic fixtures), and regenerates the three empirical figures from the published aggregate bundle. It does **not** reproduce statistical inference from respondent records.
+
+~~~powershell
+docker build -t ai-companion-markers .
+docker run --rm -v "$($PWD.Path):/work" -w /work ai-companion-markers python scripts/verify_evidence.py --regenerate-figures
+docker run --rm -v "$($PWD.Path):/work" -w /work ai-companion-markers python -m pytest -q -rs
+~~~
+
+See [the public verification workflow](docs/REPRODUCIBILITY.md#workflow-a--public-aggregate-verification) and [the full local-data reproduction workflow](docs/REPRODUCIBILITY.md#workflow-b--full-empirical-reproduction). The historical default `scripts/run_all.sh` pipeline is synthetic and is not the AI Loss E2 empirical entry point.
+
 The supplied E2 CSV is not distributed here. The checked-in analysis uses an observable screening cohort; source-record uniqueness and original-study eligibility are not verified. Aggregate results do not grant permission to redistribute the dataset.
 
 ## Research objectives
@@ -89,39 +101,15 @@ docker build -t ai-companion-markers .
 docker run --rm -v "$($PWD.Path):/work" -w /work ai-companion-markers python -m pytest -q -rs
 ~~~
 
-The final Stage 7 run completed **99 passed, 0 failed, 0 skipped** in 29.40 seconds inside ai-companion-markers (Python 3.11.9).
-
-For an optional local Python 3.11 environment:
-
-~~~powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m pip check
-.\.venv\Scripts\python.exe -m pytest -q -rs
-~~~
-
-~~~sh
-python3.11 -m venv .venv
-. .venv/bin/activate
-python -m pip install -r requirements.txt
-python -m pip check
-python -m pytest -q -rs
-~~~
-
-These native commands are provided for portability but were not executed in this audit. Docker is the verified execution environment.
+The prior Stage 7 record reports **99 passed, 0 failed, 0 skipped** in 29.40 seconds in Python 3.11.9. This is historical evidence; a fresh Stage 9 test run is pending because Docker is unavailable in the current execution environment. Python, pytest, and Jupyter commands for this project are intended to run inside the documented Docker image.
 
 ## Dataset preparation and reproduction
 
 The dataset is not included in Git or the Docker build context. An authorized analyst places the supplied E2 CSV at data/external/data.csv, verifies its SHA-256, and reviews the safe manifest template at data/external/ai_loss_e2_manifest.template.json. The locally analyzed file had SHA-256 41d5848a1d27f3b22f02015a21eec14ec09fdcfe8b0002cd3e60b0c046297dbf; exact correspondence to an upstream release remains unverified.
 
-Review without the source data:
+For checksum/internal-consistency review and figure regeneration without the source data, use the quick-start command above. The tests use synthetic fixtures where source data is unnecessary. These checks do not independently recompute inferential results.
 
-~~~powershell
-docker run --rm -v "$($PWD.Path):/work" -w /work ai-companion-markers python -m pytest -q -rs
-docker run --rm -v "$($PWD.Path):/work" -w /work ai-companion-markers python scripts/verify_evidence.py
-~~~
-
-After the required local dataset and a correctly completed execution manifest are available, the empirical CLI is:
+After the required local dataset and a correctly completed execution manifest are available, full empirical reproduction uses:
 
 ~~~powershell
 docker run --rm -v "$($PWD.Path):/work" -w /work ai-companion-markers python -m src.ai_loss_e2_cli --mode empirical --input data/external/data.csv --manifest data/external/approved_manifest.json --output results/ai_loss_e2/reproduced
@@ -137,9 +125,18 @@ This command also generates the three empirical figures under results/ai_loss_e2
 - [Aggregate evidence and figures](evidence/empirical/).
 - [Submission index](submission/README.md).
 
-The final Overleaf ZIP, final paper compilation report, editable presentation PPTX, speaker script, defense Q&A, and Stage 6.2 presentation report were not present in the supplied files. The presentation PDF was deliberately left outside this repository at the researcher's direction. These items are listed in the submission index and final audit. Stage 6.1 sources and archives are retained as historical material and are not substituted for those final artifacts.
+The final Overleaf ZIP, final paper compilation report, editable presentation PPTX, speaker script, defense Q&A, and Stage 6.2 presentation report were not present in the supplied files. The [historical Stage 6.1 Overleaf archive](reports/ieee/stage6_empirical_overleaf.zip) is retained for comparison and is not the final paper source. These items are listed in the submission index and final audit. The presentation PDF was deliberately left outside this repository at the researcher's direction.
 
-The empirical revision is currently local and has not been published to GitHub. The public-release requirement in the supplied Final Exam brief is therefore not yet met.
+## Method and audit notes
+
+- [Methodological justification](docs/METHODOLOGICAL_JUSTIFICATION.md)
+- [Methodological trade-offs](docs/METHOD_TRADEOFFS.md)
+- [Research risk register and safeguards](docs/RESEARCH_RISK_REGISTER.md)
+- [Stage 9 remediation report](docs/FINAL_REMEDIATION_REPORT.md)
+- [Stage 9 reproducibility verification](docs/FINAL_REPRODUCIBILITY_VERIFICATION.md)
+- [Stage 9 reassessment](docs/FINAL_REASSESSMENT.md)
+
+The empirical revision is available in this local working tree. Remote synchronization could not be refreshed during the Stage 9 audit; the cached `origin/main` ref points one commit ahead of local `main`, so the intended public revision must be confirmed by the owner from a network-connected clone before claiming publication.
 
 ## References and attribution
 

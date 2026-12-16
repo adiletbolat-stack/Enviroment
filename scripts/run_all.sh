@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
-# Reproducible execution of the full study pipeline:
+# HISTORICAL SYNTHETIC PIPELINE. This script defaults to the earlier synthetic
+# marker research and is not the AI Loss E2 empirical entry point.
+# Historical reproducible execution includes:
 # 1. Unit tests
 # 2. Data loading, validation, and quality filtering
 # 3. Statistical analysis and hypothesis testing (RQ2 & RQ3)

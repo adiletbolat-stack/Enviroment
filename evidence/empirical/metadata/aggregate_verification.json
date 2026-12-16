@@ -1,4 +1,4 @@
-﻿{
+{
     "observable_cohort_records":  120,
     "primary_contrasts":  6,
     "bootstrap_sensitivity":  {
@@ -34,6 +34,12 @@
                                          "scope":  "observable screening does not establish source-study residence or AI-companion eligibility",
                                          "verified_original_eligibility":  "not estimable from supplied file; required custodian eligibility fields are absent"
                                      },
+    "missingness_reporting":  {
+                                   "status":  "same_cohort_no_missingness_comparison",
+                                   "evidence_basis":  "docs/empirical_revision/STAGE_5_ROBUSTNESS_REPORT.md reports all seven condition scores are available for all 120 included records",
+                                   "independently_recomputed_in_this_remediation":  false,
+                                   "limitation":  "The comparison does not assess robustness to missing-data mechanisms"
+                               },
     "privacy":  {
                     "disclosure_threshold_k":  10,
                     "participant_level_records_included":  false,

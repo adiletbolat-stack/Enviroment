@@ -2,7 +2,9 @@
 
 **Study:** Anticipated Mourning of AI Companion Loss: A Bootstrap-Based Secondary Analysis  
 **Version:** `ai-loss-e2-protocol-v1.2`  
-**Status:** Researcher-approved and frozen in code/configuration before outcome inspection. Licensing, consent compatibility, provenance, and institutional ethics questions remain unresolved; no applicable prohibition has been identified in the reviewed project materials. No empirical hypotheses have yet been tested.
+**Status at protocol freeze:** Researcher-approved and frozen in code/configuration before outcome inspection. At that point, no empirical hypotheses had yet been tested. Licensing, consent compatibility, provenance, and institutional ethics questions remain unresolved; no applicable prohibition has been identified in the reviewed project materials.
+
+**Execution status (2026-12-16):** The frozen plan was subsequently executed as documented in [Stage 4 empirical results](STAGE_4_EMPIRICAL_RESULTS.md) and [Stage 5 robustness report](STAGE_5_ROBUSTNESS_REPORT.md), with curated aggregate artifacts under `evidence/empirical/`. This retrospective status note records execution; it does not imply that decisions made after outcome analysis were preregistered. A fresh Stage 9 reproduction has not been run because Docker is unavailable in the current environment.
 
 The researcher accepted the observable-screening cohort and this plan on 2026-12-16. This acceptance locks the methodological decisions below; it is not an institutional determination or data-use permission. The researcher reports instructor confirmation that this type of secondary analysis is suitable for the course. The exact upstream revision remains a documented provenance limitation; the immutable local-file SHA-256 is recorded for reproducibility.
 

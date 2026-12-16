@@ -1,14 +1,9 @@
-Codebook, coded data and results in this repository
-(codebook/, data/coded/, results/)
+# Data and research-material rights notice
 
-Copyright (c) 2026 Anna Merkulova, Adilet Bolat
+The repository's source code is governed by the repository-level `LICENSE`. This file does not grant a license to third-party datasets, survey responses, study materials, or other third-party works.
 
-are licensed under the Creative Commons Attribution 4.0 International
-License (CC BY 4.0).
+The AI Loss E2 source CSV is not included. Its applicable license, reuse terms, consent compatibility, provenance, privacy basis, and institutional ethics status have not been independently established in this repository. Public availability of a source file does not itself establish unrestricted reuse rights. No redistribution permission is claimed here.
 
-Summary: https://creativecommons.org/licenses/by/4.0/
-Full legal text: https://creativecommons.org/licenses/by/4.0/legalcode
+The project attributes the source study in `README.md` and its research documentation. Locally generated aggregate tables and figures are outputs of a secondary analysis; this notice does not assign rights in upstream material or settle any rights that may apply to the generated outputs. Consult the relevant rights holder and applicable institutional requirements before redistribution where necessary.
 
-NOTE FOR AUTHORS: before publishing, replace this notice with the full legal
-text downloaded from the link above, so that the license file is
-self-contained.
+No formal ethics approval or dataset-specific authorization is claimed. The researcher reports that the instructor confirmed the suitability of this type of secondary analysis for the course; that is not represented as institutional ethics approval or data-use permission.

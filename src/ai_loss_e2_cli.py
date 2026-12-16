@@ -217,9 +217,8 @@ def run_fixture(output: Path, n: int, reps: int, seed: int, batch_size: int, alp
     contrasts = paired_contrasts(scored, "mourn", reps=reps, seed=seed, batch_size=batch_size, alpha=alpha)
     # Small hand-checkable parity/equivalence check on fabricated resampling indices.
     diffs = np.array([1.0, -2.0, 3.0, 4.0])
-    batches = list(index_batches(len(diffs), 100, seed, batch_size=17))
-    seq = bootstrap_means_sequential(diffs, batches)
-    vec = bootstrap_means_vectorized(diffs, batches)
+    seq = bootstrap_means_sequential(diffs, index_batches(len(diffs), 100, seed, batch_size=17))
+    vec = bootstrap_means_vectorized(diffs, index_batches(len(diffs), 100, seed, batch_size=17))
     if not np.allclose(seq, vec, atol=1e-12, rtol=1e-12):
         raise RuntimeError("Fixture bootstrap implementations are not numerically equivalent")
     fixture_output = output / "fixture"
@@ -354,9 +353,15 @@ def run_empirical(
         if len(differences) < 2:
             implementation_equivalence[condition] = {"status": "insufficient_pairs"}
             continue
-        batches = list(index_batches(len(differences), reps, seed + offset, batch_size))
-        sequential = bootstrap_means_sequential(differences, batches)
-        vectorized = bootstrap_means_vectorized(differences, batches)
+        # Re-create the deterministic index stream for each kernel. Keeping a
+        # list would retain every participant index (O(Bn)) and defeat the
+        # bounded-batch memory characteristic being checked here.
+        sequential = bootstrap_means_sequential(
+            differences, index_batches(len(differences), reps, seed + offset, batch_size),
+        )
+        vectorized = bootstrap_means_vectorized(
+            differences, index_batches(len(differences), reps, seed + offset, batch_size),
+        )
         max_error = float(np.max(np.abs(sequential - vectorized)))
         implementation_equivalence[condition] = {
             "status": "equivalent" if np.allclose(sequential, vectorized, atol=1e-12, rtol=1e-12) else "mismatch",
@@ -395,6 +400,7 @@ def run_empirical(
             "verified_original_eligibility": "not estimable from supplied file; required custodian eligibility fields are absent",
             "scope": "observable screening does not establish source-study residence or AI-companion eligibility",
         },
+        "missingness_reporting": _missingness_reporting(scored),
         "source_study_mapping_note": "Secondary reproduction; verify exact final-paper mapping before interpretation.",
     }
     bundle = apply_empirical_disclosure_control(bundle)
@@ -408,6 +414,35 @@ def run_empirical(
     return {"mode": "empirical", "output": str(destination), "result_bundle": str(bundle_path),
             "aggregate_artifacts": aggregate_artifacts, "figures": str(figures),
             "n_input": loaded.audit["n_input"], "n_eligible": loaded.audit["n_eligible"]}
+
+
+def _missingness_reporting(scored: pd.DataFrame) -> dict[str, object]:
+    """Describe whether the paired and complete-block cohorts differ, without counts."""
+    condition_columns = [f"mourn_{condition}" for condition in CONDITIONS]
+    complete_block = scored[condition_columns].notna().all(axis=1)
+    contrast_masks = [
+        scored["mourn_aicomp"].notna() & scored[f"mourn_{condition}"].notna()
+        for condition in CONDITIONS if condition != "aicomp"
+    ]
+    same_cohort = all(mask.equals(complete_block) for mask in contrast_masks)
+    if same_cohort:
+        status = "same_cohort_no_missingness_comparison"
+        interpretation = (
+            "Contrast-specific complete pairs and complete seven-condition blocks contain the same records; "
+            "no alternative missingness-based cohort is available. This does not assess robustness to missing-data mechanisms."
+        )
+    else:
+        status = "complete_block_selection_sensitivity_available"
+        interpretation = (
+            "Contrast-specific complete pairs and complete seven-condition blocks differ; the reported comparison "
+            "is a sample-selection sensitivity and does not assess robustness to missing-data mechanisms."
+        )
+    return {
+        "status": status,
+        "all_seven_condition_scores_complete": bool(complete_block.all()),
+        "contrast_and_complete_block_cohorts_identical": bool(same_cohort),
+        "interpretation": interpretation,
+    }
 
 
 def _validated_scored_input(input_path: str, manifest_path: str):

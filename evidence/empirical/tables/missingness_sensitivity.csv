@@ -1,8 +1,8 @@
-condition,valid_condition_scores,missing_condition_scores,contrast_complete_pairs,complete_seven_condition_blocks,complete_block_contrast_pairs
-aicomp,,,,,
-app,,,,,
-brand,,,,,
-game,,,,,
-voice,,,,,
-pet,,,,,
-car,,,,,
+condition,valid_condition_scores,missing_condition_scores,contrast_complete_pairs,complete_seven_condition_blocks,complete_block_contrast_pairs,comparison_status,interpretation
+aicomp,,,,,,same_cohort_no_missingness_comparison,"Contrast-specific complete pairs and complete seven-condition blocks contain the same records; no alternative missingness-based cohort is available. This does not assess robustness to missing-data mechanisms."
+app,,,,,,same_cohort_no_missingness_comparison,"Contrast-specific complete pairs and complete seven-condition blocks contain the same records; no alternative missingness-based cohort is available. This does not assess robustness to missing-data mechanisms."
+brand,,,,,,same_cohort_no_missingness_comparison,"Contrast-specific complete pairs and complete seven-condition blocks contain the same records; no alternative missingness-based cohort is available. This does not assess robustness to missing-data mechanisms."
+game,,,,,,same_cohort_no_missingness_comparison,"Contrast-specific complete pairs and complete seven-condition blocks contain the same records; no alternative missingness-based cohort is available. This does not assess robustness to missing-data mechanisms."
+voice,,,,,,same_cohort_no_missingness_comparison,"Contrast-specific complete pairs and complete seven-condition blocks contain the same records; no alternative missingness-based cohort is available. This does not assess robustness to missing-data mechanisms."
+pet,,,,,,same_cohort_no_missingness_comparison,"Contrast-specific complete pairs and complete seven-condition blocks contain the same records; no alternative missingness-based cohort is available. This does not assess robustness to missing-data mechanisms."
+car,,,,,,same_cohort_no_missingness_comparison,"Contrast-specific complete pairs and complete seven-condition blocks contain the same records; no alternative missingness-based cohort is available. This does not assess robustness to missing-data mechanisms."

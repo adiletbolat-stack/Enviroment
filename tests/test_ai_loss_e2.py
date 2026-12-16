@@ -225,9 +225,8 @@ def test_friedman_all_tied_blocks_have_explicit_convention():
 
 def test_bootstrap_variants_match_on_same_indices_and_percentile_ci():
     values = np.array([1.0, -2.0, 3.0, 4.0])
-    batches = list(index_batches(len(values), 101, seed=42, batch_size=13))
-    sequential = bootstrap_means_sequential(values, batches)
-    vectorized = bootstrap_means_vectorized(values, batches)
+    sequential = bootstrap_means_sequential(values, index_batches(len(values), 101, seed=42, batch_size=13))
+    vectorized = bootstrap_means_vectorized(values, index_batches(len(values), 101, seed=42, batch_size=13))
     assert len(sequential) == 101
     np.testing.assert_allclose(sequential, vectorized, atol=1e-12, rtol=1e-12)
     one_chunking = np.vstack(list(index_batches(len(values), 100, seed=42, batch_size=7)))

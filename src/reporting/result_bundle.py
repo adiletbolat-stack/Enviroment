@@ -87,6 +87,11 @@ def write_aggregate_artifacts(
             bootstrap_rows.append({"setting": run_name, "condition": condition, **values})
     missing_rows = []
     complete = robustness.get("complete_seven_condition_blocks", {})
+    missingness_reporting = bundle.get("missingness_reporting", {})
+    missingness_status = missingness_reporting.get("status", "not_applicable")
+    missingness_interpretation = missingness_reporting.get(
+        "interpretation", "Missingness sensitivity was not reported for this execution mode."
+    )
     for condition in descriptives:
         paired_row = next((row for row in paired if row.get("condition") == condition), {})
         complete_row = complete.get("contrasts", {}).get(condition, {})
@@ -97,6 +102,8 @@ def write_aggregate_artifacts(
             "contrast_complete_pairs": paired_row.get("n_paired"),
             "complete_seven_condition_blocks": complete.get("n_complete_blocks"),
             "complete_block_contrast_pairs": complete_row.get("n_paired"),
+            "comparison_status": missingness_status,
+            "interpretation": missingness_interpretation,
         })
     reliability_rows = [{"condition": condition, **values} for condition, values in reliability.items()]
     artifacts: dict[str, bytes] = {

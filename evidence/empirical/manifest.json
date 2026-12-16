@@ -1,11 +1,11 @@
-﻿{
+{
     "schema_version":  "1.0",
     "study":  "Anticipated Mourning of AI Companion Loss: A Bootstrap-Based Secondary Analysis",
     "source_dataset_sha256":  "41d5848a1d27f3b22f02015a21eec14ec09fdcfe8b0002cd3e60b0c046297dbf",
     "disclosure_threshold_k":  10,
     "artifacts":  [
                       {
-                          "sha256":  "bf8a0b1d04ef1495e784ca28d113be6d592e51a2048ea0ba7fde1f7d2fd3c0f7",
+                          "sha256":  "463bb5cdd37ef39ec1670edebc8c73f5acfbe8cb8979ec73322ba36c2e521992",
                           "purpose":  "Evidence scope, artifact descriptions, and k=10 disclosure note",
                           "path":  "evidence/empirical/README.md",
                           "analysis_configuration":  "evidence/empirical/metadata/analysis_configuration.json",
@@ -68,7 +68,7 @@
                           "format":  "png"
                       },
                       {
-                          "sha256":  "729254e3656617000fcadce6c4ef821653c01ad32e3765dbc0d6e1284ea50cd3",
+                          "sha256":  "91cf64fdb096677c121acd0aa529c3b25df94dffababe9f925b4abd8d77becd8",
                           "purpose":  "Disclosure-controlled aggregate result bundle",
                           "path":  "evidence/empirical/metadata/aggregate_result_bundle.json",
                           "analysis_configuration":  "evidence/empirical/metadata/analysis_configuration.json",
@@ -77,7 +77,7 @@
                           "format":  "json"
                       },
                       {
-                          "sha256":  "ff5b3233d098119280be3bbb8113d3043d3867c3fb3a70cdef1da91fd9268d24",
+                          "sha256":  "9002ceb9fc814fcb132af6bcaf29b33db01a2db4eef9d823a8efa5f2147d18ed",
                           "purpose":  "Source-generated result-bundle SHA-256 sidecar",
                           "path":  "evidence/empirical/metadata/aggregate_result_bundle.json.sha256",
                           "analysis_configuration":  "evidence/empirical/metadata/analysis_configuration.json",
@@ -86,7 +86,7 @@
                           "format":  "sha256"
                       },
                       {
-                          "sha256":  "481c151e333ab63e04d7acb51ba77ebce3c59fd05e0cce7c8b1ac01a41258e21",
+                          "sha256":  "6292db28b76fd44f35f9cc4975367e4b01dd070ecd2a08fa391aff30ca01418c",
                           "purpose":  "Aggregate numerical reproduction and robustness checks",
                           "path":  "evidence/empirical/metadata/aggregate_verification.json",
                           "analysis_configuration":  "evidence/empirical/metadata/analysis_configuration.json",
@@ -95,7 +95,7 @@
                           "format":  "json"
                       },
                       {
-                          "sha256":  "53a4d2397689f524013ca3fc766a9315cd232b3202d68174893e8c1ef65069df",
+                          "sha256":  "2bc13f2343f7a0a3c4383cd0389c021d0ed2650a89d22f326fc5e4e0c47bd3b2",
                           "purpose":  "Frozen analysis settings and execution environment",
                           "path":  "evidence/empirical/metadata/analysis_configuration.json",
                           "analysis_configuration":  "evidence/empirical/metadata/analysis_configuration.json",
@@ -104,7 +104,7 @@
                           "format":  "json"
                       },
                       {
-                          "sha256":  "9668cd0cc32851d2bcf3bfd11e32a978a0fd4328a9946a7664a3155e1f68f530",
+                          "sha256":  "652a114997e10b13bef82df72605fadeadbe3367421031d483468a0df3d0a467",
                           "purpose":  "Aggregate results for 54 bootstrap sensitivity combinations",
                           "path":  "evidence/empirical/tables/bootstrap_sensitivity.csv",
                           "analysis_configuration":  "evidence/empirical/metadata/analysis_configuration.json",
@@ -113,7 +113,7 @@
                           "format":  "csv"
                       },
                       {
-                          "sha256":  "52c91e0b51042dd265b7789d638b445f7f2bdf417e444d25440041d80b466e39",
+                          "sha256":  "e0a67782085c6d8ec9cee24b3c95d3515def496737333bad13932d25a0b24e84",
                           "purpose":  "Condition-level aggregate descriptive statistics",
                           "path":  "evidence/empirical/tables/descriptive_statistics.csv",
                           "analysis_configuration":  "evidence/empirical/metadata/analysis_configuration.json",
@@ -122,7 +122,7 @@
                           "format":  "csv"
                       },
                       {
-                          "sha256":  "0f702f78f06ef2ae7efe95e0815c9b5415950e4ca744d93505cef0588c560448",
+                          "sha256":  "a671ad199b495a40aefd9a39679fa9bdb31a5979230d0f472109080822cce44c",
                           "purpose":  "Aggregate two-item internal consistency",
                           "path":  "evidence/empirical/tables/measurement_reliability.csv",
                           "analysis_configuration":  "evidence/empirical/metadata/analysis_configuration.json",
@@ -131,7 +131,7 @@
                           "format":  "csv"
                       },
                       {
-                          "sha256":  "76d59c6d67636260971af30e4582c4eeda92038140b5e188022d2a81d305b3f1",
+                          "sha256":  "50f75044d8d140e11b43f0fc708e2af7cfdad82166090f1f759d54b68529ebdb",
                           "purpose":  "Aggregate missingness sensitivity after k-threshold review",
                           "path":  "evidence/empirical/tables/missingness_sensitivity.csv",
                           "analysis_configuration":  "evidence/empirical/metadata/analysis_configuration.json",
@@ -140,7 +140,7 @@
                           "format":  "csv"
                       },
                       {
-                          "sha256":  "7892a869ccdb440f12f769455c4445bd479a5726e4258e578cc366de83768005",
+                          "sha256":  "ac968005e1831e5a261e80aedb5071f44e844a4fad9880be5ec75f707b56e779",
                           "purpose":  "Six aggregate paired contrasts, intervals, adjusted tests, and effect sizes",
                           "path":  "evidence/empirical/tables/paired_contrasts.csv",
                           "analysis_configuration":  "evidence/empirical/metadata/analysis_configuration.json",
